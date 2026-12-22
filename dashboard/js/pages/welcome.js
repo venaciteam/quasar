@@ -7,10 +7,9 @@ async function loadWelcome(container, guildId) {
         <div id="welcome-content"><p style="color:var(--text-secondary)">Chargement...</p></div>
     `;
 
-    const [config, channels, photo] = await Promise.all([
+    const [config, channels] = await Promise.all([
         API.get(`/api/guilds/${guildId}/welcome/config`),
-        API.get(`/api/guilds/${guildId}/channels`),
-        loadCardPhoto(currentUser)
+        API.get(`/api/guilds/${guildId}/channels`)
     ]);
     if (!document.getElementById('welcome-content')) return; // page quittée pendant le chargement
 
@@ -20,16 +19,18 @@ async function loadWelcome(container, guildId) {
     const channelOptions = `<option value="">— Désactivé —</option>${channels.map(c => `<option value="${escapeHtml(c.id)}">#${escapeHtml(c.name)}</option>`).join('')}`;
 
     const { ACCUEIL, ACCUEIL_TEXTE_MAX, contenuAccueil } = QuasarCards;
+    const imageOn = kind => !!config[`${kind}_image`] && config[`${kind}_image`].enabled !== false;
     const imageBlock = kind => `
                         <div>
                             <div class="welcome-image__switch">
                                 <span>Joindre une image avec la photo de la personne</span>
-                                <label class="toggle"><input type="checkbox" id="${kind}-image-enabled" aria-label="Joindre une image" ${config[`${kind}_image`] ? 'checked' : ''}><span class="toggle-slider"></span></label>
+                                <span class="quotes-state" id="${kind}-image-state"></span>
+                                <label class="toggle"><input type="checkbox" id="${kind}-image-enabled" aria-label="Joindre une image" ${imageOn(kind) ? 'checked' : ''}><span class="toggle-slider"></span></label>
                             </div>
                             <canvas class="cards-canvas" id="${kind}-image-canvas"></canvas>
                             <label class="cards-label" for="${kind}-image-text">Phrase de l'image</label>
                             <input class="input" id="${kind}-image-text" maxlength="${ACCUEIL_TEXTE_MAX}" placeholder="${escapeHtml(ACCUEIL[kind].texte)}" value="${escapeHtml(config[`${kind}_image`]?.text || '')}">
-                            <p class="cards-hint">{username} · {server} · {membercount}. Le nom, la date et la photo s'ajoutent tout seuls.</p>
+                            <p class="cards-hint">{username} · {server} · {membercount}. Le nom, la date et la photo s'ajoutent tout seuls. Sur Discord, le nom est celui que le serveur affiche.</p>
                             <div id="${kind}-image-look"></div>
                         </div>`;
 
@@ -79,7 +80,7 @@ async function loadWelcome(container, guildId) {
                         </div>
                     </details>
 
-                    <details class="welcome-image" ${config.welcome_image ? 'open' : ''}>
+                    <details class="welcome-image" ${imageOn('welcome') ? 'open' : ''}>
                         <summary>🖼️ Image (optionnel)</summary>
                         ${imageBlock('welcome')}
                     </details>
@@ -130,7 +131,7 @@ async function loadWelcome(container, guildId) {
                         </div>
                     </details>
 
-                    <details class="welcome-image" ${config.leave_image ? 'open' : ''}>
+                    <details class="welcome-image" ${imageOn('leave') ? 'open' : ''}>
                         <summary>🖼️ Image (optionnel)</summary>
                         ${imageBlock('leave')}
                     </details>
@@ -169,14 +170,19 @@ async function loadWelcome(container, guildId) {
 
     showWelcomeNotices(config);
     const date = cardDate();
+    const photo = cardPhoto(currentUser, () => Object.values(welcomeLooks).forEach(l => l.render()));
     for (const kind of ['welcome', 'leave']) {
+        const enabled = document.getElementById(`${kind}-image-enabled`);
+        const showState = () => { document.getElementById(`${kind}-image-state`).textContent = enabled.checked ? 'Activée' : 'Arrêtée'; };
+        enabled.addEventListener('change', showState);
+        showState();
         const text = document.getElementById(`${kind}-image-text`);
         const look = createCardPicker({
             host: document.getElementById(`${kind}-image-look`), canvas: document.getElementById(`${kind}-image-canvas`),
             style: config[`${kind}_image`]?.style, accent: config[`${kind}_image`]?.accent,
             contenu: () => ({
                 ...contenuAccueil(kind, { texte: text.value, nom: currentUser.username, serveur: currentGuild.name, membres: config.member_count || 128, date }),
-                photo,
+                photo: photo.image,
             }),
         });
         text.addEventListener('input', look.render);
@@ -193,8 +199,11 @@ function showWelcomeNotices({ warnings = [] }) {
 }
 
 function readWelcomeImage(kind) {
-    if (!document.getElementById(`${kind}-image-enabled`).checked) return null;
-    return { ...welcomeLooks[kind].value(), text: document.getElementById(`${kind}-image-text`).value.trim() || null };
+    return {
+        enabled: document.getElementById(`${kind}-image-enabled`).checked,
+        ...welcomeLooks[kind].value(),
+        text: document.getElementById(`${kind}-image-text`).value.trim() || null,
+    };
 }
 
 async function saveWelcomeConfig() {
@@ -230,6 +239,8 @@ async function saveWelcomeConfig() {
     const res = await API.put(`/api/guilds/${window._guildId}/welcome/config`, data);
     if (res?.error) return showToast(`❌ ${res.error}`, 'error');
     if (res && document.getElementById('welcome-notices')) showWelcomeNotices(res);
+    // L'avertissement est en haut de page, hors de vue depuis le bouton.
+    if (res?.warnings?.length) return showToast(`⚠️ Enregistré. ${res.warnings.join(' ')}`, 'info');
     showToast('✅ Welcome/Leave sauvegardé !');
 }
 

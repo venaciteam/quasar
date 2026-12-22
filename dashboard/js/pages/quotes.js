@@ -15,10 +15,9 @@ async function loadQuotes(container, guildId) {
         <div id="quotes-content"><p style="color:var(--text-secondary)">Chargement...</p></div>
     `;
 
-    const [state, channels, photo] = await Promise.all([
+    const [state, channels] = await Promise.all([
         API.get(`/api/guilds/${guildId}/quotes`),
         API.get(`/api/guilds/${guildId}/channels`).then(r => r || []),
-        loadCardPhoto(currentUser),
     ]);
     const root = document.getElementById('quotes-content');
     if (!root) return; // page quittée pendant le chargement
@@ -93,11 +92,12 @@ async function loadQuotes(container, guildId) {
     const showState = () => { $('quotes-state').textContent = $('quotes-enabled').checked ? 'Activées' : 'Arrêtées'; };
     $('quotes-enabled').addEventListener('change', showState);
 
+    const photo = cardPhoto(currentUser, () => look.render());
     const look = createCardPicker({
         host: $('quotes-look'), canvas: $('quotes-canvas'), style: state.config.style, accent: state.config.accent,
         contenu: () => ({
             texte: entreGuillemets($('quotes-text').value.trim() || QUOTE_SAMPLE), nom: currentUser.username, serveur: currentGuild.name,
-            date, detail: date, legende: currentGuild.name, rubrique: 'Citation', photo,
+            date, detail: date, legende: currentGuild.name, rubrique: 'Citation', photo: photo.image,
         }),
     });
     $('quotes-text').addEventListener('input', look.render);

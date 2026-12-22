@@ -253,6 +253,24 @@ test('coupure réseau pendant la suppression : l\'image reste, la phrase ne peut
     assert.equal(db.prepare('SELECT COUNT(*) AS n FROM legal_journal').get().n, 1);
 });
 
+test('file d\'images pleine : un avis, pas une panne', { skip: !images.disponible() }, async (t) => {
+    const vrai = global.fetch;
+    let ouvrir;
+    const porte = new Promise((r) => { ouvrir = r; });
+    t.after(() => { global.fetch = vrai; });
+    global.fetch = async () => { await porte; throw new Error('hors ligne'); };
+    const occupees = Array.from({ length: 20 }, () => images.fabriquerCarte({ texte: 'x', nom: 'x', serveur: 'x', date: 'x', detail: 'x', legende: 'x', rubrique: 'x', photoUrl: 'https://cdn.discordapp.com/a.png' }, {}));
+    // Un autre salon : l'avis, déjà affiché dans le premier, n'y serait pas répété.
+    const ailleurs = '777777777777777777';
+    quotes.enregistrerConfig(GUILD, { channel_id: ailleurs });
+    const m = message('Une phrase.', { channelId: ailleurs });
+    await quotes.traiterMessage(m);
+    assert.match(m.avis[0].content, /Trop de citations/);
+    assert.equal(m.supprime, false);
+    ouvrir();
+    await Promise.all(occupees);
+});
+
 test('une personne qui ne pourrait pas retirer sa citation ne peut pas être citée', async () => {
     const partie = message('J\'ai triché. <@666666666666666666>');
     const exclue = message(`J'ai triché. <@${MOCHI}>`, { channel: { ...salon(), permissionsFor: qui => ({ has: () => qui.id !== MOCHI }) } });

@@ -11,31 +11,30 @@ const CARD_COLORS = [
     ['#ffd23f', 'Jaune'], ['#d7263d', 'Rouge'], ['#e9e9ee', 'Blanc'],
 ];
 
-/** Photo de la personne connectée, ou son initiale si elle n'est pas joignable. */
-function loadCardPhoto(user) {
-    const initiale = () => {
-        const c = document.createElement('canvas');
-        c.width = c.height = 512;
-        const x = c.getContext('2d');
-        x.fillStyle = '#5865f2';
-        x.fillRect(0, 0, 512, 512);
-        x.fillStyle = '#fff';
-        x.textAlign = 'center';
-        x.font = '700 260px "Hanken Grotesk", sans-serif';
-        x.fillText((Array.from(user.username || '?')[0]).toUpperCase(), 256, 348);
-        return c;
-    };
-    if (!user.avatar) return Promise.resolve(initiale());
-    return new Promise((resolve) => {
+/**
+ * Photo de la personne connectée. Son initiale d'abord, sa vraie photo dès qu'elle est
+ * là : la page n'attend pas le CDN de Discord.
+ * @returns {{ image: CanvasImageSource }}
+ */
+function cardPhoto(user, onLoad) {
+    const c = document.createElement('canvas');
+    c.width = c.height = 512;
+    const x = c.getContext('2d');
+    x.fillStyle = '#5865f2';
+    x.fillRect(0, 0, 512, 512);
+    x.fillStyle = '#fff';
+    x.textAlign = 'center';
+    x.font = '700 260px "Hanken Grotesk", sans-serif';
+    x.fillText((Array.from(user.username || '?')[0]).toUpperCase(), 256, 348);
+    const photo = { image: c };
+    if (user.avatar) {
         const image = new Image();
         // Sans cela, le style « Grand écran », qui lit les pixels, serait refusé par le navigateur.
         image.crossOrigin = 'anonymous';
-        image.onload = () => resolve(image);
-        image.onerror = () => resolve(initiale());
-        // Un CDN qui ne répond pas ne doit pas retenir toute la page.
-        setTimeout(() => resolve(initiale()), 3000);
+        image.onload = () => { photo.image = image; onLoad(); };
         image.src = `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=512`;
-    });
+    }
+    return photo;
 }
 
 /**

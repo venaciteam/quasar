@@ -115,7 +115,7 @@ function aSonTour(travail) {
  */
 async function fabriquerCarte(demande, reglages) {
     if (!disponible()) throw new Error('fabrication d\'images indisponible');
-    if (enCours >= FILE_MAX) throw new Error('trop d\'images en attente');
+    if (enCours >= FILE_MAX) throw Object.assign(new Error('trop d\'images en attente'), { sature: true });
     enCours += 1;
     try {
         return await fabriquer(demande, reglages);

@@ -29,7 +29,7 @@
 
 **✨ Nouveautés**
 - **Les messages d'arrivée et de départ peuvent porter une image**, avec la photo de profil, le nom et la date. Elle s'ajoute à votre texte et à votre embed, sans rien remplacer.
-- Les six styles des citations y sont, avec la couleur et la phrase que vous voulez. L'aperçu de la page « Welcome / Leave » montre exactement ce qui sera publié.
+- Les six styles des citations y sont, avec la couleur et la phrase que vous voulez. L'aperçu est dans la page « Welcome / Leave » du dashboard.
 - `/welcome image` et `/leave image` font la même chose depuis Discord. L'image est arrêtée tant que vous ne l'activez pas, et elle n'est jamais enregistrée.
 
 **🔧 Améliorations**

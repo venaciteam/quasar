@@ -264,7 +264,7 @@ const STYLES = {
         },
     },
     journal: {
-        nom: 'À la une', note: 'La citation fait la première page du journal du serveur.', accent: '#d7263d',
+        nom: 'À la une', note: 'La phrase fait la première page du journal du serveur.', accent: '#d7263d',
         dessin(ctx, c, a) {
             const encre = '#17171a', P = `"Playfair Display", "Playfair Display Ext", ${REPLI}, Georgia, serif`, r = hasard(11);
             ctx.fillStyle = '#f3f2ee'; ctx.fillRect(0, 0, L, H);

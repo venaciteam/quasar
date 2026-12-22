@@ -2,7 +2,12 @@ const { SlashCommandBuilder, EmbedBuilder, PermissionFlagsBits, ChannelType } = 
 const { getDb } = require('../../api/services/database');
 const legal = require('../../api/services/legalJournal');
 const images = require('../images');
-const { resolveVariables, fabriquerImage, composerMessage } = require('./welcomeMessage');
+const {
+    resolveVariables, lireReglages, fabriquerImage, envoyerMessage, peutJoindre, permissionAbsente,
+} = require('./welcomeMessage');
+const { enClair } = require('../modules/quotes/text');
+const { getGuildTimezone } = require('../modules/scheduler');
+const { contratAAccepter } = require('./contractGuard');
 const { userError } = require('./errors');
 
 /**
@@ -143,9 +148,8 @@ function createConfigCommand(opts) {
 
                 // Fabriquer l'image peut dépasser les trois secondes laissées par Discord.
                 await interaction.deferReply({ ephemeral: true });
-                await channel.send(await composerMessage(name, config, interaction.member, channel)
-                    || { content: defaultTestMsg(interaction.member) });
-                await interaction.editReply({ content: '✅ Message de test envoyé !' });
+                const { sansImage } = await envoyerMessage(name, config, interaction.member, channel, defaultTestMsg(interaction.member));
+                await interaction.editReply({ content: sansImage ? `⚠️ Message de test envoyé, mais sans son image : ${sansImage}.` : '✅ Message de test envoyé !' });
 
             } else if (sub === 'embed') {
                 const titre = interaction.options.getString('titre') || defaultEmbedTitle;
@@ -177,26 +181,48 @@ function createConfigCommand(opts) {
                 });
 
             } else if (sub === 'image') {
+                const contrat = contratAAccepter(interaction.user.id, 'ces images sont couvertes');
+                if (contrat) return userError(interaction, contrat);
                 if (!images.disponible()) {
                     return userError(interaction, {
                         title: 'Images indisponibles',
-                        cause: 'La machine qui héberge Quasar ne sait pas fabriquer d\'images (il faut un système 64 bits).',
+                        cause: 'La machine qui héberge Quasar ne sait pas fabriquer d\'images : système 32 bits, ou module d\'images absent.',
                         action: `Un embed avec la photo de la personne reste possible : \`/${name} embed\`.`,
                     });
                 }
+
+                const config = db.prepare('SELECT * FROM welcome_config WHERE guild_id = ?').get(interaction.guild.id);
+                const avant = lireReglages(config[imageCol]);
                 const style = interaction.options.getString('style');
-                const reglages = { style, accent: null, text: interaction.options.getString('phrase')?.trim() || null };
+                const saisie = interaction.options.getString('phrase');
+                // Sans phrase, celle déjà réglée reste ; la couleur allait avec le style précédent.
+                const text = saisie ? enClair(saisie, interaction.guild, getGuildTimezone(interaction.guild.id)) || null : avant?.text ?? null;
+                if (text && text.length > images.cards.ACCUEIL_TEXTE_MAX) {
+                    return userError(interaction, {
+                        title: 'Phrase trop longue',
+                        cause: `Une fois les noms de salons et de rôles écrits en entier, elle dépasse ${images.cards.ACCUEIL_TEXTE_MAX} caractères.`,
+                        action: 'Raccourcissez-la, puis relancez la commande.',
+                    });
+                }
+                const reglages = { enabled: true, style, accent: avant?.style === style ? avant.accent ?? null : null, text };
+
                 await interaction.deferReply();
                 ecrireContenu(db, interaction, `UPDATE welcome_config SET ${imageCol} = ? WHERE guild_id = ?`,
                     [JSON.stringify(reglages), interaction.guild.id]);
-                await interaction.editReply({
-                    content: `✅ Image de ${name === 'welcome' ? 'bienvenue' : 'départ'} configurée. La couleur se règle depuis le dashboard. Aperçu :`,
-                    files: [await fabriquerImage(name, reglages, interaction.member)],
-                });
+
+                const lignes = [`✅ Image de ${name === 'welcome' ? 'bienvenue' : 'départ'} activée. La phrase et la couleur se règlent aussi depuis le dashboard.`];
+                const channel = interaction.guild.channels.cache.get(config[channelCol]);
+                if (!config[enabledCol] || !channel) lignes.push(`⚠️ Les messages de ${name === 'welcome' ? 'bienvenue' : 'départ'} sont arrêtés : \`/${name} channel\` les active.`);
+                else if (!peutJoindre(channel)) lignes.push(`⚠️ Le message partira sans son image : ${permissionAbsente(channel)}.`);
+                // L'aperçu est un plus : le réglage est déjà enregistré, son échec n'est pas une erreur.
+                const apercu = await fabriquerImage(name, reglages, interaction.member).catch(() => null);
+                await interaction.editReply({ content: lignes.join('\n'), files: apercu ? [apercu] : [] });
 
             } else if (sub === 'imageoff') {
-                ecrireContenu(db, interaction, `UPDATE welcome_config SET ${imageCol} = NULL WHERE guild_id = ?`,
-                    [interaction.guild.id]);
+                // Le style et la phrase restent, pour la prochaine fois.
+                const avant = lireReglages(db.prepare(`SELECT ${imageCol} AS image FROM welcome_config WHERE guild_id = ?`).get(interaction.guild.id).image);
+                ecrireContenu(db, interaction, `UPDATE welcome_config SET ${imageCol} = ? WHERE guild_id = ?`,
+                    [avant ? JSON.stringify({ ...avant, enabled: false }) : null, interaction.guild.id]);
                 await interaction.reply({
                     embeds: [new EmbedBuilder()
                         .setTitle(`${emoji} Image retirée`)

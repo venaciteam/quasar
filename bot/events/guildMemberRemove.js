@@ -1,6 +1,6 @@
 const { EmbedBuilder } = require('discord.js');
 const { getDb } = require('../../api/services/database');
-const { composerMessage } = require('../utils/welcomeMessage');
+const { envoyerMessage } = require('../utils/welcomeMessage');
 const { sendLog } = require('../utils/logger');
 
 module.exports = {
@@ -28,8 +28,7 @@ module.exports = {
         if (!channel) return;
 
         try {
-            const envoi = await composerMessage('leave', config, member, channel);
-            if (envoi) await channel.send(envoi);
+            await envoyerMessage('leave', config, member, channel);
         } catch (e) {
             console.error('[Quasar] Erreur message leave:', e.message);
         }

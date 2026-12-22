@@ -186,9 +186,9 @@ const snapshots = {
     /** content_id `<guild>` ; kind = 'welcome' | 'leave' */
     welcome(db, guildId, kind) {
         const row = db.prepare(`SELECT ${kind}_message AS message, ${kind}_embed AS embed,
-            CASE WHEN json_valid(${kind}_image) THEN json_extract(${kind}_image, '$.text') END AS image
+            CASE WHEN json_valid(${kind}_image) AND json_extract(${kind}_image, '$.enabled') IS NOT 0 THEN json_extract(${kind}_image, '$.text') END AS image
             FROM welcome_config WHERE guild_id = ?`).get(guildId);
-        // De l'image, seule la phrase est un contenu ; style et couleur sont des réglages.
+        // De l'image, seule la phrase est un contenu, et seulement si elle est publiée.
         if (!row || (!has(row.message) && !has(row.embed) && !has(row.image))) return null;
         return { message: row.message ?? null, embed: row.embed ?? null, image: row.image ?? null };
     },

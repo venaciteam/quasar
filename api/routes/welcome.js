@@ -133,13 +133,14 @@ function lireEmbed(valeur, champ) {
 function lireImage(valeur, champ) {
     if (valeur === undefined || valeur === null || valeur === '') return { value: null };
     if (typeof valeur !== 'object' || Array.isArray(valeur)) return { error: `${LIBELLES[champ]} doit être un objet.` };
-    const inconnue = Object.keys(valeur).find(k => !['style', 'accent', 'text'].includes(k));
-    if (inconnue) return { error: `${LIBELLES[champ]} ne connaît pas le champ « ${inconnue} ». Champs acceptés : style, accent, text.` };
+    const inconnue = Object.keys(valeur).find(k => !['enabled', 'style', 'accent', 'text'].includes(k));
+    if (inconnue) return { error: `${LIBELLES[champ]} ne connaît pas le champ « ${inconnue} ». Champs acceptés : enabled, style, accent, text.` };
     if (typeof valeur.style !== 'string' || !cards.estStyle(valeur.style)) return { error: `${LIBELLES[champ]} demande un style qui n'existe pas.` };
     if (valeur.accent && !cards.estCouleur(valeur.accent)) return { error: `${LIBELLES[champ]} attend une couleur hexadécimale, par exemple #c86e8e.` };
     const texte = lireTexte(valeur.text, { libelle: `${LIBELLES[champ]} (phrase)`, max: cards.ACCUEIL_TEXTE_MAX });
     if (texte.error) return { error: texte.error.replace(' : Discord refuserait de l\'envoyer', '') };
-    return { value: { style: valeur.style, accent: valeur.accent || null, text: texte.value } };
+    // Éteinte, l'image garde ses réglages.
+    return { value: { enabled: valeur.enabled !== false, style: valeur.style, accent: valeur.accent || null, text: texte.value } };
 }
 
 /**
@@ -187,7 +188,7 @@ function validateWelcomeConfig(body) {
 
 /** Ce qui empêcherait une image demandée de partir. Le message, lui, part toujours. */
 function avertissements(req, images) {
-    const voulues = images.filter(i => i.image);
+    const voulues = images.filter(i => i.image && i.image.enabled !== false);
     if (!voulues.length) return [];
     if (!disponible()) return ['La machine qui héberge Quasar ne sait pas fabriquer d\'images : les messages partiront sans elles.'];
     const guild = req.app.get('discordClient')?.guilds?.cache?.get(req.params.guildId);

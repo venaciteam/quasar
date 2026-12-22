@@ -38,8 +38,8 @@ function buildEmbed(embedConfig, member) {
     return embed;
 }
 
-/** Réglages de l'image ({ style, accent, text }), ou null. Une valeur illisible vaut « pas d'image ». */
-function lireImage(json) {
+/** Réglages enregistrés de l'image, activée ou non, ou null. */
+function lireReglages(json) {
     if (!json) return null;
     try {
         const image = JSON.parse(json);
@@ -50,10 +50,10 @@ function lireImage(json) {
 }
 
 /** Ce que dit la carte : les mêmes textes que l'aperçu du dashboard, cf. cards.js. */
-function contenuImage(kind, reglages, member) {
+function contenuImage(kind, reglages, member, nom) {
     return images.cards.contenuAccueil(kind, {
         texte: reglages.text,
-        nom: nettoyer(member.displayName || member.user.username || '').trim() || member.user.username || 'Membre',
+        nom,
         serveur: nettoyer(member.guild.name),
         membres: member.guild.memberCount,
         date: dateLongue(new Date(), member.guild.id),
@@ -61,51 +61,105 @@ function contenuImage(kind, reglages, member) {
 }
 
 async function fabriquerImage(kind, reglages, member) {
-    const contenu = contenuImage(kind, reglages, member);
+    const nom = nettoyer(member.displayName || member.user.username || '').trim() || member.user.username || 'Membre';
+    const contenu = contenuImage(kind, reglages, member, nom);
     const { image, extension } = await images.fabriquerCarte({
         ...contenu,
         photoUrl: member.displayAvatarURL({ extension: 'png', size: 512, forceStatic: true }),
     }, { style: reglages.style, accent: reglages.accent });
-    return { attachment: image, name: `${kind === 'welcome' ? 'bienvenue' : 'depart'}.${extension}`, description: `${contenu.nom} : ${contenu.texte}` };
+    return {
+        attachment: image,
+        name: `${kind === 'welcome' ? 'bienvenue' : 'depart'}.${extension}`,
+        // Au-delà de 1024 caractères, Discord refuserait l'envoi entier, texte compris.
+        description: `${contenu.nom} : ${contenu.texte}`.slice(0, 1024),
+    };
+}
+
+const peutJoindre = channel => channel.permissionsFor?.(channel.guild?.members?.me)?.has(PermissionFlagsBits.AttachFiles) !== false;
+const permissionAbsente = channel => `il me manque la permission « Joindre des fichiers » dans ${channel}`;
+
+// ─── Places ─────────────────────────────────────────────────────────────────
+//
+// Un raid fait arriver des centaines de comptes en quelques secondes, et Discord ne
+// laisse partir qu'un message par seconde environ. Une place est gardée jusqu'à
+// l'ENVOI : les images ne s'empilent pas en mémoire, et un serveur sous raid ne prive
+// pas les autres des leurs. Au-delà, les messages partent sans image.
+const IMAGES_PAR_SERVEUR = 3;
+const places = new Map();
+
+function prendrePlace(guildId) {
+    const prises = places.get(guildId) || 0;
+    if (prises >= IMAGES_PAR_SERVEUR) return false;
+    places.set(guildId, prises + 1);
+    return true;
+}
+function rendrePlace(guildId) {
+    const reste = places.get(guildId) - 1;
+    if (reste > 0) places.set(guildId, reste); else places.delete(guildId);
+}
+
+// Une ligne par minute et par serveur : pendant un raid, le journal reste lisible.
+const signales = new Map();
+function signaler(guildId, kind, raison) {
+    if (Date.now() - (signales.get(guildId) || 0) < 60_000) return;
+    signales.set(guildId, Date.now());
+    console.warn(`[Quasar] Message ${kind} envoyé sans son image sur ${guildId} : ${raison}.`);
 }
 
 /**
- * Le message complet de bienvenue ou de départ : texte, embed, image, selon ce qui est réglé.
+ * Envoie le message de bienvenue ou de départ : texte, embed, image, selon ce qui est réglé.
  *
- * L'image s'ajoute au reste et n'en est jamais la condition. Permission absente, système
- * qui ne sait pas dessiner, vague d'arrivées qui sature la file : le message part sans
- * elle. Si elle était seule, sa phrase la remplace.
+ * L'image s'ajoute au reste et n'en est jamais la condition : quand elle est impossible,
+ * le message part sans elle. Si elle était seule, sa phrase la remplace.
  *
  * @param {'welcome'|'leave'} kind
- * @param {object} config  ligne de welcome_config
- * @returns {Promise<object|null>} null quand rien n'est réglé
+ * @param {object} config   ligne de welcome_config
+ * @param {string} [defaut] texte envoyé quand rien n'est réglé (commandes de test)
+ * @returns {Promise<{ envoye: boolean, sansImage: string|null }>} `sansImage` : la raison
  */
-async function composerMessage(kind, config, member, channel) {
-    const envoi = {};
+async function envoyerMessage(kind, config, member, channel, defaut = null) {
+    const guildId = member.guild.id;
     const content = resolveVariables(config[`${kind}_message`], member);
     const embed = buildEmbed(config[`${kind}_embed`], member);
+    const envoi = {};
     if (content) envoi.content = content;
     if (embed) envoi.embeds = [embed];
 
-    const reglages = lireImage(config[`${kind}_image`]);
-    if (reglages) {
-        try {
-            const moi = member.guild.members.me;
-            if (moi && channel.permissionsFor(moi)?.has(PermissionFlagsBits.AttachFiles) === false) throw new Error('permission « Joindre des fichiers » absente');
-            const fichier = await fabriquerImage(kind, reglages, member);
-            envoi.files = [fichier];
-            if (embed) embed.image = { url: `attachment://${fichier.name}` };
-        } catch (err) {
-            console.warn(`[Quasar] Message ${kind} envoyé sans son image :`, err.message);
-            if (!content && !embed) {
-                const { nom, texte } = contenuImage(kind, reglages, member);
-                envoi.content = `**${escapeMarkdown(nom)}** : ${texte}`;
-                // Le nom et la phrase deviennent un message : ils ne doivent notifier personne.
-                envoi.allowedMentions = { parse: [] };
+    const reglages = lireReglages(config[`${kind}_image`]);
+    let place = false, sansImage = null;
+    try {
+        if (reglages && reglages.enabled !== false) {
+            if (!peutJoindre(channel)) sansImage = permissionAbsente(channel);
+            else if (!(place = prendrePlace(guildId))) sansImage = 'trop d\'images sont demandées en même temps';
+            else {
+                try {
+                    const fichier = await fabriquerImage(kind, reglages, member);
+                    envoi.files = [fichier];
+                    if (embed) embed.image = { url: `attachment://${fichier.name}` };
+                } catch (err) {
+                    sansImage = `sa fabrication a échoué (${err.message})`;
+                }
+            }
+            if (sansImage) {
+                signaler(guildId, kind, sansImage);
+                if (!content && !embed) {
+                    // Le nom d'utilisateur, pas le surnom : libre, celui-ci peut contenir un
+                    // lien déguisé, que le bot publierait en son nom.
+                    const { nom, texte } = contenuImage(kind, reglages, member, escapeMarkdown(member.user.username || 'membre'));
+                    envoi.content = `**${nom}** : ${texte}`;
+                    envoi.allowedMentions = { parse: [] };
+                }
             }
         }
+        if (!Object.keys(envoi).length) {
+            if (!defaut) return { envoye: false, sansImage };
+            envoi.content = defaut;
+        }
+        await channel.send(envoi);
+        return { envoye: true, sansImage };
+    } finally {
+        if (place) rendrePlace(guildId);
     }
-    return Object.keys(envoi).length ? envoi : null;
 }
 
-module.exports = { resolveVariables, buildEmbed, lireImage, fabriquerImage, composerMessage };
+module.exports = { resolveVariables, buildEmbed, lireReglages, fabriquerImage, envoyerMessage, peutJoindre, permissionAbsente };

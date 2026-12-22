@@ -183,13 +183,15 @@ async function traiterMessage(message) {
     if (!lu) return;
     if (lu.refus) return prevenir(message, lu.refus);
 
+    const sature = () => prevenir(message, 'Trop de citations sont arrivées en même temps, celle-ci n\'a pas été transformée. Elle peut être renvoyée dans un instant.');
     const deja = enCours.get(message.guildId) || 0;
-    if (deja >= EN_COURS_MAX) {
-        return prevenir(message, 'Trop de citations sont arrivées en même temps, celle-ci n\'a pas été transformée. Elle peut être renvoyée dans un instant.');
-    }
+    if (deja >= EN_COURS_MAX) return sature();
     enCours.set(message.guildId, deja + 1);
     try {
         await publier(message, lu, row);
+    } catch (err) {
+        if (!err.sature) throw err;
+        await sature();
     } finally {
         const reste = enCours.get(message.guildId) - 1;
         if (reste > 0) enCours.set(message.guildId, reste); else enCours.delete(message.guildId);

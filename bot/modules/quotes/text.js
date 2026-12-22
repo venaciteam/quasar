@@ -128,6 +128,16 @@ function dateCourte(secondes, timeZone) {
     return Number.isNaN(date.getTime()) ? '' : date.toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short', timeZone });
 }
 
+/** Mentions, salons, dates : le texte que Discord affiche à la place de leur code. */
+function codesEnTexte(texte, { nomDe, guild, timeZone }) {
+    return texte
+        .replace(/<@!?(\d{17,20})>/g, (_, id) => `@${nettoyer(nomDe(id))}`)
+        .replace(/<@&(\d{17,20})>/g, (_, id) => `@${nettoyer(guild?.roles?.cache?.get(id)?.name || 'rôle')}`)
+        .replace(/<#(\d{17,20})>/g, (_, id) => `#${nettoyer(guild?.channels?.cache?.get(id)?.name || 'salon')}`)
+        .replace(/<\/([^:>]+):\d{17,20}>/g, '/$1')
+        .replace(/<t:(-?\d{1,13})(?::[a-zA-Z])?>/g, (_, s) => dateCourte(s, timeZone));
+}
+
 /**
  * @param {import('discord.js').Message} message
  * @param {string} [timeZone]
@@ -183,13 +193,8 @@ function lireCitation(message, timeZone = 'Europe/Paris') {
 
     // La mise en forme part AVANT que les noms n'arrivent : un pseudo « _Lou_ » reste entier.
     let texte = sansMiseEnForme(brut)
-        .replace(/<a?:(\w{2,32}):(\d{17,20})>/g, emoji)
-        .replace(/<@!?(\d{17,20})>/g, (_, id) => `@${nettoyer(nomDe(id))}`)
-        .replace(/<@&(\d{17,20})>/g, (_, id) => `@${nettoyer(guild?.roles?.cache?.get(id)?.name || 'rôle')}`)
-        .replace(/<#(\d{17,20})>/g, (_, id) => `#${nettoyer(guild?.channels?.cache?.get(id)?.name || 'salon')}`)
-        .replace(/<\/([^:>]+):\d{17,20}>/g, '/$1')
-        .replace(/<t:(-?\d{1,13})(?::[a-zA-Z])?>/g, (_, s) => dateCourte(s, timeZone))
-        .trim();
+        .replace(/<a?:(\w{2,32}):(\d{17,20})>/g, emoji);
+    texte = codesEnTexte(texte, { nomDe, guild, timeZone }).trim();
     if (texte.split('\n').length > LIGNES_MAX) texte = texte.replace(/\n/g, ' ');
 
     const taille = longueur(texte);
@@ -204,4 +209,11 @@ function lireCitation(message, timeZone = 'Europe/Paris') {
     };
 }
 
-module.exports = { lireCitation, nettoyer, REFUS };
+/** Une phrase saisie dans une commande, telle qu'une image doit l'écrire. */
+function enClair(texte, guild, timeZone) {
+    const sansEmoji = sansMiseEnForme(nettoyer(texte)).replace(/<a?:(\w{2,32}):\d{17,20}>/g, ':$1:');
+    const nomDe = id => guild?.members?.cache?.get(id)?.displayName || 'membre';
+    return codesEnTexte(sansEmoji, { nomDe, guild, timeZone }).replace(/\s+/g, ' ').trim();
+}
+
+module.exports = { lireCitation, enClair, nettoyer, REFUS };

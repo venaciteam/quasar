@@ -1,6 +1,6 @@
 const { EmbedBuilder } = require('discord.js');
 const { getDb } = require('../../api/services/database');
-const { composerMessage } = require('../utils/welcomeMessage');
+const { envoyerMessage } = require('../utils/welcomeMessage');
 const { sendLog } = require('../utils/logger');
 const { handleMemberJoin } = require('../modules/antiraid');
 
@@ -9,8 +9,7 @@ async function accueillir(member, db) {
         const config = db.prepare('SELECT * FROM welcome_config WHERE guild_id = ?').get(member.guild.id);
         if (!config?.welcome_enabled || !config.welcome_channel) return;
         const channel = member.guild.channels.cache.get(config.welcome_channel);
-        const envoi = channel && await composerMessage('welcome', config, member, channel);
-        if (envoi) await channel.send(envoi);
+        if (channel) await envoyerMessage('welcome', config, member, channel);
     } catch (e) {
         console.error('[Quasar] Erreur message welcome:', e.message);
     }
