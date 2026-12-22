@@ -68,6 +68,19 @@ module.exports = {
             SELECT COUNT(*) AS n FROM tempvoice_preferences WHERE guild_id = ? AND user_id = ?
         `, [guildId, userId]) || { n: 0 }).n;
 
+        // Cas d'arbitrage : une sanction proposée par la modération automatique,
+        // qu'une personne de l'équipe doit valider ou écarter.
+        const arbitrages = safeGet(db, `
+            SELECT COUNT(*) AS total,
+                   COALESCE(SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END), 0) AS enAttente
+            FROM defer_cases
+            WHERE guild_id = ? AND target_user_id = ?
+        `, [guildId, userId]) || { total: 0, enAttente: 0 };
+
+        const demandesCount = (safeGet(db, `
+            SELECT COUNT(*) AS n FROM erasure_requests WHERE guild_id = ? AND subject_id = ?
+        `, [guildId, userId]) || { n: 0 }).n;
+
         // ── Construction de l'embed (ton accessible, non juridique) ───────────
         const embed = new EmbedBuilder()
             .setTitle('🔒 Les données que Quasar traite vous concernant')
@@ -118,7 +131,29 @@ module.exports = {
             });
         }
 
-        // 5. Exercice des droits — fidèle au partage des rôles : l'admin décide,
+        // 5. Arbitrages et demandes de suppression — comme les préférences, affichés
+        //    seulement s'ils existent. Le droit d'accès doit couvrir tout ce que
+        //    Quasar enregistre au nom de la personne, y compris ses propres demandes.
+        if (arbitrages.total > 0) {
+            embed.addFields({
+                name: '🧑‍⚖️ Dossiers d\'arbitrage vous concernant',
+                value:
+                    `**${arbitrages.total}** dossier(s) où la modération automatique a proposé une sanction à l\'équipe du serveur` +
+                    (arbitrages.enAttente > 0 ? `, dont **${arbitrages.enAttente}** en attente de décision.` : ' (tous tranchés).') +
+                    '\nPour en connaître le détail, adressez-vous à l\'équipe d\'administration du serveur.',
+            });
+        }
+
+        if (demandesCount > 0) {
+            embed.addFields({
+                name: '📨 Vos demandes de suppression',
+                value:
+                    `**${demandesCount}** demande(s) déposée(s) sur ce serveur. Quasar en garde la trace pour prouver ` +
+                    'qu\'elles ont été reçues et traitées.',
+            });
+        }
+
+        // 6. Exercice des droits — fidèle au partage des rôles : l'admin décide,
         //    Venacity route et exécute.
         embed.addFields({
             name: '✅ Comment exercer vos droits',

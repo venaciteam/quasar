@@ -40,7 +40,7 @@ const ADMIN_COMMANDS = [
     ['/voicerole', 'Rôles liés au vocal'],
     ['/tempvoice setup', 'Salons vocaux temporaires'],
     ['/embed', 'Créer et envoyer des embeds'],
-    ['/customcmd', 'Commandes personnalisées'],
+    ['/cmd', 'Commandes personnalisées'],
 ];
 
 function formatList(entries) {

@@ -1,6 +1,11 @@
 const { SlashCommandBuilder, EmbedBuilder, PermissionFlagsBits } = require('discord.js');
 const { getDb } = require('../../api/services/database');
 
+// Un embed Discord a une description plafonnée : on n'affiche que les plus récents,
+// et le pied de l'embed DIT ce qui manque. Une liste coupée en silence se lit comme
+// une liste complète.
+const MAX_AFFICHES = 15;
+
 module.exports = {
     data: new SlashCommandBuilder()
         .setName('warns')
@@ -24,17 +29,20 @@ module.exports = {
         }
 
         const activeWarns = warns.filter(w => w.active);
-        const lines = warns.slice(0, 15).map(w => {
+        const lines = warns.slice(0, MAX_AFFICHES).map(w => {
             const status = w.active ? '🟡' : '⚪';
             const date = new Date(w.created_at + 'Z').toLocaleDateString('fr-FR');
             return `${status} **#${w.id}** — ${w.reason} (par <@${w.moderator_id}> le ${date})`;
         });
 
+        const pied = `${activeWarns.length} actif(s) / ${warns.length} total`
+            + (warns.length > MAX_AFFICHES ? ` · seuls les ${MAX_AFFICHES} plus récents sont affichés` : '');
+
         const embed = new EmbedBuilder()
             .setTitle(`📋 Avertissements de ${target.tag}`)
             .setColor(0xf1c40f)
             .setDescription(lines.join('\n'))
-            .setFooter({ text: `${activeWarns.length} actif(s) / ${warns.length} total` })
+            .setFooter({ text: pied })
             .setTimestamp();
 
         await interaction.reply({ embeds: [embed] });
