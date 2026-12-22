@@ -606,6 +606,18 @@ function initTables() {
             updated_at INTEGER NOT NULL DEFAULT (unixepoch())
         );
 
+        -- Citations : un salon par serveur, et l'apparence des images. Les citations
+        -- elles-mêmes ne sont pas enregistrées, elles vivent dans Discord.
+        CREATE TABLE IF NOT EXISTS quotes_config (
+            guild_id TEXT PRIMARY KEY,
+            channel_id TEXT,
+            enabled INTEGER NOT NULL DEFAULT 0,
+            style TEXT NOT NULL DEFAULT 'nebuleuse',
+            accent TEXT,                           -- #rrggbb, NULL = couleur du style
+            created_at INTEGER NOT NULL DEFAULT (unixepoch()),
+            updated_at INTEGER NOT NULL DEFAULT (unixepoch())
+        );
+
         -- Salon d'arbitrage : où poster les cas au lieu de punir directement.
         CREATE TABLE IF NOT EXISTS defer_config (
             guild_id TEXT PRIMARY KEY,

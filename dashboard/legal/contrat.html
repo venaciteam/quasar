@@ -267,8 +267,8 @@
         <header class="legal-header">
             <h1>Contrat de sous-traitance des données personnelles — Instance Quasar hébergée par Venacity</h1>
             <div class="legal-meta">
-                <span class="legal-badge">Version 1.1</span>
-                <span class="legal-badge legal-badge--muted">2 novembre 2026</span>
+                <span class="legal-badge">Version 1.2</span>
+                <span class="legal-badge legal-badge--muted">22 décembre 2026</span>
                 <span class="legal-badge legal-badge--muted">Article 28 du RGPD</span>
             </div>
         </header>
@@ -279,8 +279,8 @@
         </div>
 
         <div class="callout callout--important">
-            <div class="callout__title">❗ Version 1.1 — 2 novembre 2026</div>
-            <p>La base de l'Instance est désormais sauvegardée chaque nuit, sous forme <strong>chiffrée</strong>, chez Cloudflare (R2, Union européenne), et conservée 15 jours au plus. Cloudflare prend donc un nouveau rôle de sous-traitant ultérieur : conformément à l'article 16, cette version doit être acceptée de nouveau. Articles modifiés : 7, 8 et 12.</p>
+            <div class="callout__title">❗ Version 1.2 — 22 décembre 2026</div>
+            <p>Quasar propose une nouvelle fonction, <strong>les citations</strong> : dans un salon choisi par vos soins, chaque phrase écrite devient une image avec le nom et la photo de la personne citée. Elle est arrêtée tant que vous ne l'activez pas, et ni les phrases ni les images ne sont enregistrées sur l'Instance. La portée du traitement s'étend : conformément à l'article 16, cette version doit être acceptée de nouveau. Articles modifiés : 3 et 4.</p>
         </div>
 
 
@@ -357,7 +357,7 @@
                 <tbody>
                     <tr><td><strong>Objet</strong></td><td>Héberger et faire fonctionner le robot Quasar pour le compte du Responsable de traitement, afin qu'il puisse configurer et utiliser les modules de son serveur Discord.</td></tr>
                     <tr><td><strong>Nature des opérations</strong></td><td>Collecte, enregistrement, structuration, conservation, consultation, communication (au sein du serveur Discord concerné) et effacement des données, selon les modules activés.</td></tr>
-                    <tr><td><strong>Finalité</strong></td><td>Assurer le fonctionnement des seules fonctions activées par le Responsable : modération, tickets, messages de bienvenue et de départ, rôles automatiques, salons vocaux temporaires, embeds, commandes personnalisées, rappels programmés.</td></tr>
+                    <tr><td><strong>Finalité</strong></td><td>Assurer le fonctionnement des seules fonctions activées par le Responsable : modération, tickets, messages de bienvenue et de départ, rôles automatiques, salons vocaux temporaires, embeds, commandes personnalisées, rappels programmés, citations.</td></tr>
                     <tr><td><strong>Durée</strong></td><td>Le traitement dure <strong>tant que le robot est présent sur le serveur</strong> du Responsable. À son retrait, les données sont supprimées après un <strong>délai de grâce de 7 jours</strong> (voir <a href="#art-12">Article 12</a>).</td></tr>
                 </tbody>
             </table>
@@ -376,17 +376,19 @@
                     <tr><td><strong>Identifiants Discord</strong></td><td>Identifiants numériques de serveurs, salons, rôles, membres et modérateur·rices</td><td>Membres du serveur, équipe de modération</td></tr>
                     <tr><td><strong>Sanctions de modération</strong></td><td>Type, motif, durée, identifiant de la personne sanctionnée et de celle qui sanctionne</td><td>Membres sanctionnés, modérateur·rices</td></tr>
                     <tr><td><strong>Métadonnées de tickets</strong></td><td>Ouverture, fermeture, motif de fermeture (sans le contenu des échanges)</td><td>Membres ayant ouvert un ticket</td></tr>
-                    <tr><td><strong>Configurations de serveur</strong></td><td>Messages de bienvenue, rôles automatiques, panneaux de réaction, commandes personnalisées, salons vocaux temporaires, rappels</td><td>Membres visés par ces configurations</td></tr>
+                    <tr><td><strong>Configurations de serveur</strong></td><td>Messages de bienvenue, rôles automatiques, panneaux de réaction, commandes personnalisées, salons vocaux temporaires, rappels, salon et apparence des citations</td><td>Membres visés par ces configurations</td></tr>
+                    <tr><td><strong>Citations</strong></td><td>Dans le seul salon choisi par le Responsable : texte du message, nom affiché et photo de profil de la personne citée, identifiants de cette personne et de celle qui a ajouté la citation. Ces éléments servent à composer une image publiée dans le même salon ; ils ne sont pas enregistrés dans la base</td><td>Personnes citées, personnes qui ajoutent une citation</td></tr>
                 </tbody>
             </table>
         </div>
         <div class="callout callout--success">
             <div class="callout__title">✅ Ce que l'Instance ne conserve pas</div>
             <p>Depuis le 25 juillet 2026, <strong>les transcriptions des conversations de tickets ne sont plus conservées</strong> : à la fermeture d'un ticket, la transcription est déposée en pièce jointe dans le serveur Discord du Responsable, puis n'est jamais enregistrée dans la base de Venacity. La trace de la conversation reste chez le Responsable, sous sa responsabilité.</p>
+            <p><strong>Les citations ne sont pas enregistrées non plus</strong> : le message est lu, transformé en image et publié dans le salon où il a été écrit, puis l'original est supprimé. Ni la phrase, ni la photo, ni l'image ne restent sur l'Instance. La personne citée, celle qui a ajouté la citation et l'équipe de modération peuvent retirer l'image à tout moment, par un bouton placé sous celle-ci.</p>
         </div>
         <div class="callout callout--tip">
             <div class="callout__title">💡 Des données pseudonymes par nature</div>
-            <p>Quasar ne demande ni nom, ni adresse, ni e-mail, ni mot de passe. Il ne manipule que des <strong>identifiants techniques Discord</strong>. Cela ne les fait pas sortir du champ des données personnelles, mais réduit sensiblement le risque en cas d'incident.</p>
+            <p>Quasar ne demande ni nom, ni adresse, ni e-mail, ni mot de passe. Il n'enregistre que des <strong>identifiants techniques Discord</strong> et les informations qui s'y rattachent. Cela ne les fait pas sortir du champ des données personnelles, mais réduit sensiblement le risque en cas d'incident.</p>
         </div>
 
         <!-- ARTICLE 5 -->
@@ -595,7 +597,8 @@
             <table>
                 <thead><tr><th>Version</th><th>Date</th><th>Modifications</th></tr></thead>
                 <tbody>
-                    <tr><td><strong>1.1</strong> (révision du 4 novembre 2026)</td><td>4 novembre 2026</td><td>Révision rédactionnelle sans nouvelle acceptation (article 16) : le projet de société étant abandonné, retrait de l'encadré « société en cours de constitution » et de l'adresse postale (article 2.1). Le Sous-traitant reste la même personne physique.</td></tr>
+                    <tr><td><strong>1.2</strong></td><td>22 décembre 2026</td><td>Nouvelle fonction, les citations : articles 3 et 4. Elle lit le texte des messages d'un salon choisi par le Responsable et utilise la photo de profil de la personne citée, sans les enregistrer. Portée du traitement étendue : nouvelle acceptation requise (article 16).</td></tr>
+                    <tr><td>1.1 (révision du 4 novembre 2026)</td><td>4 novembre 2026</td><td>Révision rédactionnelle sans nouvelle acceptation (article 16) : le projet de société étant abandonné, retrait de l'encadré « société en cours de constitution » et de l'adresse postale (article 2.1). Le Sous-traitant reste la même personne physique.</td></tr>
                     <tr><td>1.1</td><td>2 novembre 2026</td><td>Sauvegardes chiffrées stockées chez Cloudflare (R2, UE) : articles 7, 8 et 12. Nouveau rôle d'un sous-traitant ultérieur : nouvelle acceptation requise (article 16).</td></tr>
                     <tr><td>1.0</td><td>28 août 2026</td><td>Version initiale. Contractualise le partage des rôles décrit dans les CGU (§ 6.9) et la politique de confidentialité (§ 4.9). Couvre l'ensemble de l'article 28.3 du RGPD. Engagement de notification des violations sous 24 heures. Mécanisme de traitement des demandes des personnes par catégorie.</td></tr>
                 </tbody>
@@ -603,7 +606,7 @@
         </div>
 
         <footer class="legal-footer">
-            <p>Contrat de sous-traitance — Instance Quasar hébergée par Venacity · Version 1.1 (2 novembre 2026)<br>
+            <p>Contrat de sous-traitance — Instance Quasar hébergée par Venacity · Version 1.2 (22 décembre 2026)<br>
             Logiciel libre sous licence AGPL-3.0 — <a href="https://github.com/venaciteam/quasar" target="_blank" rel="noopener noreferrer">code source</a> · <a href="https://vena.city" target="_blank" rel="noopener noreferrer">Venacity</a></p>
         </footer>
     </div>

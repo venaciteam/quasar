@@ -13,6 +13,7 @@
 | 🛡️ **Modération** | Warn, mute, kick, ban, clear, historique des sanctions, logs automatiques |
 | 🤖 **Modération auto** — *bêta* | AutoMod de Discord piloté depuis le dashboard, escalade par avertissements, anti-raid, salon piège et arbitrage. Tout arrive désactivé |
 | 👋 **Welcome / Leave** | Messages de bienvenue et départ avec embed + avatar |
+| 💬 **Citations** | Un salon où chaque phrase devient une image signée : photo de profil, nom, date. Six styles, couleur au choix, retrait par la personne citée |
 | 🎭 **Reaction Roles** | Panels avec emojis, mode unique ou multiple, toggle au clic |
 | ✅ **Autoroles** | Rôles attribués automatiquement à l'arrivée |
 | 🔊 **Rôles vocaux** | Rôle donné en vocal, retiré à la déconnexion |
@@ -186,7 +187,7 @@ Vous n'avez normalement pas à faire ça vous-même : **le script d'installation
 >
 > - **Voir les salons** et **Envoyer des messages** — sans elles, aucun message de bienvenue, aucun panneau de tickets, aucune réponse ;
 > - **Intégrer des liens** — la quasi-totalité des réponses de Quasar sont des embeds ; sans cette permission elles n'apparaissent pas ;
-> - **Joindre des fichiers** — le transcript d'un ticket est remis en pièce jointe à la fermeture. Sans elle, Quasar **refuse de fermer le ticket** plutôt que de perdre la conversation ;
+> - **Joindre des fichiers** — le transcript d'un ticket est remis en pièce jointe à la fermeture. Sans elle, Quasar **refuse de fermer le ticket** plutôt que de perdre la conversation. Les citations en ont besoin aussi, pour publier leurs images ;
 > - **Lire l'historique des messages** — nécessaire à `/clear` et à la constitution des transcripts ;
 > - **Ajouter des réactions** — le bot pose lui-même les réactions des panneaux de rôles.
 >
@@ -195,7 +196,7 @@ Vous n'avez normalement pas à faire ça vous-même : **le script d'installation
 > - **Gérer les salons** — tickets et salons vocaux temporaires ;
 > - **Déplacer des membres** — TempVoice déplace la personne dans le salon qu'il vient de créer pour elle. Sans cette permission, le salon est créé et elle reste dans le salon d'accueil, sans explication ;
 > - **Gérer les rôles** — autoroles, reaction roles, rôles vocaux ;
-> - **Gérer les messages** — `/clear` ;
+> - **Gérer les messages** — `/clear`, et les citations, pour retirer le message que l'image remplace ;
 > - **Expulser des membres** — `/kick` et les expulsions automatiques ;
 > - **Bannir des membres** — `/ban`, mais aussi vérifier quels bannissements sont encore en vigueur avant de purger d'anciennes sanctions, et lever un bannissement temporaire à son échéance ;
 > - **Modérer les membres** — toutes les exclusions temporaires : `/mute`, l'escalade par avertissements, l'anti-raid, et celles posées par une règle AutoMod ;
@@ -255,6 +256,17 @@ Deux choses valent d'être sues avant de se lancer sur un Pi :
 | `/welcome channel/message/embed/test/off` | Configurer les messages de bienvenue |
 | `/leave channel/message/embed/test/off` | Configurer les messages de départ |
 
+### Citations
+| Commande | Description |
+|----------|-------------|
+| `/citations salon #salon` | Choisir le salon et activer les citations |
+| `/citations style` | Changer l'apparence des images |
+| `/citations off` | Arrêter les citations |
+
+Dans ce salon, chaque phrase écrite devient une image et le message d'origine disparaît. La citation est signée par la personne qui écrit, ou par la personne mentionnée au début ou à la fin du message. Le bouton « Retirer », sous l'image, répond à la personne citée, à celle qui l'a ajoutée et à l'équipe de modération. Les réponses, les liens seuls et les messages avec une pièce jointe ne sont pas transformés.
+
+**Ni les phrases ni les images ne sont gardées en base** : elles vivent dans Discord. Le journal de conservation légal note qu'une citation a été ajoutée ou retirée, sans son texte. La fabrication d'images demande un système 64 bits ; ailleurs, les citations partent en embed.
+
 ### Rôles
 | Commande | Description |
 |----------|-------------|
@@ -312,7 +324,7 @@ Le détail des réglages se fait dans le dashboard, qui les explique au fil de l
 | **Anti-raid** | Détecte les vagues d'arrivées (N arrivées en X secondes), peut exiger un âge de compte minimum, et dispose d'un mode panique |
 | **Salon piège et arbitrage** | Un salon où quiconque écrit est traité comme un compte automatisé, et un salon où l'équipe tranche au lieu de laisser la sanction tomber |
 
-**Quasar ne lit pas tes messages pour autant.** L'onglet AutoMod pilote les règles de Discord, il n'embarque aucun moteur de scan : c'est Discord qui filtre, en amont du bot, et les messages bloqués n'arrivent même pas jusqu'à Quasar. Ce qui remonte, c'est le déclenchement — journalisé dans le salon de logs et rangé dans l'historique des sanctions (`/sanctions`), au même titre qu'une sanction manuelle. Quasar n'ajoute jamais de sanction par-dessus celle de Discord : ce serait punir deux fois le même message.
+**La modération automatique ne lit pas les messages pour autant.** L'onglet AutoMod pilote les règles de Discord, il n'embarque aucun moteur de scan : c'est Discord qui filtre, en amont du bot, et les messages bloqués n'arrivent même pas jusqu'à Quasar. Ce qui remonte, c'est le déclenchement — journalisé dans le salon de logs et rangé dans l'historique des sanctions (`/sanctions`), au même titre qu'une sanction manuelle. Quasar n'ajoute jamais de sanction par-dessus celle de Discord : ce serait punir deux fois le même message.
 
 **L'escalade remplace les anciennes sanctions automatiques.** La cascade « mute à 3, kick à 5, ban à 8 » du module Modération n'existe plus ; les paliers la remplacent, avec des sanctions composables (`delete, tempmute 20m`) et jusqu'à dix paliers par serveur. **Tes réglages existants sont repris automatiquement au premier démarrage**, actifs, à l'identique — tu n'as rien à ressaisir. Un seul palier s'applique par avertissement : le plus haut atteint.
 
