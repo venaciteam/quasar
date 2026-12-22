@@ -116,6 +116,7 @@ async function loadQuotes(container, guildId) {
         ${renderCommandsBlock([
             ['/citations salon #salon', 'Choisir le salon et activer les citations'],
             ['/citations style', 'Changer l\'apparence des images'],
+            ['/citations explication', 'Envoyer dans le salon un message qui explique comment faire'],
             ['/citations off', 'Arrêter les citations'],
         ])}
     `;

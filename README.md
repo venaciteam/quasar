@@ -261,6 +261,7 @@ Deux choses valent d'être sues avant de se lancer sur un Pi :
 |----------|-------------|
 | `/citations salon #salon` | Choisir le salon et activer les citations |
 | `/citations style` | Changer l'apparence des images |
+| `/citations explication` | Envoyer dans le salon un message qui explique comment faire, avec un exemple |
 | `/citations off` | Arrêter les citations |
 
 Dans ce salon, chaque phrase écrite devient une image et le message d'origine disparaît. La citation est signée par la personne qui écrit, ou par la personne mentionnée au début ou à la fin du message. Le bouton « Retirer », sous l'image, répond à la personne citée, à celle qui l'a ajoutée et à l'équipe de modération. Les réponses et les messages avec un lien ou une pièce jointe ne sont pas transformés, et une personne qui n'a pas accès au salon ne peut pas être citée.

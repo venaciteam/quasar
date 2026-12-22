@@ -33,9 +33,17 @@ const ANALYSE_MAX = 1500;
 const segments = new Intl.Segmenter('fr');
 const longueur = texte => [...segments.segment(texte)].length;
 
+// Une date dans les premiers mots, puis deux-points : « 12/03/2025 : », « 12 mars : »,
+// « mars 2025 : ». Lue sur un début de message borné.
+const MOIS = 'janv(?:ier)?|f[ée]vr?(?:ier)?|mars|avr(?:il)?|mai|juin|juil(?:let)?|ao[ûu]t|sept(?:embre)?|oct(?:obre)?|nov(?:embre)?|d[ée]c(?:embre)?';
+const DATE_EN_TETE = new RegExp(`^[^:\\n]{0,60}?(?:\\d{1,2}[/.-]\\d{1,2}(?:[/.-]\\d{2,4})?|\\d{1,2}(?:er)? (?:${MOIS})\\b|(?:${MOIS})\\.? \\d{4})[^:\\n]{0,40}:`, 'i');
+
 const REFUS = {
     long: n => `Cette citation fait ${n} caractères, l'image en accepte ${cards.TEXTE_MAX} au plus. Le message reste en place : une version plus courte peut être envoyée.`,
     absent: () => 'La personne mentionnée n\'a pas accès à ce salon : elle ne pourrait pas retirer sa citation. Le message reste en place.',
+    // Habitude d'avant : « Mochi, 12/03/2025 : la phrase ». Transformé tel quel, le message
+    // serait signé par la personne qui l'écrit, avec le nom et la date dans la phrase.
+    ancien: () => 'Plus besoin d\'écrire le nom ni la date : la phrase suffit, avec la mention de la personne à la fin. Le message reste en place, il peut être renvoyé ainsi.',
     masque: () => 'Cette citation contient un passage masqué, que l\'image révélerait. Le message reste en place.',
 };
 
@@ -141,6 +149,8 @@ function lireCitation(message, timeZone = 'Europe/Paris') {
     }
     // Avant de toucher à la mention : `||secret|| @Mochi` est un passage masqué complet.
     if (/\|\|[^|]/.test(brut) && brut.indexOf('||') !== brut.lastIndexOf('||')) return { refus: REFUS.masque() };
+
+    if (DATE_EN_TETE.test(brut.slice(0, 120).replace(/[*_~`]/g, ''))) return { refus: REFUS.ancien() };
 
     let citeId = message.author.id;
     const debut = mentionAuDebut(brut);

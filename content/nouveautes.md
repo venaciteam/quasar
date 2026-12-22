@@ -23,7 +23,7 @@
   « ## » est ignoré.
 -->
 
-## 🌌 Quasar — v4.15.0
+## 🌌 Quasar — v4.16.0
 ### Les phrases cultes de votre serveur, en images
 > *22 décembre 2026*
 
@@ -32,6 +32,7 @@
 - Six styles au choix, de l'affiche de cinéma à la une de journal, avec la couleur que vous voulez. L'aperçu du dashboard montre exactement ce qui sera publié.
 - La personne citée peut retirer sa citation d'un clic, sans demander à personne. Celle qui l'a ajoutée et l'équipe de modération aussi. Une personne qui n'a pas accès au salon ne peut pas être citée.
 - Ni les phrases ni les images ne sont enregistrées : elles restent dans votre salon Discord. La fonction est arrêtée tant que vous ne l'activez pas, depuis la page « Citations » du dashboard ou avec `/citations salon`.
+- `/citations explication` envoie dans le salon un message qui montre comment faire, avec un exemple. Pratique pour prévenir tout le monde avant d'activer la fonction.
 
 **🔧 Améliorations**
 - Sur l'instance publique, le contrat évolue pour couvrir les citations : il vous sera présenté à votre prochaine visite sur le dashboard.

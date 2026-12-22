@@ -1,11 +1,17 @@
 const { SlashCommandBuilder, EmbedBuilder, PermissionFlagsBits, ChannelType } = require('discord.js');
 const { cards } = require('../images');
-const { lireConfig, enregistrerConfig, estSalonPiege, permissionsManquantes } = require('../modules/quotes');
+const { lireConfig, enregistrerConfig, estSalonPiege, permissionsManquantes, envoyerExplication } = require('../modules/quotes');
 const { userError } = require('../utils/errors');
 const { isContractRequired, hasAcceptedCurrent } = require('../../api/services/contract');
 
 const reponse = (titre, description) => ({
     embeds: [new EmbedBuilder().setTitle(titre).setColor(0xDE3163).setDescription(description)],
+});
+
+const permissionsRefusees = (channel, manquantes) => ({
+    title: 'Permissions manquantes',
+    cause: `Dans ${channel}, il me manque : ${manquantes.join(', ')}.`,
+    action: 'Accordez-les à mon rôle dans ce salon, puis relancez la commande.',
 });
 
 module.exports = {
@@ -21,6 +27,7 @@ module.exports = {
             .setDescription('Choisir l\'apparence des images')
             .addStringOption(opt => opt.setName('style').setDescription('Le style').setRequired(true)
                 .addChoices(...Object.entries(cards.STYLES).map(([value, s]) => ({ name: s.nom, value })))))
+        .addSubcommand(sub => sub.setName('explication').setDescription('Envoyer dans le salon des citations un message qui explique comment faire'))
         .addSubcommand(sub => sub.setName('off').setDescription('Arrêter les citations'))
         .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild),
 
@@ -49,17 +56,14 @@ module.exports = {
             }
             const manquantes = permissionsManquantes(channel);
             if (manquantes.length) {
-                return userError(interaction, {
-                    title: 'Permissions manquantes',
-                    cause: `Dans ${channel}, il me manque : ${manquantes.join(', ')}.`,
-                    action: 'Accordez-les à mon rôle dans ce salon, puis relancez la commande.',
-                });
+                return userError(interaction, permissionsRefusees(channel, manquantes));
             }
             enregistrerConfig(guildId, { enabled: 1, channel_id: channel.id });
             return interaction.reply(reponse('💬 Citations activées',
                 `Chaque phrase écrite dans ${channel} devient une image, et le message d'origine disparaît.\n\n`
                 + 'Pour citer quelqu\'un d\'autre, ajoutez sa mention **au début ou à la fin** du message.\n'
-                + 'Les réponses et les messages avec un lien ou une pièce jointe restent des messages ordinaires.'));
+                + 'Les réponses et les messages avec un lien ou une pièce jointe restent des messages ordinaires.\n\n'
+                + '`/citations explication` envoie la consigne dans le salon, pour tout le monde.'));
         }
 
         if (sub === 'style') {
@@ -67,6 +71,25 @@ module.exports = {
             // La couleur choisie allait avec le style précédent : retour à celle d'origine.
             enregistrerConfig(guildId, { style, accent: null });
             return interaction.reply(reponse('🎨 Style enregistré', `Les prochaines citations utiliseront **${cards.STYLES[style].nom}**. La couleur se règle depuis le dashboard.`));
+        }
+
+        if (sub === 'explication') {
+            const config = lireConfig(guildId);
+            const channel = config.channel_id && interaction.guild.channels.cache.get(config.channel_id);
+            if (!channel) {
+                return userError(interaction, {
+                    title: 'Aucun salon de citations',
+                    cause: 'Le message d\'explication part dans le salon des citations, et aucun n\'est choisi.',
+                    action: 'Choisissez-le dans la page « Citations » du dashboard : il s\'enregistre même sans activer la fonction.',
+                });
+            }
+            const manquantes = permissionsManquantes(channel);
+            if (manquantes.length) return userError(interaction, permissionsRefusees(channel, manquantes));
+            // Fabriquer l'exemple peut dépasser les trois secondes laissées par Discord.
+            await interaction.deferReply({ ephemeral: true });
+            await envoyerExplication(channel);
+            return interaction.editReply(reponse('💬 Explication envoyée', `Le message est dans ${channel}. L'épingler le garde sous la main.`
+                + (config.enabled ? '' : '\n\nLes citations sont encore **arrêtées** : elles s\'activent depuis le dashboard, ou avec `/citations salon`.')));
         }
 
         if (!lireConfig(guildId).enabled) return interaction.reply({ ...reponse('💬 Citations', 'Elles sont déjà arrêtées.'), ephemeral: true });
