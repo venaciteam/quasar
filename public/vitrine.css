@@ -290,6 +290,36 @@ html[data-dashboard-cta="on"] .qv-cta-off { display: none !important; }
 /* Sans script : tous les panneaux visibles, les uns sous les autres. */
 html:not(.qv-js) .qv-panel { display: block; margin-bottom: 18px; }
 
+/* ── En images : citations, arrivées, départs (cards-demo.js) ── */
+.qv-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: start; max-width: 760px; margin: 44px auto 0; }
+.qv-cards .qv-chat { box-shadow: 0 30px 70px #0009, var(--qv-glow); }
+#images:not(.is-live) :is(.qv-cards__controls, .qv-cards__live) { display: none; }
+.is-live .qv-cards { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); max-width: none; }
+.qv-cards__image { margin-top: 8px; }
+.qv-cards__image > *, .qv-cards__shot { display: block; width: 100%; height: auto; border-radius: 8px; }
+.qv-cards [hidden] { display: none; }
+.qv-cards__shot { margin-top: 6px; }
+/* La fenêtre du dashboard passe sur le bord droit : l'image reste entière. */
+.qv-pane--left .qv-cards__shot { width: 78%; }
+.qv-cards__types { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--qv-line); border-radius: 999px; background: color-mix(in srgb, var(--qv-surface) 80%, transparent); }
+.qv-cards__types button { flex: 1; min-height: 40px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--text-secondary); font: 700 14px var(--font-family); cursor: pointer; transition: background .25s, color .25s; }
+.qv-cards__types button:hover { color: var(--text-primary); }
+.qv-cards__types [aria-pressed="true"] { background: var(--qv-accent-soft); color: var(--accent); }
+.qv-cards__label { display: block; margin: 22px 0 8px; color: var(--text-primary); font-size: 14px; font-weight: 700; }
+.qv-cards__input { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--qv-line); border-radius: var(--qv-r-md); background: var(--qv-surface); color: var(--text-primary); font: 500 16px var(--font-family); }
+.qv-cards__styles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.qv-cards__styles button { padding: 0; border: 0; background: none; color: var(--text-secondary); font: 500 13px/1.3 var(--font-family); text-align: left; cursor: pointer; }
+.qv-cards__styles canvas { display: block; width: 100%; height: auto; margin-bottom: 7px; border-radius: 6px; outline: 2px solid transparent; outline-offset: 2px; transition: outline-color .2s; }
+.qv-cards__styles [aria-pressed="true"] { color: var(--text-primary); font-weight: 700; }
+.qv-cards__styles [aria-pressed="true"] canvas { outline-color: var(--accent); }
+.qv-cards__colors { display: flex; flex-wrap: wrap; gap: 4px; margin-left: -6px; }
+.qv-cards__colors button { width: 40px; height: 40px; padding: 5px; border: 2px solid transparent; border-radius: 50%; background: none; cursor: pointer; }
+.qv-cards__colors button::before { content: ''; display: block; height: 100%; border-radius: 50%; background: var(--c); }
+.qv-cards__colors [aria-pressed="true"] { border-color: var(--text-primary); }
+.qv-cards__controls :is(button, input):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.qv-cards__facts { margin-top: 36px; }
+.qv-cards__facts h3 { margin-top: 0; }
+
 /* Modules */
 .qv-modules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 44px 0 0; padding: 0; list-style: none; }
 .qv-module { position: relative; padding: 22px; border: 1px solid var(--qv-line); border-radius: var(--qv-r-md); background: color-mix(in srgb, var(--qv-surface) 75%, transparent); transition: border-color .25s, transform .25s; }
@@ -410,6 +440,12 @@ html.reduce-motion { scroll-behavior: auto; }
     .qv-tab { flex: 0 0 auto; width: auto; grid-template-columns: auto; padding: 10px 14px; }
     .qv-tab b, .qv-tab span { display: none; }
     .qv-tab strong { font-size: 14px; }
+    /* Le choix du type reste au-dessus de l'image : elle change de hauteur, et les
+       boutons ne doivent pas bouger sous le doigt. */
+    .is-live .qv-cards { grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 760px; }
+    .is-live .qv-cards__controls { display: contents; }
+    .qv-cards__types { order: -2; margin-bottom: 18px; }
+    .qv-cards .qv-chat { order: -1; }
     .qv-faq-grid { grid-template-columns: 1fr; gap: 24px; }
     .qv-faq-grid .qv-heading { position: static; }
     .qv-outro__note { display: none; }
