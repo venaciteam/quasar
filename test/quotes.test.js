@@ -55,7 +55,7 @@ function message(content, options = {}) {
         attachments: new Map(), stickers: new Map(), createdAt: new Date('2027-01-01T12:00:00Z'),
         channel: salon(), client: { users: { fetch: async id => membre(id) } },
         mentions: { members: membres, users: new Map() },
-        guild: { id: GUILD, name: 'Le Repaire', members: { cache: membres, fetch: async id => membres.get(id) }, roles: { cache: new Map() }, channels: { cache: new Map() } },
+        guild: { id: GUILD, name: 'Le Repaire', members: { cache: membres, fetch: async (id) => { if (!membres.has(id)) throw Object.assign(new Error('Unknown Member'), { code: 10007 }); return membres.get(id); } }, roles: { cache: new Map() }, channels: { cache: new Map() } },
         avis: [], supprime: false,
         delete: async () => { m.supprime = true; },
         reply: async (r) => { m.avis.push(r); return { delete: async () => {} }; },
@@ -85,7 +85,8 @@ test('mention au début ou à la fin : la personne mentionnée, et la mention qu
         `<@${MOCHI}> Je ne suis pas en retard.`, `<@!${MOCHI}> : Je ne suis pas en retard.`,
         `Je ne suis pas en retard. <@${MOCHI}>`, `Je ne suis pas en retard. - <@${MOCHI}>`,
         `Je ne suis pas en retard. (<@${MOCHI}>)`, `Je ne suis pas en retard.\n— <@${MOCHI}>.`,
-        `*Je ne suis pas en retard.* **<@${MOCHI}>**`,
+        `*Je ne suis pas en retard.* **<@${MOCHI}>**`, `**Je ne suis pas en retard. <@${MOCHI}>**`,
+        `**<@${MOCHI}>** Je ne suis pas en retard.`, `<@${MOCHI}> **Je ne suis pas en retard.**`,
     ]) {
         const lu = lire(brut);
         assert.equal(lu.citeId, MOCHI, brut);
@@ -110,6 +111,23 @@ test('mentions aux deux bouts : la fin signe, sauf si le début se lit comme une
 
 // ─── Le texte ───────────────────────────────────────────────────────────────
 
+test('retirer la mention n\'emporte ni smiley, ni texte barré, ni ponctuation utile', () => {
+    for (const [brut, attendu] of [
+        [`J'ai perdu :( <@${MOCHI}>`, 'J\'ai perdu :('], [`<@${MOCHI}> :( j'ai perdu`, ':( j\'ai perdu'],
+        [`J'ai ~~gagné~~ <@${MOCHI}>`, 'J\'ai gagné'], [`Tu viens ? <@${MOCHI}>`, 'Tu viens ?'],
+        [`Bref (enfin) <@${MOCHI}>`, 'Bref (enfin)'], [`Mon avis : <@${MOCHI}>`, 'Mon avis'],
+    ]) {
+        assert.deepEqual([lire(brut).texte, lire(brut).citeId], [attendu, MOCHI], brut);
+    }
+});
+
+test('les guillemets saisis ne partent que s\'ils entourent toute la phrase', () => {
+    const q = t => images.cards.entreGuillemets(t).replace(/\u00a0/g, ' ');
+    assert.equal(q('"Salut"'), '« Salut »');
+    assert.equal(q('Il a dit "bonjour"'), '« Il a dit "bonjour" »');
+    assert.equal(q('"a" et "b"'), '« "a" et "b" »');
+});
+
 test('mise en forme, salons, rôles et émojis personnalisés deviennent lisibles', () => {
     const m = message('**Gras** et _italique_ dans <#666666666666666666>, dixit <@&777777777777777777> <:chat:888888888888888888> nom_de_fichier \\*ok\\*');
     m.guild.channels.cache.set('666666666666666666', { name: 'général' });
@@ -120,8 +138,8 @@ test('mise en forme, salons, rôles et émojis personnalisés deviennent lisible
     assert.deepEqual(lu.emojiUrls, ['https://cdn.discordapp.com/emojis/888888888888888888.png?size=96']);
 });
 
-test('un message sans phrase n\'est pas une citation', () => {
-    for (const brut of ['', '   ', `<@${MOCHI}>`, 'https://tenor.com/view/chat-123', `<@${MOCHI}> https://exemple.fr/a`, '...', '\u200B']) {
+test('un message sans phrase, ou avec un lien que l\'image perdrait, n\'est pas une citation', () => {
+    for (const brut of ['', '   ', `<@${MOCHI}>`, 'https://tenor.com/view/chat-123', 'Va voir [ce site](https://exemple.fr/a)', 'Regarde https://exemple.fr/a', '...', '😂😂', '<:chat:888888888888888888>', '\u200B']) {
         assert.equal(lire(brut), null, JSON.stringify(brut));
     }
 });
@@ -129,7 +147,23 @@ test('un message sans phrase n\'est pas une citation', () => {
 test('trop long ou masqué : refus expliqué', () => {
     assert.match(lire('a'.repeat(301)).refus, /301 caractères/);
     assert.equal(lire('a'.repeat(300)).texte.length, 300);
-    assert.match(lire('Le coupable est ||le jardinier||').refus, /masqué/);
+    for (const fin of ['', ` <@${MOCHI}>`, `<@${MOCHI}>`, ` - <@${MOCHI}>`]) {
+        assert.match(lire(`Le coupable est ||le jardinier||${fin}`).refus, /masqué/, fin);
+    }
+});
+
+test('aucun message fabriqué exprès ne peut occuper le bot', () => {
+    const m = `<@${MOCHI}>`;
+    for (const brut of [
+        `a${' '.repeat(1330)}${'*'.repeat(2660)}a`, `a${' '.repeat(1330)}${'_'.repeat(2660)}a`, `a${'\n'.repeat(2000)}${'*'.repeat(1990)}a`,
+        `a${'- '.repeat(1999)}`, `a${' *'.repeat(1999)}`, `x${'*a '.repeat(480)}${m}`, `x${'[('.repeat(700)}${m}`, `x${'||'.repeat(1900)}`,
+        `x${'~~a'.repeat(1300)}`, `x${'`a'.repeat(1900)}`, `x${'e\u0301\u0301\u0301\u0301\u0301'.repeat(600)}`, `x${m.repeat(170)}`, `x${'<@'.repeat(1900)}`,
+    ]) {
+        const depart = performance.now();
+        lire(brut);
+        const duree = performance.now() - depart;
+        assert.ok(duree < 250, `${JSON.stringify(brut.slice(0, 20))} : ${Math.round(duree)} ms`);
+    }
 });
 
 test('un caractère privé tapé dans le message ne peut pas se faire passer pour un émoji', () => {
@@ -177,6 +211,52 @@ test('message supprimé pendant le dessin : l\'image est retirée, rien n\'est r
     await quotes.traiterMessage(m);
     assert.equal(m.channel.envoyes[0].supprime, true);
     assert.equal(db.prepare('SELECT COUNT(*) AS n FROM legal_journal').get().n, 0);
+});
+
+test('suppression refusée : pas de doublon, l\'image est retirée', async () => {
+    const m = message('Une phrase.');
+    m.delete = async () => { throw Object.assign(new Error('Refus'), { code: 60003 }); };
+    await assert.rejects(quotes.traiterMessage(m), /Refus/);
+    assert.equal(m.channel.envoyes[0].supprime, true);
+});
+
+test('coupure réseau pendant la suppression : l\'image reste, la phrase ne peut pas être perdue', async () => {
+    const m = message('Une phrase.');
+    m.delete = async () => { throw new Error('socket hang up'); };
+    await quotes.traiterMessage(m);
+    assert.equal(m.channel.envoyes[0].supprime, false);
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM legal_journal').get().n, 1);
+});
+
+test('une personne qui ne pourrait pas retirer sa citation ne peut pas être citée', async () => {
+    const partie = message('J\'ai triché. <@666666666666666666>');
+    const exclue = message(`J'ai triché. <@${MOCHI}>`, { channel: { ...salon(), permissionsFor: qui => ({ has: () => qui.id !== MOCHI }) } });
+    for (const m of [partie, exclue]) {
+        await quotes.traiterMessage(m);
+        assert.equal(m.channel.envoyes.length, 0);
+        assert.equal(m.supprime, false);
+    }
+    assert.match(partie.avis[0].content, /ne pourrait pas retirer/);
+});
+
+test('un autre serveur ne peut pas prendre la place des réglages de ce salon', async () => {
+    quotes.enregistrerConfig('999999999999999999', { enabled: 1, channel_id: SALON, style: 'affiche' });
+    assert.equal(quotes.configDuSalon(GUILD, SALON).guild_id, GUILD);
+    const m = message('Une phrase.');
+    await quotes.traiterMessage(m);
+    assert.equal(m.supprime, true);
+});
+
+test('salon piège : un autre serveur ne peut pas le désarmer', async () => {
+    const piege = require('../bot/events/messageCreate');
+    const poser = db.prepare('INSERT INTO honeypot_config (guild_id, channel_id, enabled) VALUES (?, ?, 1)');
+    poser.run(GUILD, '777777777777777777');
+    poser.run('999999999999999999', '777777777777777777');
+    piege.invalidateConfig();
+    let lu = false;
+    // Le module ne consulte l'auteur qu'une fois le salon reconnu comme piège.
+    await piege.execute({ channelId: '777777777777777777', guildId: GUILD, guild: { id: GUILD }, type: MessageType.Default, get author() { lu = true; return null; } });
+    assert.equal(lu, true);
 });
 
 test('ce qui n\'est pas une phrase écrite par un membre est laissé tel quel', async () => {
@@ -288,10 +368,28 @@ test('un échec de suppression ne modifie pas la citation publique', async () =>
 
 test('changer un réglage conserve les autres, et prend effet aussitôt', () => {
     quotes.enregistrerConfig(GUILD, { style: 'journal', accent: '#112233' });
-    const c = quotes.configDuSalon(SALON);
+    const c = quotes.configDuSalon(GUILD, SALON);
     assert.deepEqual([c.style, c.accent, c.enabled], ['journal', '#112233', 1]);
     quotes.enregistrerConfig(GUILD, { enabled: 0 });
-    assert.equal(quotes.configDuSalon(SALON), undefined);
+    assert.equal(quotes.configDuSalon(GUILD, SALON), undefined);
+});
+
+test('/citations demande le contrat à jour sur l\'instance publique, sauf pour arrêter', async (t) => {
+    const { execute } = require('../bot/commands/citations');
+    const { recordAcceptance } = require('../api/services/contract');
+    const mode = process.env.QUASAR_MODE;
+    process.env.QUASAR_MODE = 'public';
+    t.after(() => { if (mode === undefined) delete process.env.QUASAR_MODE; else process.env.QUASAR_MODE = mode; });
+    const lancer = async (sub) => {
+        const reponses = [];
+        await execute({ guild: { id: GUILD }, user: { id: AUTRE }, options: { getSubcommand: () => sub, getString: () => 'affiche' }, reply: async r => reponses.push(r) });
+        return reponses[0].embeds[0].data.title;
+    };
+    assert.match(await lancer('style'), /Contrat à accepter/);
+    assert.match(await lancer('off'), /arrêtées/);
+    recordAcceptance(AUTRE);
+    assert.match(await lancer('style'), /Style enregistré/);
+    assert.equal(quotes.lireConfig(GUILD).style, 'affiche');
 });
 
 test('le départ du serveur efface les réglages', () => {

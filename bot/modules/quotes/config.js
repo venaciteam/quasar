@@ -23,6 +23,10 @@ const PERMISSIONS = Object.freeze([
     { flag: PermissionFlagsBits.ManageMessages, label: 'Gérer les messages' },
 ]);
 
+// Clé : serveur ET salon. Avec le salon seul, un serveur qui enregistrerait
+// l'identifiant d'un salon voisin prendrait la place de ses réglages.
+const cle = (guildId, channelId) => `${guildId}:${channelId}`;
+
 let snapshot = null;
 let snapshotAt = 0;
 
@@ -33,7 +37,7 @@ function charger() {
             SELECT * FROM quotes_config
             WHERE enabled = 1 AND channel_id IS NOT NULL AND channel_id <> ''
         `).all();
-        for (const row of rows) salons.set(String(row.channel_id), row);
+        for (const row of rows) salons.set(cle(row.guild_id, row.channel_id), row);
     } catch (err) {
         // Base indisponible : module dormant, plutôt qu'une requête par message.
         console.error('[Quasar Citations] Lecture des salons en échec :', err.message);
@@ -42,12 +46,12 @@ function charger() {
 }
 
 /** Réglages du salon s'il recueille des citations, sinon undefined. */
-function configDuSalon(channelId, now = Date.now()) {
+function configDuSalon(guildId, channelId, now = Date.now()) {
     if (!snapshot || now - snapshotAt >= SNAPSHOT_TTL_MS) {
         snapshot = charger();
         snapshotAt = now;
     }
-    return snapshot.get(channelId);
+    return snapshot.get(cle(guildId, channelId));
 }
 
 function invalidateConfig() {
@@ -82,6 +86,12 @@ function estSalonPiege(guildId, channelId) {
     return !!row && String(row.channel_id) === String(channelId);
 }
 
+/** L'inverse : le salon des citations ne peut pas devenir le salon piège. */
+function estSalonDeCitations(guildId, channelId) {
+    const row = lireConfig(guildId);
+    return !!row.enabled && String(row.channel_id) === String(channelId);
+}
+
 /** Libellés des permissions qui me manquent dans ce salon. */
 function permissionsManquantes(channel) {
     const moi = channel.guild?.members?.me;
@@ -90,4 +100,4 @@ function permissionsManquantes(channel) {
     return PERMISSIONS.filter(p => !perms.has(p.flag)).map(p => p.label);
 }
 
-module.exports = { configDuSalon, invalidateConfig, lireConfig, enregistrerConfig, estSalonPiege, permissionsManquantes };
+module.exports = { configDuSalon, invalidateConfig, lireConfig, enregistrerConfig, estSalonPiege, estSalonDeCitations, permissionsManquantes };

@@ -51,6 +51,17 @@ let emojis = [];
 const EMOJI = /[\uE000-\uE0FF]/;
 const cote = ctx => Number(/([\d.]+)px/.exec(ctx.font)[1]) * 1.12;
 
+// Largeur d'une lettre, mesurée une fois par police puis mise à l'échelle. Vidée à
+// chaque image, comme `emojis`.
+let largeurs = new Map();
+function largeurLettre(ctx, lettre) {
+    if (EMOJI.test(lettre)) return cote(ctx);
+    const police = ctx.font, taille = Number(/([\d.]+)px/.exec(police)[1]);
+    const cle = police.replace(/[\d.]+px/, '') + lettre;
+    if (!largeurs.has(cle)) largeurs.set(cle, ctx.measureText(lettre).width / taille);
+    return largeurs.get(cle) * taille;
+}
+
 function mesurer(ctx, texte) {
     if (!EMOJI.test(texte)) return ctx.measureText(texte).width;
     return texte.split(/([\uE000-\uE0FF])/).reduce((l, m) => l + (EMOJI.test(m) ? cote(ctx) : ctx.measureText(m).width), 0);
@@ -95,13 +106,18 @@ function couper(ctx, texte, largeur) {
             if (mesurer(ctx, essai) <= largeur) { ligne = essai; continue; }
             if (ligne) lignes.push(ligne);
             ligne = mot;
-            // Mot plus large que la zone (adresse, cri de joie) : coupé au caractère.
-            while (mesurer(ctx, ligne) > largeur) {
-                lignes.casse = true;
-                const lettres = enLettres(ligne);
-                const n = plusGrand(1, lettres.length, k => mesurer(ctx, lettres.slice(0, k).join('')) <= largeur) || 1;
-                lignes.push(lettres.slice(0, n).join(''));
-                ligne = lettres.slice(n).join('');
+            if (essai !== mot && mesurer(ctx, mot) <= largeur) continue;
+            // Mot plus large que la zone (cri de joie, phrase en japonais) : coupé au
+            // caractère, d'après la largeur de chacun. Mesurer des morceaux entiers à
+            // chaque essai prendrait près d'une seconde sur un long texte chinois.
+            lignes.casse = true;
+            ligne = '';
+            let pris = 0;
+            for (const lettre of enLettres(mot)) {
+                const l = largeurLettre(ctx, lettre);
+                if (ligne && pris + l > largeur * 0.99) { lignes.push(ligne); ligne = ''; pris = 0; }
+                ligne += lettre;
+                pris += l;
             }
         }
         lignes.push(ligne);
@@ -354,8 +370,21 @@ const POLICES = [
     '400 40px "VT323"', '800 40px "Sofia Sans Extra Condensed"', '900 40px "Sofia Sans Extra Condensed"',
 ].map(p => `${p}, ${p.replace(/^.*"(.+)"$/, '"$1 Ext"')}`);
 
-/** Retire les guillemets saisis et pose les guillemets français. */
-const entreGuillemets = t => `«\u00a0${t.trim().replace(/^[«»“”"\s]+|[«»“”"\s]+$/g, '')}\u00a0»`;
+const PAIRES = { '«': '»', '“': '”', '"': '"' };
+
+/**
+ * Pose les guillemets français. Ceux que la personne a saisis ne partent que s'ils
+ * entourent toute la phrase : « Il a dit "bonjour" » garde les siens.
+ */
+function entreGuillemets(texte) {
+    let t = texte.trim();
+    const ferme = PAIRES[t[0]];
+    if (ferme && t.length > 2 && t.endsWith(ferme)) {
+        const dedans = t.slice(1, -1);
+        if (!dedans.includes(t[0]) && !dedans.includes(ferme)) t = dedans.trim();
+    }
+    return `«\u00a0${t}\u00a0»`;
+}
 
 const estStyle = v => Object.prototype.hasOwnProperty.call(STYLES, v);
 const estCouleur = v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
@@ -372,6 +401,7 @@ function dessiner(canvas, contenu, { style, accent, echelle = 1.2 } = {}) {
         choisi.dessin(ctx, { ...contenu, texte }, versHsl(estCouleur(accent) ? accent : choisi.accent));
     } finally {
         emojis = [];
+        largeurs = new Map();
     }
 }
 

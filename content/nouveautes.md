@@ -30,7 +30,7 @@
 **✨ Nouveautés**
 - **Les citations arrivent.** Choisissez un salon : chaque phrase écrite dedans devient une image, avec la photo de profil, le nom et la date. Pour citer quelqu'un d'autre, ajoutez sa mention au début ou à la fin du message.
 - Six styles au choix, de l'affiche de cinéma à la une de journal, avec la couleur que vous voulez. L'aperçu du dashboard montre exactement ce qui sera publié.
-- La personne citée peut retirer sa citation d'un clic, sans demander à personne. Celle qui l'a ajoutée et l'équipe de modération aussi.
+- La personne citée peut retirer sa citation d'un clic, sans demander à personne. Celle qui l'a ajoutée et l'équipe de modération aussi. Une personne qui n'a pas accès au salon ne peut pas être citée.
 - Ni les phrases ni les images ne sont enregistrées : elles restent dans votre salon Discord. La fonction est arrêtée tant que vous ne l'activez pas, depuis la page « Citations » du dashboard ou avec `/citations salon`.
 
 **🔧 Améliorations**

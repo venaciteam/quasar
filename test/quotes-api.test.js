@@ -15,11 +15,12 @@ const { cards, disponible, fabriquerCarte } = require('../bot/images');
 const GUILD = '111111111111111111';
 const SALON = '222222222222222222';
 const PIEGE = '333333333333333333';
+const VOCAL = '555555555555555555';
 
 let serveur, base;
 const permissions = { has: () => false };
 const salonDiscord = { id: SALON, name: 'citations', type: 0, permissionsFor: () => permissions };
-const guild = { id: GUILD, members: { me: {} }, channels: { cache: new Map([[SALON, salonDiscord]]) } };
+const guild = { id: GUILD, members: { me: {} }, channels: { cache: new Map([[SALON, salonDiscord], [PIEGE, { id: PIEGE, name: 'piege', type: 0 }], [VOCAL, { id: VOCAL, name: 'vocal', type: 2 }]]) } };
 salonDiscord.guild = guild;
 
 before(async () => {
@@ -55,11 +56,19 @@ test('réglages refusés', async () => {
     const bon = { enabled: true, channel_id: SALON, style: 'cinema', accent: null };
     for (const [nom, change] of Object.entries({
         'sans salon': { channel_id: null }, 'salon illisible': { channel_id: 'abc' }, 'style inconnu': { style: 'constructor' },
-        'couleur illisible': { accent: 'red;x' }, 'salon piège': { channel_id: PIEGE },
+        'couleur illisible': { accent: 'red;x' }, 'salon piège': { channel_id: PIEGE }, 'salon d\'un autre serveur': { channel_id: '444444444444444444' },
+        'salon vocal': { channel_id: VOCAL },
     })) {
         assert.equal((await appel('PUT', '/quotes', { ...bon, ...change })).status, 400, nom);
     }
     assert.equal((await appel('PUT', '/quotes', bon, '0')).status, 403, 'réservé à l\'administration');
+});
+
+test('le salon des citations ne peut pas devenir le salon piège', async () => {
+    assert.equal((await appel('PUT', '/quotes', { enabled: true, channel_id: SALON, style: 'cinema' })).status, 200);
+    const piege = { enabled: true, punishments: 'ban', channel_id: SALON };
+    assert.equal((await appel('PUT', '/honeypot', piege)).status, 400);
+    assert.equal((await appel('PUT', '/honeypot', { ...piege, channel_id: PIEGE })).status, 200);
 });
 
 // ─── Images ─────────────────────────────────────────────────────────────────

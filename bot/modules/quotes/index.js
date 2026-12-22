@@ -7,8 +7,8 @@
 //
 //  ─── Ce qui reste un message ordinaire ───
 //  Les réponses (on commente une citation sans en créer une), les messages avec une
-//  pièce jointe (l'effacer perdrait le fichier), les fils, les simples liens, et tout
-//  ce que Discord ou un robot publie.
+//  pièce jointe ou un lien (l'effacer les perdrait), les fils, et tout ce que Discord
+//  ou un robot publie.
 //
 //  ─── Ce qui est conservé ───
 //  Ni la phrase, ni la liste des citations : elles vivent dans Discord. Le bouton
@@ -19,19 +19,22 @@
 // ═══════════════════════════════════════════════════════════════
 
 const {
-    ActionRowBuilder, AttachmentBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder, MessageType, escapeMarkdown,
+    ActionRowBuilder, AttachmentBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder, MessageType,
+    PermissionFlagsBits, escapeMarkdown,
 } = require('discord.js');
 const images = require('../../images');
 const { getDb } = require('../../../api/services/database');
 const legal = require('../../../api/services/legalJournal');
 const { isSuspended } = require('../../utils/suspension');
 const { getGuildTimezone } = require('../scheduler');
-const { lireCitation, nettoyer } = require('./text');
+const { lireCitation, nettoyer, REFUS } = require('./text');
 const config = require('./config');
 
 const EN_COURS_MAX = 5;
 const AVIS_MS = 15_000;
 const UNKNOWN_MESSAGE = 10008;
+const UNKNOWN_MEMBER = 10007;
+const UNKNOWN_USER = 10013;
 
 // Citations en préparation, par serveur : un serveur qui en colle cinquante d'un coup
 // ne doit pas remplir la file d'images de tous les autres.
@@ -67,20 +70,28 @@ async function prevenir(message, texte) {
     }, AVIS_MS).unref?.();
 }
 
-/** Nom et photo tels que le serveur les affiche ; le compte si la personne est partie. */
+/**
+ * La personne citée, si elle peut voir le salon. Sinon null : elle n'aurait aucun moyen
+ * de retirer sa citation, ni même de savoir qu'elle existe.
+ */
 async function personneCitee(message, id) {
-    const membre = id === message.author.id && message.member
-        ? message.member
-        : await message.guild.members.fetch(id).catch(() => null);
-    const source = membre || await message.client.users.fetch(id);
-    return {
-        nom: nettoyer(source.displayName || '').trim() || source.user?.username || source.username,
-        photoUrl: source.displayAvatarURL({ extension: 'png', size: 512, forceStatic: true }),
-    };
+    if (id === message.author.id && message.member) return message.member;
+    let membre;
+    try {
+        membre = await message.guild.members.fetch(id);
+    } catch (err) {
+        if (err.code === UNKNOWN_MEMBER || err.code === UNKNOWN_USER) return null;
+        throw err;
+    }
+    return message.channel.permissionsFor(membre)?.has(PermissionFlagsBits.ViewChannel) ? membre : null;
 }
 
-async function composer(message, lu, row) {
-    const personne = await personneCitee(message, lu.citeId);
+async function composer(message, lu, membre, row) {
+    // Nom et photo tels que ce serveur les affiche.
+    const personne = {
+        nom: nettoyer(membre.displayName || '').trim() || membre.user?.username || 'Membre',
+        photoUrl: membre.displayAvatarURL({ extension: 'png', size: 512, forceStatic: true }),
+    };
     const date = dateDuMessage(message);
     const citation = images.cards.entreGuillemets(lu.texte);
     const envoi = {
@@ -115,7 +126,9 @@ async function composer(message, lu, row) {
 
 /** Publie l'image, puis retire l'original. */
 async function publier(message, lu, row) {
-    const envoi = await composer(message, lu, row);
+    const membre = await personneCitee(message, lu.citeId);
+    if (!membre) return prevenir(message, REFUS.absent());
+    const envoi = await composer(message, lu, membre, row);
     const carte = await message.channel.send(envoi);
 
     remplaces.add(message.id);
@@ -123,12 +136,18 @@ async function publier(message, lu, row) {
     try {
         await message.delete();
     } catch (err) {
-        remplaces.delete(message.id);
-        if (err.code !== UNKNOWN_MESSAGE) throw err;
-        // Déjà supprimé pendant le dessin, par son auteur ou par la modération : le
-        // republier en image irait contre cette décision.
-        await carte.delete().catch(() => {});
-        return;
+        // Refus net de Discord : l'original est toujours là, ou il a disparu pendant le
+        // dessin, retiré par son auteur ou par la modération. Dans les deux cas l'image
+        // n'a pas sa place. Une coupure réseau, elle, ne dit pas si la suppression a eu
+        // lieu : garder les deux vaut mieux que risquer de tout perdre.
+        if (typeof err.code !== 'number') {
+            console.warn('[Quasar Citations] Suppression de l\'original incertaine :', err.message);
+        } else {
+            remplaces.delete(message.id);
+            await carte.delete().catch(() => {});
+            if (err.code === UNKNOWN_MESSAGE) return;
+            throw err;
+        }
     }
 
     try {
@@ -142,10 +161,9 @@ async function publier(message, lu, row) {
 
 /** Point d'entrée, appelé pour chaque message (cf. bot/events/messageCreateQuotes.js). */
 async function traiterMessage(message) {
-    const row = config.configDuSalon(message?.channelId);
-    if (!row) return;
+    const row = message?.guildId && config.configDuSalon(message.guildId, message.channelId);
+    if (!row || !message.guild) return;
 
-    if (!message.guild || message.guildId !== row.guild_id) return;
     if (message.type !== MessageType.Default || message.author.bot || message.webhookId) return;
     if (message.attachments?.size || message.stickers?.size || message.poll || message.messageSnapshots?.size) return;
     if (isSuspended(message.guildId)) return;

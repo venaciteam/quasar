@@ -6,6 +6,7 @@
 // ═══════════════════════════════════════════════════════════════
 
 const express = require('express');
+const { ChannelType } = require('discord.js');
 const { requireAuth, requireGuildAdmin } = require('../middleware/auth');
 const { cards, disponible } = require('../../bot/images');
 const { lireConfig, enregistrerConfig, estSalonPiege, permissionsManquantes } = require('../../bot/modules/quotes');
@@ -56,6 +57,11 @@ router.put('/', requireAuth, requireGuildAdmin, (req, res) => {
     if (enabled && !channelId) return res.status(400).json({ error: 'Choisissez un salon avant d\'activer les citations.' });
     if (!cards.estStyle(body.style)) return res.status(400).json({ error: 'Style inconnu.' });
     if (body.accent && !cards.estCouleur(body.accent)) return res.status(400).json({ error: 'Couleur invalide.' });
+    // Le salon doit être un salon texte DE CE serveur, quand le bot y est joignable.
+    const guild = req.app.get('discordClient')?.guilds?.cache?.get(guildId);
+    if (enabled && guild && guild.channels.cache.get(channelId)?.type !== ChannelType.GuildText) {
+        return res.status(400).json({ error: 'Ce salon n\'existe pas sur ce serveur. Choisissez-en un dans la liste.' });
+    }
     if (channelId && estSalonPiege(guildId, channelId)) {
         return res.status(400).json({ error: 'Ce salon est le salon piège : toute personne qui y écrit est sanctionnée. Choisissez-en un autre.' });
     }

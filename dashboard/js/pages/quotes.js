@@ -109,7 +109,7 @@ async function loadQuotes(container, guildId) {
                 <div><b>Sans mention</b><p>La citation est signée par la personne qui écrit le message.</p></div>
                 <div><b>Avec une mention au début ou à la fin</b><p>La citation est signée par la personne mentionnée. « Ajoutée par » indique qui a écrit le message.</p></div>
                 <div><b>Retirer une citation</b><p>Le bouton « Retirer » répond à la personne citée, à celle qui a ajouté la citation et à l'équipe de modération.</p></div>
-                <div><b>Ce qui reste un message</b><p>Les réponses, les fils, les liens seuls et les messages avec une pièce jointe ne sont pas transformés. Une phrase de plus de ${TEXTE_MAX} caractères non plus.</p></div>
+                <div><b>Ce qui reste un message</b><p>Les réponses, les fils et les messages avec un lien ou une pièce jointe ne sont pas transformés. Une phrase de plus de ${TEXTE_MAX} caractères non plus, ni celle d'une personne qui n'a pas accès au salon : elle ne pourrait pas la retirer.</p></div>
             </div>
         </div>
         ${renderCommandsBlock([

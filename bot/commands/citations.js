@@ -2,6 +2,7 @@ const { SlashCommandBuilder, EmbedBuilder, PermissionFlagsBits, ChannelType } = 
 const { cards } = require('../images');
 const { lireConfig, enregistrerConfig, estSalonPiege, permissionsManquantes } = require('../modules/quotes');
 const { userError } = require('../utils/errors');
+const { isContractRequired, hasAcceptedCurrent } = require('../../api/services/contract');
 
 const reponse = (titre, description) => ({
     embeds: [new EmbedBuilder().setTitle(titre).setColor(0xDE3163).setDescription(description)],
@@ -27,6 +28,16 @@ module.exports = {
         const guildId = interaction.guild.id;
         const sub = interaction.options.getSubcommand();
 
+        // Sur l'instance publique, le contrat couvre cette fonction depuis sa version 1.2 :
+        // l'activer d'ici ne doit pas contourner son acceptation. Arrêter reste possible.
+        if (sub !== 'off' && isContractRequired() && !hasAcceptedCurrent(interaction.user.id)) {
+            return userError(interaction, {
+                title: 'Contrat à accepter',
+                cause: 'Sur cette instance, les citations sont couvertes par la dernière version du contrat de sous-traitance, que vous n\'avez pas encore acceptée.',
+                action: 'Connectez-vous au dashboard avec un compte administrateur du serveur : le contrat s\'y affiche. Relancez ensuite la commande.',
+            });
+        }
+
         if (sub === 'salon') {
             const channel = interaction.options.getChannel('salon');
             if (estSalonPiege(guildId, channel.id)) {
@@ -48,7 +59,7 @@ module.exports = {
             return interaction.reply(reponse('💬 Citations activées',
                 `Chaque phrase écrite dans ${channel} devient une image, et le message d'origine disparaît.\n\n`
                 + 'Pour citer quelqu\'un d\'autre, ajoutez sa mention **au début ou à la fin** du message.\n'
-                + 'Les réponses et les messages avec une pièce jointe restent des messages ordinaires.'));
+                + 'Les réponses et les messages avec un lien ou une pièce jointe restent des messages ordinaires.'));
         }
 
         if (sub === 'style') {

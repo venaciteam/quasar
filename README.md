@@ -263,7 +263,7 @@ Deux choses valent d'être sues avant de se lancer sur un Pi :
 | `/citations style` | Changer l'apparence des images |
 | `/citations off` | Arrêter les citations |
 
-Dans ce salon, chaque phrase écrite devient une image et le message d'origine disparaît. La citation est signée par la personne qui écrit, ou par la personne mentionnée au début ou à la fin du message. Le bouton « Retirer », sous l'image, répond à la personne citée, à celle qui l'a ajoutée et à l'équipe de modération. Les réponses, les liens seuls et les messages avec une pièce jointe ne sont pas transformés.
+Dans ce salon, chaque phrase écrite devient une image et le message d'origine disparaît. La citation est signée par la personne qui écrit, ou par la personne mentionnée au début ou à la fin du message. Le bouton « Retirer », sous l'image, répond à la personne citée, à celle qui l'a ajoutée et à l'équipe de modération. Les réponses et les messages avec un lien ou une pièce jointe ne sont pas transformés, et une personne qui n'a pas accès au salon ne peut pas être citée.
 
 **Ni les phrases ni les images ne sont gardées en base** : elles vivent dans Discord. Le journal de conservation légal note qu'une citation a été ajoutée ou retirée, sans son texte. La fabrication d'images demande un système 64 bits ; ailleurs, les citations partent en embed.
 
