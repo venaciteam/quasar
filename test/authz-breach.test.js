@@ -41,7 +41,7 @@ before(async () => {
     ).run('Incident de test', 'open', Math.floor(Date.now() / 1000), PROPRIETAIRE);
     incidentId = info.lastInsertRowid;
 
-    server = app.listen(0);
+    server = app.listen(0, '127.0.0.1');
     await new Promise((resolve) => server.once('listening', resolve));
     base = `http://127.0.0.1:${server.address().port}`;
 });

@@ -20,7 +20,9 @@ process.env.QUASAR_DB_PATH = ':memory:';
 
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const http = require('node:http');
+const path = require('node:path');
 
 const { createApi, createSiteApi, construireCsp } = require('../api');
 
@@ -32,7 +34,7 @@ const bases = {};
 // second, qui a deja emis quand on se met a l ecouter. Le test se bloquait la.
 function ecouter(app) {
     return new Promise((resolve) => {
-        const serveur = app.listen(0, () => resolve(serveur));
+        const serveur = app.listen(0, '127.0.0.1', () => resolve(serveur));
     });
 }
 
@@ -111,8 +113,23 @@ test('l exfiltration du jeton est fermee : connect-src et img-src sans joker', (
 test('le dashboard laisse passer ce dont il a reellement besoin', () => {
     const d = directives(construireCsp({ vitrine: false }));
     assert.ok(d['img-src'].includes('https://cdn.discordapp.com'), 'avatars et icones Discord');
-    assert.ok(d['style-src'].includes('https://fonts.googleapis.com'), 'import de la police Inter');
-    assert.ok(d['font-src'].includes('https://fonts.gstatic.com'), 'fichiers de police');
+});
+
+test('le dashboard ne charge rien ailleurs, sauf les avatars de Discord', () => {
+    // La page éthique et la politique de confidentialité le promettent : aucune
+    // police, aucune feuille de style, aucun script demandé à un tiers.
+    const d = directives(construireCsp({ vitrine: false }));
+    for (const nom of ['script-src', 'style-src', 'font-src']) {
+        assert.deepEqual(d[nom].filter((v) => v.startsWith('http')), [], nom);
+    }
+    const dossier = path.join(__dirname, '../dashboard/css');
+    for (const fichier of fs.readdirSync(dossier).filter((f) => f.endsWith('.css'))) {
+        const css = fs.readFileSync(path.join(dossier, fichier), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+        assert.doesNotMatch(css, /@import|url\(\s*['"]?(?:https?:)?\/\//, fichier);
+        for (const [, police] of css.matchAll(/url\(['"]?(\.\.\/fonts\/[^'")]+)/g)) {
+            assert.ok(fs.existsSync(path.join(dossier, police)), `${fichier} : ${police}`);
+        }
+    }
 });
 
 test('la vitrine autorise le design system, et le dashboard non', () => {

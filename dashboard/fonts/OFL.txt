@@ -1,4 +1,7 @@
-Polices embarquées dans Quasar pour dessiner les images de citation.
+Polices embarquées dans Quasar, pour le dashboard (Inter) et les images dessinées par le bot (les autres).
+
+Inter
+  Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
 
 Hanken Grotesk
   Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk) HankenGrotesk-Italic[wght].ttf: Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)

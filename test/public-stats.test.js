@@ -36,7 +36,7 @@ const bases = {};
 
 function ecouter(app) {
     return new Promise((resolve) => {
-        const serveur = app.listen(0, () => resolve(serveur));
+        const serveur = app.listen(0, '127.0.0.1', () => resolve(serveur));
     });
 }
 

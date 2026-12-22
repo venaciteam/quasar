@@ -8,14 +8,12 @@
 //  les liens légaux, qui portent une obligation légale et ne doivent jamais
 //  diverger d'une page à l'autre.
 //
-//  D'où ce moteur volontairement minuscule : il ne fait que trois choses, et
-//  n'a pas vocation à en faire une quatrième. Si un jour il en faut plus, c'est
+//  D'où ce moteur volontairement minuscule : il ne fait que deux choses, et
+//  n'a pas vocation à en faire une troisième. Si un jour il en faut plus, c'est
 //  le signal qu'il faut un vrai moteur de template, pas rallonger celui-ci.
 //
-//    1. Inclusion       {{> nom}}                   -> public/partials/nom.html
-//    2. Variable        {{ctx}}                     -> valeur, échappée HTML
-//    3. Condition       {{#if:x}}A{{else}}B{{/if:x}} -> A si x est vrai, sinon B
-//                       ({{else}} facultatif)
+//    1. Inclusion       {{> nom}}   -> public/partials/nom.html
+//    2. Variable        {{ctx}}     -> valeur, échappée HTML
 //
 //  Les inclusions sont récursives (header inclut menu) avec une profondeur
 //  bornée : un partial qui s'inclurait lui-même boucle à l'infini sinon.
@@ -41,18 +39,7 @@ const MAX_DEPTH = 4;
 const rawCache = new Map();
 
 const INCLUDE = /\{\{>\s*([a-z0-9_-]+)\s*\}\}/gi;
-// Conditions : {{#if:nom}} ... {{else}} ... {{/if:nom}}. Le nom est répété dans
-// la balise fermante pour que deux conditions imbriquées ne se confondent pas.
-const CONDITION = /\{\{#if:([a-z0-9_-]+)\}\}([\s\S]*?)\{\{\/if:\1\}\}/gi;
 const VARIABLE = /\{\{([a-z0-9_-]+)\}\}/gi;
-
-// Données de la passe de rendu en cours, lues par applyConditions (le
-// callback de replace ne reçoit pas le contexte). Le rendu est synchrone de
-// bout en bout : aucune requête ne peut s'intercaler entre l'assignation et
-// la lecture.
-let conditionData = {};
-
-const SPLIT_ELSE = /\{\{else\}\}/;
 
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
@@ -79,35 +66,7 @@ function readPartial(name) {
     return content;
 }
 
-/**
- * Résout les conditions d'un fragment, y compris IMBRIQUÉES.
- *
- * Le remplacement se fait par passes successives : `replace` ne rend que le
- * corps de la branche retenue, sans le ré-analyser — une condition imbriquée
- * survivrait donc à une passe unique. On boucle jusqu'à ce qu'il n'y ait plus
- * rien à résoudre, avec une borne dure au cas où un gabarit malformé
- * empêcherait la convergence.
- *
- * Limite assumée du format : un {{else}} appartient à la condition de PLUS HAUT
- * niveau de son bloc. Une condition imbriquée qui porte son propre {{else}}
- * n'est donc pas supportée — le cas ne se présente pas dans le chrome, et le
- * jour où il se présenterait, c'est un vrai moteur de template qu'il faut.
- */
-function applyConditions(template) {
-    let out = template;
-    for (let pass = 0; pass < MAX_DEPTH && CONDITION.test(out); pass++) {
-        CONDITION.lastIndex = 0;
-        out = out.replace(CONDITION, (_match, name, body) => {
-            const [whenTrue, whenFalse = ''] = body.split(SPLIT_ELSE);
-            return conditionData[name] ? whenTrue : whenFalse;
-        });
-    }
-    CONDITION.lastIndex = 0;
-    return out;
-}
-
-/** Substitue les variables. Appelé APRÈS les conditions : une variable placée
- *  dans une branche écartée ne doit pas être substituée. */
+/** Substitue les variables. */
 function applyVariables(template, data) {
     return template.replace(VARIABLE, (match, name) => (
         // Une variable non fournie est laissée TELLE QUELLE plutôt que vidée :
@@ -119,22 +78,20 @@ function applyVariables(template, data) {
 }
 
 /**
- * Rend un gabarit : inclusions, puis conditions, puis variables.
+ * Rend un gabarit : inclusions, puis variables.
  *
  * @param {string} html — gabarit de page
- * @param {Record<string, unknown>} data — variables et drapeaux de condition
+ * @param {Record<string, unknown>} data — variables
  * @returns {string}
  */
 function expand(html, data = {}) {
-    conditionData = data;
-    return applyVariables(applyConditions(expandPartials(html, 0)), data);
+    return applyVariables(expandPartials(html, 0), data);
 }
 
 /**
- * Développe récursivement les {{> partial}}, SANS toucher aux conditions ni aux
- * variables : celles-ci sont résolues une seule fois, sur l'arbre complet
- * (cf. expand). Les appliquer à chaque niveau les ferait passer deux fois sur
- * le markup des partials.
+ * Développe récursivement les {{> partial}}, SANS toucher aux variables : elles
+ * sont résolues une seule fois, sur l'arbre complet (cf. expand). Les appliquer
+ * à chaque niveau les ferait passer deux fois sur le markup des partials.
  *
  * @param {string} html
  * @param {number} depth — profondeur courante

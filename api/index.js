@@ -587,12 +587,10 @@ function construireCsp({ vitrine }) {
             directives['connect-src'].push(ds);
         }
     } else {
-        // Le dashboard tourne sur sa copie locale du design system, mais affiche
-        // les avatars et les icônes de serveur servis par Discord, et sa feuille
-        // de style importe la police Inter depuis Google Fonts.
+        // Le dashboard tourne sur sa copie locale du design system, polices
+        // comprises. Seuls viennent d'ailleurs les avatars et les icônes de
+        // serveur, servis par Discord.
         directives['img-src'].push('https://cdn.discordapp.com');
-        directives['style-src'].push('https://fonts.googleapis.com');
-        directives['font-src'].push('https://fonts.gstatic.com');
     }
 
     // Le formulaire de signalement poste vers Sema. Sur la vitrine il l'appelle
@@ -755,18 +753,21 @@ function mountVitrine(app, mode) {
     // publiques (menu « … », liens sortants, partages) et elles doivent le
     // rester. Le garde-fou *.html ci-dessous continue de servir les mêmes
     // fichiers sur /<nom>.html, mais ces URLs-là ne sont exposées nulle part.
-    const PRODUCT_PAGES = ['ethique', 'pourquoi', 'nouveautes'];
+    const PRODUCT_PAGES = ['pourquoi', 'nouveautes'];
     for (const name of PRODUCT_PAGES) {
         app.get(`/${name}`, (req, res) => {
             vnctDs.send(res, path.join(PUBLIC_DIR, `${name}.html`), vitrineContext(mode));
         });
     }
 
-    // Le soutien a une page commune à tous les services Venacity. L'ancienne page
-    // de Quasar y renvoie, pour les partages et les favoris déjà en circulation.
-    app.get(['/soutenir', '/soutenir.html'], (req, res) => {
-        res.redirect(301, 'https://vena.city/soutenir');
-    });
+    // Le soutien et l'éthique ont une page commune à tous les services Venacity.
+    // Les anciennes pages de Quasar y renvoient, pour les partages et les favoris
+    // déjà en circulation.
+    for (const name of ['soutenir', 'ethique']) {
+        app.get([`/${name}`, `/${name}.html`], (req, res) => {
+            res.redirect(301, `https://vena.city/${name}`);
+        });
+    }
 
     // Garde-fou : toute requête GET/HEAD vers un *.html de public/ passe par le
     // rendu, quelle que soit la route. Empêche express.static de livrer un HTML

@@ -15,7 +15,7 @@ const serveurs = {};
 before(async () => {
     const apps = { site: createSiteApi('site'), public: createApi({}, 'public'), bot: createApi({}, 'bot') };
     for (const [nom, app] of Object.entries(apps)) {
-        serveurs[nom] = await new Promise(resolve => { const s = app.listen(0, () => resolve(s)); });
+        serveurs[nom] = await new Promise(resolve => { const s = app.listen(0, '127.0.0.1', () => resolve(s)); });
     }
 });
 after(() => Object.values(serveurs).forEach(s => s.close()));
