@@ -228,6 +228,7 @@ function createBot() {
     const { handleTempVoiceInteraction } = require('./interactions/tempvoice');
     const { handleTicketInteraction } = require('./interactions/ticket');
     const { handleDeferInteraction } = require('./interactions/defer');
+    const { handleQuoteInteraction } = require('./interactions/quotes');
 
     // Rate limit autocomplete : max 5 par utilisateur par 10 secondes
     const autocompleteLimits = new Map();
@@ -240,7 +241,10 @@ function createBot() {
         // suspendu par la propriétaire, Quasar ne répond plus à aucune interaction.
         // En tête du handler, avant l'autocomplétion et tout dispatch. Ne concerne
         // pas les DM (pas de interaction.guild).
-        if (interaction.guild && isSuspended(interaction.guild.id)) {
+        // Exception : retirer une citation. Une personne citée doit toujours pouvoir
+        // faire disparaître sa photo et ses mots, serveur suspendu ou non.
+        const retraitCitation = interaction.customId?.startsWith('quote_remove_');
+        if (interaction.guild && !retraitCitation && isSuspended(interaction.guild.id)) {
             if (interaction.isAutocomplete && interaction.isAutocomplete()) return; // pas de reply possible
             try {
                 await interaction.reply({
@@ -295,6 +299,13 @@ function createBot() {
             // fonctionnels après un redémarrage, sans état en mémoire.
             if (interaction.customId.startsWith('defer_')) {
                 try { await handleDeferInteraction(interaction); } catch (e) {
+                    reportIncident(interaction, e, { command: `bouton ${interaction.customId}` });
+                }
+                return;
+            }
+
+            if (interaction.customId.startsWith('quote_')) {
+                try { await handleQuoteInteraction(interaction); } catch (e) {
                     reportIncident(interaction, e, { command: `bouton ${interaction.customId}` });
                 }
                 return;

@@ -75,7 +75,7 @@ const HUMAN_MESSAGE_TYPES = new Set([MessageType.Default, MessageType.Reply]);
 // ─── Instantané des salons pièges ───────────────────────────────────────────
 //
 // Une seule Map pour TOUT le processus : salon piège → sa configuration. Le
-// chemin rapide se résume donc à `traps().get(message.channelId)`.
+// chemin rapide se résume donc à `traps().get(serveur:salon)`.
 //
 // Un cache par serveur (le modèle de l'anti-raid) ne conviendrait pas ici : il
 // faudrait une entrée pour chaque serveur d'où arrive un message, y compris les
@@ -88,7 +88,12 @@ const HUMAN_MESSAGE_TYPES = new Set([MessageType.Default, MessageType.Reply]);
 // filet pour une base modifiée à la main.
 const SNAPSHOT_TTL_MS = 60_000;
 
-/** Map<channelId, ligne honeypot_config> — null tant que rien n'a été lu. */
+// Clé : serveur ET salon. Avec le salon seul, l'administration d'un autre serveur
+// pouvait enregistrer l'identifiant de ce salon et prendre la place de ses réglages :
+// le piège cessait alors d'agir, sans que rien ne le signale.
+const trapKey = (guildId, channelId) => `${guildId}:${channelId}`;
+
+/** Map<serveur:salon, ligne honeypot_config> — null tant que rien n'a été lu. */
 let snapshot = null;
 let snapshotAt = 0;
 
@@ -99,7 +104,7 @@ function loadSnapshot() {
             SELECT * FROM honeypot_config
             WHERE enabled = 1 AND channel_id IS NOT NULL AND channel_id <> ''
         `).all();
-        for (const row of rows) map.set(String(row.channel_id), row);
+        for (const row of rows) map.set(trapKey(row.guild_id, row.channel_id), row);
     } catch (err) {
         // Base indisponible : on garde un instantané vide plutôt que de retenter
         // à chaque message. Le module est alors dormant, ce qui est le bon défaut.
@@ -380,7 +385,7 @@ async function execute(message) {
         const configured = traps();
         if (configured.size === 0) return;
 
-        let row = configured.get(channelId);
+        let row = configured.get(trapKey(message.guildId, channelId));
         if (!row) {
             // Un fil ouvert dans le salon piège est le salon piège : le piège
             // serait sinon contournable en répondant dans un fil. Le parent
@@ -388,7 +393,7 @@ async function execute(message) {
             // est sa catégorie, qui n'a rien à voir avec un salon piège.
             const parentId = message.channel?.isThread?.() ? message.channel.parentId : null;
             if (!parentId) return;
-            row = configured.get(String(parentId));
+            row = configured.get(trapKey(message.guildId, parentId));
             if (!row) return;
         }
 

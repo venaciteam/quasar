@@ -54,6 +54,7 @@ const PURGE_STEPS = [
     // à lever, et garder l'échéance ferait retenter la levée à chaque balayage.
     { table: 'antiraid_panic',  sql: 'DELETE FROM antiraid_panic WHERE guild_id = ?' },
     { table: 'honeypot_config', sql: 'DELETE FROM honeypot_config WHERE guild_id = ?' },
+    { table: 'quotes_config',   sql: 'DELETE FROM quotes_config WHERE guild_id = ?' },
     { table: 'defer_config',    sql: 'DELETE FROM defer_config WHERE guild_id = ?' },
     { table: 'defer_cases',     sql: 'DELETE FROM defer_cases WHERE guild_id = ?' },
     { table: 'temp_bans',       sql: 'DELETE FROM temp_bans WHERE guild_id = ?' },

@@ -35,6 +35,7 @@ const { validatePunishments, parsePunishments, ACTION_NAMES } = require('../../b
 const honeypot = require('../../bot/events/messageCreate');
 
 const { LIMITS, normalize, invalidateConfig } = honeypot;
+const { estSalonDeCitations } = require('../../bot/modules/quotes');
 
 const router = express.Router({ mergeParams: true });
 
@@ -256,6 +257,9 @@ router.put('/', requireAuth, requireGuildAdmin, async (req, res) => {
     const parsed = parseConfigPayload(req.body);
     if (parsed.error) return res.status(400).json({ error: parsed.error });
     const { data } = parsed;
+    if (data.enabled && estSalonDeCitations(guildId, data.channelId)) {
+        return res.status(400).json({ error: 'Ce salon recueille les citations : toute personne qui en écrit une serait sanctionnée. Choisissez-en un autre.' });
+    }
 
     // Les deux colonnes de salons sont écrites explicitement à '[]' : elles ne
     // sont pas exposées, et une valeur héritée d'une édition manuelle bloquerait

@@ -13,7 +13,8 @@
 //  personne, d'un contenu que le robot publie ensuite dans Discord — embeds,
 //  commandes personnalisées, messages de bienvenue et de départ, messages
 //  programmés, panneaux de rôles, textes des tickets, nom de salon vocal
-//  temporaire. Qu'elle passe par le dashboard ou par une commande du robot.
+//  temporaire, citations. Qu'elle passe par le dashboard, par une commande du
+//  robot ou par un message du salon de citations.
 //
 //  Ce qui ne l'est pas : les consultations, les réglages techniques (salons,
 //  rôles, interrupteurs), la modération, les traitements automatiques (purge

@@ -1,5 +1,6 @@
 const { EmbedBuilder } = require('discord.js');
 const { sendLog } = require('../utils/logger');
+const { estRemplace } = require('../modules/quotes');
 
 module.exports = {
     name: 'messageDelete',
@@ -7,6 +8,8 @@ module.exports = {
     async execute(message) {
         if (!message.guild || message.author?.bot) return;
         if (message.partial) return; // Pas assez d'infos
+        // Remplacé par son image de citation : rien n'a disparu du salon.
+        if (estRemplace(message.id)) return;
 
         const content = message.content?.slice(0, 1024) || '*contenu non disponible*';
         const embed = new EmbedBuilder()

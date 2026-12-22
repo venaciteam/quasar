@@ -869,6 +869,7 @@ function createApi(discordClient, mode = 'bot') {
     const antiraidRoutes = require('./routes/antiraid');
     const honeypotRoutes = require('./routes/honeypot');
     const deferRoutes = require('./routes/defer');
+    const quotesRoutes = require('./routes/quotes');
     const { isSuspended } = require('../bot/utils/suspension');
 
     const app = express();
@@ -944,6 +945,7 @@ function createApi(discordClient, mode = 'bot') {
     app.use('/api/guilds/:guildId/antiraid', antiraidRoutes);
     app.use('/api/guilds/:guildId/honeypot', honeypotRoutes);
     app.use('/api/guilds/:guildId/defer', deferRoutes);
+    app.use('/api/guilds/:guildId/quotes', quotesRoutes);
     app.use('/api/presence', presenceRoutes);
     app.use('/api/contract', contractRoutes);
     app.use('/api/breach', breachRoutes);

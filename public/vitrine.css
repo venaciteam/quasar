@@ -293,6 +293,8 @@ html:not(.qv-js) .qv-panel { display: block; margin-bottom: 18px; }
 /* Modules */
 .qv-modules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 44px 0 0; padding: 0; list-style: none; }
 .qv-module { position: relative; padding: 22px; border: 1px solid var(--qv-line); border-radius: var(--qv-r-md); background: color-mix(in srgb, var(--qv-surface) 75%, transparent); transition: border-color .25s, transform .25s; }
+/* Une dernière carte seule sur sa ligne occupe toute la largeur (trois colonnes, et deux). */
+.qv-module:last-child:nth-child(6n + 1) { grid-column: 1 / -1; }
 @media (hover: hover) and (pointer: fine) { .qv-module:hover { border-color: var(--qv-accent-line); transform: translateY(-3px); } }
 .qv-module svg { width: 28px; height: 28px; fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .qv-module h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; font-size: 17px; }

@@ -511,6 +511,7 @@ async function loadPage(page) {
         case 'moderation': await loadModeration(content, currentGuild.id); break;
         case 'automod':    await loadAutomod(content, currentGuild.id); break;
         case 'welcome':    await loadWelcome(content, currentGuild.id); break;
+        case 'quotes':     await loadQuotes(content, currentGuild.id); break;
         case 'reactionroles': await loadReactionRoles(content, currentGuild.id); break;
         case 'embeds':     await loadEmbeds(content, currentGuild.id); break;
         case 'customcmds': await loadCustomCmds(content, currentGuild.id); break;
@@ -745,6 +746,7 @@ async function loadOverview(container) {
     const moduleList = [
         { key: 'moderation', icon: '🛡️', name: 'Modération', desc: 'Warn, mute, kick, ban, logs automatiques', page: 'moderation' },
         { key: 'welcome', icon: '👋', name: 'Welcome / Leave', desc: 'Messages de bienvenue et départ personnalisés', page: 'welcome' },
+        { key: 'quotes', icon: '💬', name: 'Citations', desc: 'Un salon où chaque phrase devient une image signée', page: 'quotes' },
         { key: 'reactionroles', icon: '🎭', name: 'Reaction Roles', desc: 'Rôles automatiques via réactions emoji', page: 'reactionroles' },
         { key: 'embeds', icon: '📝', name: 'Embeds Custom', desc: 'Constructeur d\'embeds avec preview live', page: 'embeds' },
         { key: 'customcmds', icon: '⚡', name: 'Commandes Custom', desc: 'Commandes personnalisées avec texte ou embed', page: 'customcmds' },

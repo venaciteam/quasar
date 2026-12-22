@@ -41,6 +41,7 @@ const ADMIN_COMMANDS = [
     ['/tempvoice setup', 'Salons vocaux temporaires'],
     ['/embed', 'Créer et envoyer des embeds'],
     ['/cmd', 'Commandes personnalisées'],
+    ['/citations', 'Salon où les phrases deviennent des images'],
 ];
 
 function formatList(entries) {

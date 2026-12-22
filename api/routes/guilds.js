@@ -48,6 +48,7 @@ router.get('/:guildId/modules', requireAuth, requireGuildAdmin, (req, res) => {
     try { tvEnabled = !!db.prepare('SELECT 1 FROM tempvoice_triggers WHERE guild_id = ? AND enabled = 1').get(guildId); } catch {} // Table may not exist yet
     let ticketsEnabled = false;
     try { ticketsEnabled = !!db.prepare("SELECT enabled FROM ticket_config WHERE guild_id = ? AND enabled = 1").get(guildId); } catch {} // Table may not exist yet
+    const quotesEnabled = !!db.prepare('SELECT 1 FROM quotes_config WHERE guild_id = ? AND enabled = 1').get(guildId);
     let scheduledEnabled = false;
     try { scheduledEnabled = !!db.prepare("SELECT 1 FROM scheduled_messages WHERE guild_id = ? AND enabled = 1").get(guildId); } catch {} // Table may not exist yet
 
@@ -59,7 +60,8 @@ router.get('/:guildId/modules', requireAuth, requireGuildAdmin, (req, res) => {
         customcmds: { enabled: counts.cmds > 0 },
         tempvoice: { enabled: tvEnabled },
         tickets: { enabled: ticketsEnabled },
-        scheduled: { enabled: scheduledEnabled }
+        scheduled: { enabled: scheduledEnabled },
+        quotes: { enabled: quotesEnabled }
         // Musique désactivée — réactiver en décommentant (remettre la virgule ci-dessus)
         // music: { enabled: true }
     });
