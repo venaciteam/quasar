@@ -53,7 +53,7 @@
             </ul>
             <h1 id="titre-quasar" data-title-reveal>Le bot Discord français,<br><span class="qv-iris">sans palier premium.</span></h1>
             <p class="qv-hero__copy" data-reveal>
-                Modération, tickets, rôles par réaction, vocaux temporaires : tout est inclus,
+                Modération, tickets, rôles par réaction, citations en images : tout est inclus,
                 avec un dashboard web pour tout régler sans taper une commande.
             </p>
             <div class="qv-hero__actions" data-reveal>
@@ -90,13 +90,8 @@
                                 <span class="qv-avatar"><img src="/icons/icon-192.png?v=__VERSION__" alt=""></span>
                                 <div>
                                     <div class="qv-msg__head"><span class="qv-msg__name">Quasar</span><span class="qv-msg__tag">APP</span></div>
-                                    <div class="qv-embed qv-embed--thumb" style="--bar:#c86e8e">
-                                        <div>
-                                            <p class="qv-embed__title">Bienvenue sur Le Repaire !</p>
-                                            <p class="qv-embed__desc"><span class="qv-mention">@nova</span> arrive — membre numéro <b>128</b>.</p>
-                                        </div>
-                                        <span class="qv-avatar qv-avatar--a">N</span>
-                                    </div>
+                                    <p class="qv-msg__text">Bienvenue <span class="qv-mention">@nova</span> ! 🎉</p>
+                                    <img class="qv-cards__shot" src="/img/arrivee.webp?v=__VERSION__" width="1200" height="648" alt="" decoding="async">
                                 </div>
                             </div>
                         </div>
@@ -105,7 +100,7 @@
                 <div class="qv-pane qv-pane--center">
                     <div class="qv-window">
                         <div class="qv-window__bar"><span>DASHBOARD</span><span class="qv-dots"><i></i><i></i><i></i></span></div>
-                        <img src="/img/dashboard.jpg?v=__VERSION__" width="2000" height="1153" alt="" decoding="async">
+                        <img src="/img/dashboard.jpg?v=__VERSION__" width="2000" height="1140" alt="" decoding="async">
                     </div>
                 </div>
                 <div class="qv-pane qv-pane--right">
@@ -363,6 +358,74 @@
             </div>
         </section>
 
+        <!-- ═══ En images : citations, arrivées, départs ═══ -->
+        <section class="qv-section qv-wrap" id="images" data-version="__VERSION__" aria-labelledby="titre-images">
+            <div class="qv-heading qv-heading--center">
+                <p class="qv-kicker">En images</p>
+                <h2 id="titre-images" data-title-reveal>Une phrase culte.<br><span class="qv-iris">Une image à garder.</span></h2>
+                <p data-reveal>
+                    Citations, arrivées, départs : Quasar en fait des images, avec la photo de profil,
+                    le nom et la date. Six styles, la couleur et la phrase que vous voulez.
+                </p>
+            </div>
+            <div class="qv-cards">
+                <!-- Masqué tant que le moteur n'est pas là (public/cards-demo.js). -->
+                <div class="qv-cards__controls">
+                    <div class="qv-cards__types" data-card="types" role="group" aria-label="Type d'image">
+                        <button type="button" data-valeur="citation" aria-pressed="true">Citation</button>
+                        <button type="button" data-valeur="welcome" aria-pressed="false">Arrivée</button>
+                        <button type="button" data-valeur="leave" aria-pressed="false">Départ</button>
+                    </div>
+                    <label class="qv-cards__label" for="card-texte">Essayez avec votre phrase</label>
+                    <input class="qv-cards__input" id="card-texte" data-card="texte" type="text" autocomplete="off">
+                    <p class="qv-cards__label" id="card-style">Style</p>
+                    <div class="qv-cards__styles" data-card="styles" role="group" aria-labelledby="card-style"></div>
+                    <p class="qv-cards__label" id="card-couleur">Couleur</p>
+                    <div class="qv-cards__colors" data-card="couleurs" role="group" aria-labelledby="card-couleur">
+                        <button type="button" data-valeur="#e879b9" aria-label="Rose" style="--c:#e879b9"></button>
+                        <button type="button" data-valeur="#8b7bff" aria-label="Violet" style="--c:#8b7bff"></button>
+                        <button type="button" data-valeur="#5b8def" aria-label="Bleu" style="--c:#5b8def"></button>
+                        <button type="button" data-valeur="#2bb8a3" aria-label="Turquoise" style="--c:#2bb8a3"></button>
+                        <button type="button" data-valeur="#ffd23f" aria-label="Jaune" style="--c:#ffd23f"></button>
+                        <button type="button" data-valeur="#d7263d" aria-label="Rouge" style="--c:#d7263d"></button>
+                    </div>
+                </div>
+                <div class="qv-chat">
+                    <div class="qv-chat__top"><b data-card="salon">citations</b><span>Le Repaire</span></div>
+                    <div class="qv-chat__body">
+                        <div class="qv-msg">
+                            <span class="qv-avatar"><img src="/icons/icon-192.png?v=__VERSION__" alt=""></span>
+                            <div>
+                                <div class="qv-msg__head"><span class="qv-msg__name">Quasar</span><span class="qv-msg__tag">APP</span><span class="qv-msg__time">Aujourd'hui à 21:42</span></div>
+                                <p class="qv-msg__text" data-card="ligne-citation">Citation de <span class="qv-mention">@Lumen</span>, ajoutée par <span class="qv-mention">@nova</span></p>
+                                <p class="qv-msg__text" data-card="ligne-welcome" hidden>Bienvenue <span class="qv-mention">@nova</span> ! 🎉</p>
+                                <div class="qv-cards__image">
+                                    <img data-card="attente" src="/img/citation.webp?v=__VERSION__" width="1200" height="648" loading="lazy" decoding="async" alt="« Je ne suis pas en retard, c’est la réunion qui est en avance. » Lumen, avec sa photo de profil dans un décor de nébuleuse.">
+                                    <canvas data-card="canvas" role="img" width="1200" height="648" hidden></canvas>
+                                </div>
+                                <div class="qv-buttons" data-card="retirer"><span>Retirer</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="qv-note">Serveur et membres inventés.<span class="qv-cards__live"> L'image est dessinée dans votre navigateur par le code du bot : votre phrase n'est envoyée nulle part.</span></p>
+            <ul class="qv-facts qv-cards__facts">
+                <li data-reveal>
+                    <h3>Aussi simple qu'un message</h3>
+                    <p>Dans le salon choisi, une phrase suffit. Avec une mention, c'est l'autre personne qui est citée. Quasar publie l'image, puis efface le message d'origine.</p>
+                </li>
+                <li data-reveal>
+                    <h3>La personne citée décide</h3>
+                    <p>Un clic sur « Retirer », et sa citation disparaît. Elle n'a rien à demander à personne.</p>
+                </li>
+                <li data-reveal>
+                    <h3>Aucune copie gardée</h3>
+                    <p>Quasar n'enregistre ni la phrase citée, ni la photo, ni l'image. Elle n'existe que sur votre serveur Discord.</p>
+                </li>
+            </ul>
+        </section>
+
         <!-- ═══ Les modules ═══ -->
         <section class="qv-section qv-wrap" id="modules" aria-labelledby="titre-modules">
             <div class="qv-heading">
@@ -610,5 +673,6 @@
 
     {{> footer}}
     {{> scripts}}
+    <script src="/cards-demo.js?v=__VERSION__" defer></script>
 </body>
 </html>

@@ -25,7 +25,7 @@ const json = {
   [`/api/guilds/${guild.id}/modules`]: {
     moderation: { enabled: true }, welcome: { enabled: true }, reactionroles: { enabled: true },
     embeds: { enabled: true }, customcmds: { enabled: false }, tempvoice: { enabled: true },
-    tickets: { enabled: true }, scheduled: { enabled: false },
+    tickets: { enabled: true }, scheduled: { enabled: false }, quotes: { enabled: true },
   },
   '/api/presence': { isOwner: true, status: 'online', activity_type: 3, activity_text: 'quasar.vena.city' },
   '/api/version': { current: version, latest: version, updateAvailable: false },

@@ -774,6 +774,11 @@ function mountVitrine(app, mode) {
         return vnctDs.send(res, filePath, vitrineContext(mode));
     });
 
+    // Section « En images » : le moteur qui dessine les cartes du bot, et ses polices.
+    // Servis ici aussi, car /dashboard n'existe pas en mode `site`.
+    app.get('/cards/cards.js', (req, res) => res.sendFile(path.join(DASHBOARD_DIR, 'js', 'cards.js')));
+    app.use('/cards/fonts', express.static(path.join(DASHBOARD_DIR, 'fonts'), { index: false }));
+
     // index:false pour ne pas court-circuiter la route '/' ci-dessus. Les pages
     // HTML sont déjà interceptées par le garde-fou : ici on ne sert que les
     // assets propres à la vitrine (images, favicon…).

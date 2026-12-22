@@ -1,6 +1,6 @@
 {
   "name": "quasar-bot",
-  "version": "4.17.1",
+  "version": "4.18.0",
   "description": "Quasar — Bot Discord custom avec dashboard web",
   "main": "index.js",
   "scripts": {
