@@ -23,16 +23,17 @@
   « ## » est ignoré.
 -->
 
-## 🌌 Quasar — v4.17.0
+## 🌌 Quasar — v4.17.1
 ### Des images pour accueillir et dire au revoir
 > *22 décembre 2026*
 
 **✨ Nouveautés**
-- **Les messages d'arrivée et de départ peuvent porter une image**, avec la photo de profil, le nom et la date. Elle s'ajoute à votre texte et à votre embed, sans rien remplacer.
+- **Les messages d'arrivée et de départ peuvent porter une image**, avec la photo de profil, le nom et la date. Elle remplace l'embed, et votre message texte peut l'accompagner.
 - Les six styles des citations y sont, avec la couleur et la phrase que vous voulez. L'aperçu est dans la page « Welcome / Leave » du dashboard.
 - `/welcome image` et `/leave image` font la même chose depuis Discord. L'image est arrêtée tant que vous ne l'activez pas, et elle n'est jamais enregistrée.
 
 **🔧 Améliorations**
+- `{user}` dans le titre d'un embed de bienvenue donne maintenant le nom de la personne. Discord y affichait un code.
 - Les rôles automatiques sont donnés sans attendre l'envoi du message de bienvenue.
 - Sur l'instance publique, le contrat évolue pour couvrir ces images : il vous sera présenté à votre prochaine visite sur le dashboard.
 

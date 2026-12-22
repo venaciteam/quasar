@@ -60,16 +60,21 @@ test('sans image réglée, rien ne change', async () => {
     assert.equal(avecEmbed.files, undefined);
 });
 
-test('l\'image s\'ajoute au texte, et se loge dans l\'embed quand il y en a un', { skip: !images.disponible() }, async () => {
-    const texte = await composer('welcome', { welcome_message: 'Salut {user}', welcome_image: image() });
+test('{user} : une mention là où Discord en affiche, le nom dans le titre et le pied d\'un embed', async () => {
+    const e = JSON.stringify({ title: 'Bienvenue {user} !', description: 'Salut {user}', footer: '{user}' });
+    const { embeds: [embed] } = await composer('welcome', { welcome_embed: e });
+    assert.deepEqual([embed.title, embed.description, embed.footer.text], ['Bienvenue Mochi !', `Salut <@${MOCHI}>`, 'Mochi']);
+    const piege = await composer('welcome', { welcome_embed: e }, salon(), { displayName: '[Nitro](https://piege.example) $&' });
+    assert.equal(piege.embeds[0].title, 'Bienvenue \\[Nitro](https://piege.example) $& !');
+});
+
+test('l\'image accompagne le texte et remplace l\'embed', { skip: !images.disponible() }, async () => {
+    const texte = await composer('welcome', { welcome_message: 'Salut {user}', welcome_embed: JSON.stringify({ title: 'Bienvenue', thumbnail: 'avatar' }), welcome_image: image() });
     assert.equal(texte.content, `Salut <@${MOCHI}>`);
+    assert.equal(texte.embeds, undefined);
     assert.equal(texte.files[0].name, 'bienvenue.jpg');
     assert.equal(texte.files[0].attachment.subarray(0, 2).toString('hex'), 'ffd8');
     assert.match(texte.files[0].description, /^Mochi : Bienvenue/);
-
-    const embed = await composer('leave', { leave_embed: JSON.stringify({ title: 'Au revoir' }), leave_image: image() });
-    assert.equal(embed.embeds[0].image.url, 'attachment://depart.jpg');
-    assert.equal(embed.files.length, 1);
 
     const seule = await composer('leave', { leave_image: image() });
     assert.deepEqual(Object.keys(seule), ['files']);
@@ -79,6 +84,8 @@ test('image impossible : le message part sans elle, et sa phrase la remplace si 
     const muet = () => salon({ joindre: false });
     const avecTexte = await composer('welcome', { welcome_message: 'Salut', welcome_image: image() }, muet());
     assert.deepEqual(avecTexte, { content: 'Salut' });
+    const avecEmbed = await composer('welcome', { welcome_embed: JSON.stringify({ title: 'Bienvenue' }), welcome_image: image() }, muet());
+    assert.equal(avecEmbed.embeds[0].title, 'Bienvenue', 'l\'embed reprend sa place');
     const seule = await composer('welcome', { welcome_image: image({ text: '@everyone, voici {username}' }) }, muet(), { displayName: '[Nitro](https://piege.example)' });
     assert.equal(seule.content, '**mochi\\_77** : @everyone, voici mochi\\_77', 'un surnom peut cacher un lien : jamais dans le message');
     assert.deepEqual(seule.allowedMentions, { parse: [] });

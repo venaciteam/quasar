@@ -3,13 +3,20 @@ const images = require('../images');
 const { nettoyer } = require('../modules/quotes/text');
 const { dateLongue } = require('../modules/scheduler');
 
+/** Le nom que le serveur affiche. */
+const nomAffiche = member => nettoyer(member.displayName || member.user.username || '').trim() || member.user.username || 'Membre';
+
 /**
  * Remplace les variables dans un message/embed de bienvenue ou départ
+ *
+ * @param {string} [user]  ce que devient {user} : une mention, sauf là où Discord
+ *                         n'en affiche pas (titre et pied d'un embed), qui reçoit le nom
  */
-function resolveVariables(text, member) {
+function resolveVariables(text, member, user = `<@${member.id}>`) {
     if (!text) return text;
     return text
-        .replace(/\{user\}/g, `<@${member.id}>`)
+        // Fonction, pas chaîne : un nom qui contient « $& » serait interprété.
+        .replace(/\{user\}/g, () => user)
         .replace(/\{username\}/g, member.user.username)
         .replace(/\{server\}/g, member.guild.name)
         .replace(/\{membercount\}/g, member.guild.memberCount);
@@ -25,9 +32,9 @@ function buildEmbed(embedConfig, member) {
     const embed = { type: 'rich' };
 
     if (cfg.color) embed.color = parseInt(cfg.color.replace('#', ''), 16);
-    if (cfg.title) embed.title = resolveVariables(cfg.title, member);
+    if (cfg.title) embed.title = resolveVariables(cfg.title, member, escapeMarkdown(nomAffiche(member), { maskedLink: true }));
     if (cfg.description) embed.description = resolveVariables(cfg.description, member);
-    if (cfg.footer) embed.footer = { text: resolveVariables(cfg.footer, member) };
+    if (cfg.footer) embed.footer = { text: resolveVariables(cfg.footer, member, nomAffiche(member)) };
     if (cfg.thumbnail === 'avatar') {
         embed.thumbnail = { url: member.user.displayAvatarURL({ size: 128 }) };
     } else if (cfg.thumbnail) {
@@ -61,8 +68,7 @@ function contenuImage(kind, reglages, member, nom) {
 }
 
 async function fabriquerImage(kind, reglages, member) {
-    const nom = nettoyer(member.displayName || member.user.username || '').trim() || member.user.username || 'Membre';
-    const contenu = contenuImage(kind, reglages, member, nom);
+    const contenu = contenuImage(kind, reglages, member, nomAffiche(member));
     const { image, extension } = await images.fabriquerCarte({
         ...contenu,
         photoUrl: member.displayAvatarURL({ extension: 'png', size: 512, forceStatic: true }),
@@ -109,8 +115,9 @@ function signaler(guildId, kind, raison) {
 /**
  * Envoie le message de bienvenue ou de départ : texte, embed, image, selon ce qui est réglé.
  *
- * L'image s'ajoute au reste et n'en est jamais la condition : quand elle est impossible,
- * le message part sans elle. Si elle était seule, sa phrase la remplace.
+ * L'image REMPLACE l'embed : tous deux montrent la photo, le nom et une phrase. Elle
+ * n'est jamais la condition du message : quand elle est impossible, l'embed reprend sa
+ * place, et à défaut de texte et d'embed, sa phrase part en message.
  *
  * @param {'welcome'|'leave'} kind
  * @param {object} config   ligne de welcome_config
@@ -133,9 +140,8 @@ async function envoyerMessage(kind, config, member, channel, defaut = null) {
             else if (!(place = prendrePlace(guildId))) sansImage = 'trop d\'images sont demandées en même temps';
             else {
                 try {
-                    const fichier = await fabriquerImage(kind, reglages, member);
-                    envoi.files = [fichier];
-                    if (embed) embed.image = { url: `attachment://${fichier.name}` };
+                    envoi.files = [await fabriquerImage(kind, reglages, member)];
+                    delete envoi.embeds;
                 } catch (err) {
                     sansImage = `sa fabrication a échoué (${err.message})`;
                 }

@@ -28,6 +28,7 @@ async function loadWelcome(container, guildId) {
                                 <label class="toggle"><input type="checkbox" id="${kind}-image-enabled" aria-label="Joindre une image" ${imageOn(kind) ? 'checked' : ''}><span class="toggle-slider"></span></label>
                             </div>
                             <canvas class="cards-canvas" id="${kind}-image-canvas"></canvas>
+                            <p class="cards-hint">L'image remplace l'embed. Le message texte, s'il y en a un, part au-dessus${kind === 'welcome' ? ' : c\'est lui qui peut mentionner la personne, avec {user}' : ''}.</p>
                             <label class="cards-label" for="${kind}-image-text">Phrase de l'image</label>
                             <input class="input" id="${kind}-image-text" maxlength="${ACCUEIL_TEXTE_MAX}" placeholder="${escapeHtml(ACCUEIL[kind].texte)}" value="${escapeHtml(config[`${kind}_image`]?.text || '')}">
                             <p class="cards-hint">{username} · {server} · {membercount}. Le nom, la date et la photo s'ajoutent tout seuls. Sur Discord, le nom est celui que le serveur affiche.</p>
@@ -57,11 +58,11 @@ async function loadWelcome(container, guildId) {
                     </div>
 
                     <details style="cursor:pointer">
-                        <summary style="font-size:.85rem;color:var(--accent);margin-bottom:.75rem">⚙️ Embed (optionnel)</summary>
+                        <summary style="font-size:.85rem;color:var(--accent);margin-bottom:.75rem">⚙️ Embed (optionnel)<span id="welcome-embed-note"></span></summary>
                         <div style="display:flex;flex-direction:column;gap:.75rem;padding:.75rem;background:rgba(255,255,255,.02);border-radius:var(--radius-sm);border:1px solid var(--border)">
                             <div>
                                 <label style="font-size:.75rem;color:var(--text-secondary);margin-bottom:.3rem;display:block">Titre embed</label>
-                                <input class="input" id="welcome-embed-title" placeholder="Bienvenue sur {server} !" value="${escapeHtml(config.welcome_embed?.title || '')}">
+                                <input class="input" id="welcome-embed-title" placeholder="Bienvenue {user} sur {server} !" value="${escapeHtml(config.welcome_embed?.title || '')}">
                             </div>
                             <div>
                                 <label style="font-size:.75rem;color:var(--text-secondary);margin-bottom:.3rem;display:block">Description embed</label>
@@ -108,7 +109,7 @@ async function loadWelcome(container, guildId) {
                     </div>
 
                     <details style="cursor:pointer">
-                        <summary style="font-size:.85rem;color:var(--accent);margin-bottom:.75rem">⚙️ Embed (optionnel)</summary>
+                        <summary style="font-size:.85rem;color:var(--accent);margin-bottom:.75rem">⚙️ Embed (optionnel)<span id="leave-embed-note"></span></summary>
                         <div style="display:flex;flex-direction:column;gap:.75rem;padding:.75rem;background:rgba(255,255,255,.02);border-radius:var(--radius-sm);border:1px solid var(--border)">
                             <div>
                                 <label style="font-size:.75rem;color:var(--text-secondary);margin-bottom:.3rem;display:block">Titre embed</label>
@@ -173,7 +174,10 @@ async function loadWelcome(container, guildId) {
     const photo = cardPhoto(currentUser, () => Object.values(welcomeLooks).forEach(l => l.render()));
     for (const kind of ['welcome', 'leave']) {
         const enabled = document.getElementById(`${kind}-image-enabled`);
-        const showState = () => { document.getElementById(`${kind}-image-state`).textContent = enabled.checked ? 'Activée' : 'Arrêtée'; };
+        const showState = () => {
+            document.getElementById(`${kind}-image-state`).textContent = enabled.checked ? 'Activée' : 'Arrêtée';
+            document.getElementById(`${kind}-embed-note`).textContent = enabled.checked ? ' : remplacé par l\'image' : '';
+        };
         enabled.addEventListener('change', showState);
         showState();
         const text = document.getElementById(`${kind}-image-text`);

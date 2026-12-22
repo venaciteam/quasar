@@ -3,7 +3,7 @@ const { getDb } = require('../../api/services/database');
 const legal = require('../../api/services/legalJournal');
 const images = require('../images');
 const {
-    resolveVariables, lireReglages, fabriquerImage, envoyerMessage, peutJoindre, permissionAbsente,
+    resolveVariables, buildEmbed, lireReglages, fabriquerImage, envoyerMessage, peutJoindre, permissionAbsente,
 } = require('./welcomeMessage');
 const { enClair } = require('../modules/quotes/text');
 const { getGuildTimezone } = require('../modules/scheduler');
@@ -67,7 +67,7 @@ function createConfigCommand(opts) {
             .addSubcommand(sub => sub
                 .setName('embed')
                 .setDescription(`Activer un embed de ${name === 'welcome' ? 'bienvenue' : 'départ'} (avec avatar de l'utilisateur)`)
-                .addStringOption(opt => opt.setName('titre').setDescription('Titre. Variables : {username} {server}').setRequired(false))
+                .addStringOption(opt => opt.setName('titre').setDescription('Titre. Variables : {user} {username} {server}').setRequired(false))
                 .addStringOption(opt => opt.setName('description').setDescription('Description. Variables : {user} {username} {server} {membercount}').setRequired(false))
                 .addStringOption(opt => opt.setName('couleur').setDescription(`Couleur hex (ex: ${defaultColor})`).setRequired(false))
             )
@@ -160,14 +160,7 @@ function createConfigCommand(opts) {
                 ecrireContenu(db, interaction, `UPDATE welcome_config SET ${embedCol} = ? WHERE guild_id = ?`,
                     [JSON.stringify(embedConfig), interaction.guild.id]);
 
-                const previewEmbed = {
-                    title: resolveVariables(titre, interaction.member),
-                    description: resolveVariables(description, interaction.member),
-                    color: parseInt(couleur.replace('#', ''), 16),
-                    thumbnail: { url: interaction.user.displayAvatarURL({ size: 128 }) }
-                };
-
-                await interaction.reply({ content: `✅ Embed de ${name === 'welcome' ? 'bienvenue' : 'départ'} configuré ! Aperçu :`, embeds: [previewEmbed] });
+                await interaction.reply({ content: `✅ Embed de ${name === 'welcome' ? 'bienvenue' : 'départ'} configuré ! Aperçu :`, embeds: [buildEmbed(embedConfig, interaction.member)] });
 
             } else if (sub === 'embedoff') {
                 ecrireContenu(db, interaction, `UPDATE welcome_config SET ${embedCol} = NULL WHERE guild_id = ?`,
