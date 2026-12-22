@@ -36,6 +36,9 @@
 **🔧 Améliorations**
 - Sur l'instance publique, le contrat évolue pour couvrir les citations : il vous sera présenté à votre prochaine visite sur le dashboard.
 
+**🐛 Corrections**
+- Les réglages du salon piège d'un serveur ne pouvaient pas être modifiés par un autre serveur, mais ils pouvaient être neutralisés depuis celui-ci. C'est corrigé. Si vous hébergez Quasar pour plusieurs serveurs, cette mise à jour est recommandée.
+
 ## 🌌 Quasar — v4.14.0
 ### Connexion et mentions mieux protégées
 > *22 décembre 2026*
