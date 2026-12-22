@@ -95,17 +95,24 @@ function mentionALaFin(brut) {
     return { id, reste };
 }
 
+const IMBRICATIONS_MAX = 6;
+
 /** Retire la mise en forme Discord. Les caractères échappés (`\*`) sont préservés. */
 function sansMiseEnForme(texte) {
-    return texte
+    let t = texte
         .replace(/\\([\\*_~`|>#[\]()-])/g, (_, c) => String.fromCharCode(0xF000 + c.charCodeAt(0)))
         .replace(/```(?:[\w+-]*\n)?([\s\S]*?)```/g, '$1')
         .replace(/`([^`\n]+)`/g, '$1')
-        .replace(/^(?:>>> |> |-# |#{1,3} )/gm, '')
-        .replace(/(\*{1,3}|~~|__)(?=\S)([\s\S]*?\S)\1/g, '$2')
-        // `_mot_` seulement : le tiret bas fait partie de beaucoup de noms.
-        .replace(/(^|[^\p{L}\p{N}_])_(?=\S)([^_\n]*\S)_(?![\p{L}\p{N}_])/gu, '$1$2')
-        .replace(/[\uF020-\uF07F]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xF000));
+        .replace(/^(?:>>> |> |-# |#{1,3} )/gm, '');
+    // Un passage par niveau : `__**souligné et gras**__` en a deux.
+    for (let i = 0, avant; i < IMBRICATIONS_MAX && t !== avant; i++) {
+        avant = t;
+        t = t
+            .replace(/(\*{1,3}|~~|__)(?=\S)([\s\S]*?\S)\1/g, '$2')
+            // `_mot_` seulement : le tiret bas fait partie de beaucoup de noms.
+            .replace(/(^|[^\p{L}\p{N}_])_(?=\S)([^_\n]*\S)_(?![\p{L}\p{N}_])/gu, '$1$2');
+    }
+    return t.replace(/[\uF020-\uF07F]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xF000));
 }
 
 function dateCourte(secondes, timeZone) {

@@ -77,6 +77,7 @@ async function loadQuotes(container, guildId) {
             <div class="card">
                 <div class="card-title-row">
                     <div class="card-title">Réglages</div>
+                    <span class="quotes-state" id="quotes-state"></span>
                     <label class="toggle"><input type="checkbox" id="quotes-enabled" aria-label="Activer les citations" ${state.config.enabled ? 'checked' : ''}><span class="toggle-slider"></span></label>
                 </div>
                 <label class="quotes-label" for="quotes-channel">Salon des citations</label>
@@ -133,6 +134,11 @@ async function loadQuotes(container, guildId) {
         date, detail: date, legende: currentGuild.name, rubrique: 'Citation', photo,
     });
 
+    // L'état est écrit : un interrupteur éteint se remarque mal, et les réglages
+    // s'enregistrent aussi bien arrêtés qu'activés.
+    const showState = () => { $('quotes-state').textContent = $('quotes-enabled').checked ? 'Activées' : 'Arrêtées'; };
+    $('quotes-enabled').addEventListener('change', showState);
+
     let later = 0;
     const render = () => {
         if (!$('quotes-canvas')) return;
@@ -173,10 +179,11 @@ async function loadQuotes(container, guildId) {
         });
         if (!result?.success) return showToast(result?.error || 'L\'enregistrement a échoué', 'error');
         notices(result);
-        showToast(result.config.enabled ? 'Citations activées' : 'Réglages enregistrés');
+        showToast(result.config.enabled ? 'Citations activées' : 'Réglages enregistrés, citations arrêtées. Pour les lancer : l\'interrupteur, puis « Enregistrer ».');
     }));
 
     notices(state);
+    showState();
     render();
     // Un canvas n'attend pas ses polices : premier dessin avec celles de repli, second avec les bonnes.
     Promise.all(POLICES.map(p => document.fonts.load(p, `Éà«œ${currentUser.username}${currentGuild.name}`))).then(render, () => {});

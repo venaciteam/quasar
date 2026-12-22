@@ -111,6 +111,18 @@ test('mentions aux deux bouts : la fin signe, sauf si le début se lit comme une
 
 // ─── Le texte ───────────────────────────────────────────────────────────────
 
+test('chaque mise en forme Discord est retirée, même imbriquée', () => {
+    for (const [brut, attendu] of [
+        ['Un mot en **gras** ici', 'Un mot en gras ici'], ['*a* _b_ __c__ ~~d~~ `e`', 'a b c d e'], ['***tout***', 'tout'],
+        ['__**souligné gras**__', 'souligné gras'], ['~~__***les quatre***__~~', 'les quatre'], ['_**ital gras**_', 'ital gras'],
+        ['*gras* **et *imbriqué* dedans**', 'gras et imbriqué dedans'], [`__**ici**__ <@${MOCHI}>`, 'ici'],
+        ['# Titre\n> cité', 'Titre\ncité'],
+        ['2 * 3 * 4 = 24', '2 * 3 * 4 = 24'], ['mon_nom_de_fichier', 'mon_nom_de_fichier'], ['\\*échappé\\*', '*échappé*'],
+    ]) {
+        assert.equal(lire(brut).texte, attendu, brut);
+    }
+});
+
 test('retirer la mention n\'emporte ni smiley, ni texte barré, ni ponctuation utile', () => {
     for (const [brut, attendu] of [
         [`J'ai perdu :( <@${MOCHI}>`, 'J\'ai perdu :('], [`<@${MOCHI}> :( j'ai perdu`, ':( j\'ai perdu'],
