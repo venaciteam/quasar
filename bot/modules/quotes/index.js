@@ -29,6 +29,7 @@ const { isSuspended } = require('../../utils/suspension');
 const { getGuildTimezone } = require('../scheduler');
 const { lireCitation, nettoyer, REFUS } = require('./text');
 const config = require('./config');
+const { composerExplication } = require('./explication');
 
 const EN_COURS_MAX = 5;
 const AVIS_MS = 15_000;
@@ -49,10 +50,16 @@ const problemesSignales = new Set();
 
 const customId = (citeId, ajoutId) => `quote_remove_${citeId}_${ajoutId}`;
 
-function dateDuMessage(message) {
-    return message.createdAt
-        .toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: getGuildTimezone(message.guildId) })
+function dateLongue(date, guildId) {
+    return date
+        .toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: getGuildTimezone(guildId) })
         .replace(/^1 /, '1er ');
+}
+
+/** Publie la consigne dans le salon des citations, que la fonction soit activée ou non. */
+async function envoyerExplication(channel) {
+    const { guild } = channel;
+    return channel.send(await composerExplication(guild, config.lireConfig(guild.id), dateLongue(new Date(), guild.id)));
 }
 
 const avisAffiches = new Set();
@@ -92,7 +99,7 @@ async function composer(message, lu, membre, row) {
         nom: nettoyer(membre.displayName || '').trim() || membre.user?.username || 'Membre',
         photoUrl: membre.displayAvatarURL({ extension: 'png', size: 512, forceStatic: true }),
     };
-    const date = dateDuMessage(message);
+    const date = dateLongue(message.createdAt, message.guildId);
     const citation = images.cards.entreGuillemets(lu.texte);
     const envoi = {
         content: `Citation de <@${lu.citeId}>` + (lu.citeId === message.author.id ? '' : `, ajoutée par <@${message.author.id}>`),
@@ -195,4 +202,4 @@ async function traiterMessage(message) {
     }
 }
 
-module.exports = { traiterMessage, estRemplace, customId, ...config };
+module.exports = { traiterMessage, envoyerExplication, estRemplace, customId, ...config };

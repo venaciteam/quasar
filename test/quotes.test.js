@@ -111,6 +111,31 @@ test('mentions aux deux bouts : la fin signe, sauf si le début se lit comme une
 
 // ─── Le texte ───────────────────────────────────────────────────────────────
 
+test('chaque mise en forme Discord est retirée, même imbriquée', () => {
+    for (const [brut, attendu] of [
+        ['Un mot en **gras** ici', 'Un mot en gras ici'], ['*a* _b_ __c__ ~~d~~ `e`', 'a b c d e'], ['***tout***', 'tout'],
+        ['__**souligné gras**__', 'souligné gras'], ['~~__***les quatre***__~~', 'les quatre'], ['_**ital gras**_', 'ital gras'],
+        ['*gras* **et *imbriqué* dedans**', 'gras et imbriqué dedans'], [`__**ici**__ <@${MOCHI}>`, 'ici'],
+        ['# Titre\n> cité', 'Titre\ncité'],
+        ['2 * 3 * 4 = 24', '2 * 3 * 4 = 24'], ['mon_nom_de_fichier', 'mon_nom_de_fichier'], ['\\*échappé\\*', '*échappé*'],
+    ]) {
+        assert.equal(lire(brut).texte, attendu, brut);
+    }
+});
+
+test('ancien format « nom, date : phrase » : expliqué, jamais transformé', () => {
+    for (const brut of [
+        '**Mochi**, 12/03/2025 : *Je suis en retard.*', 'Mochi - 12/03 : bla', '**Mochi 12 mars 2025 :**\n"bla"', '__Mochi__ (1er février 2024) : bla',
+        'Mochi, le 3 août : bla', 'Mochi 12.03.25: bla', 'Mochi 2025-03-12 : bla', '12/03/2025, Mochi du Repaire : bla', 'Mochi, 12/03/2025 14:30 : bla',
+        `<@${MOCHI}>, 12/03/2025 : bla`, `Mochi, 12/03/2025 : bla <@${MOCHI}>`,
+    ]) {
+        assert.match(lire(brut).refus || '', /Plus besoin/, brut);
+    }
+    for (const brut of ['Rendez-vous à 12:30', 'Le ratio est 3/4 non ?', 'Mon avis : dormir', 'Il est né en mai : c\'est le printemps', 'Le 14 juillet, c\'est férié', 'On a gagné 12-3']) {
+        assert.equal(lire(brut).texte, brut);
+    }
+});
+
 test('retirer la mention n\'emporte ni smiley, ni texte barré, ni ponctuation utile', () => {
     for (const [brut, attendu] of [
         [`J'ai perdu :( <@${MOCHI}>`, 'J\'ai perdu :('], [`<@${MOCHI}> :( j'ai perdu`, ':( j\'ai perdu'],
@@ -390,6 +415,35 @@ test('/citations demande le contrat à jour sur l\'instance publique, sauf pour 
     recordAcceptance(AUTRE);
     assert.match(await lancer('style'), /Style enregistré/);
     assert.equal(quotes.lireConfig(GUILD).style, 'affiche');
+});
+
+test('/citations explication : le bot écrit dans le salon, même fonction arrêtée', async () => {
+    const { execute } = require('../bot/commands/citations');
+    const channel = salon();
+    const moi = { displayName: 'Quasar', displayAvatarURL: () => 'https://cdn.discordapp.com/avatars/1/q.png' };
+    const guild = { id: GUILD, name: 'Le Repaire', members: { me: moi }, channels: { cache: new Map([[SALON, channel]]) } };
+    channel.guild = guild;
+    const lancer = async () => {
+        const vus = [];
+        const noter = async (r) => { if (r.embeds) vus.push(r.embeds[0].data); };
+        await execute({ guild, user: { id: LOU }, options: { getSubcommand: () => 'explication' }, reply: noter, deferReply: noter, editReply: noter });
+        return vus[0];
+    };
+    assert.match((await lancer()).title, /envoyée/);
+    const { envoi } = channel.envoyes[0];
+    const texte = JSON.stringify(envoi.embeds[0].data);
+    assert.match(texte, /@pseudo/);
+    assert.doesNotMatch(texte, /<@/);
+    assert.deepEqual(envoi.allowedMentions, { parse: [] });
+    if (images.disponible()) assert.equal(envoi.embeds[0].data.image.url, `attachment://${envoi.files[0].name}`);
+
+    quotes.enregistrerConfig(GUILD, { enabled: 0 });
+    assert.match((await lancer()).description, /encore \*\*arrêtées/);
+    assert.equal(channel.envoyes.length, 2);
+
+    quotes.enregistrerConfig(GUILD, { channel_id: null });
+    assert.match((await lancer()).title, /Aucun salon/);
+    assert.equal(channel.envoyes.length, 2);
 });
 
 test('le départ du serveur efface les réglages', () => {
