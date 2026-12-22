@@ -79,6 +79,12 @@ function hasAcceptedCurrent(adminId) {
     return !!row;
 }
 
+// Identifiants Discord de toutes les personnes qui ont accepté la version courante.
+function listAcceptedCurrent() {
+    return getDb().prepare('SELECT admin_id FROM contract_acceptances WHERE contract_version = ?')
+        .pluck().all(CONTRACT_VERSION);
+}
+
 // Enregistre l'acceptation de la version courante par l'admin.
 // INSERT OR IGNORE : idempotent grâce à la PK (admin_id, contract_version), une
 // double soumission ne crée pas de doublon ni d'erreur. Horodatage en unixepoch
@@ -98,5 +104,6 @@ module.exports = {
     getContractPublicUrl,
     CONTRACT_SUMMARY,
     hasAcceptedCurrent,
+    listAcceptedCurrent,
     recordAcceptance,
 };

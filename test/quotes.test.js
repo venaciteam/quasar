@@ -417,20 +417,14 @@ test('changer un réglage conserve les autres, et prend effet aussitôt', () => 
     assert.equal(quotes.configDuSalon(GUILD, SALON), undefined);
 });
 
-test('/citations demande le contrat à jour sur l\'instance publique, sauf pour arrêter', async (t) => {
+test('/citations style et off changent les réglages', async () => {
     const { execute } = require('../bot/commands/citations');
-    const { recordAcceptance } = require('../api/services/contract');
-    const mode = process.env.QUASAR_MODE;
-    process.env.QUASAR_MODE = 'public';
-    t.after(() => { if (mode === undefined) delete process.env.QUASAR_MODE; else process.env.QUASAR_MODE = mode; });
     const lancer = async (sub) => {
         const reponses = [];
         await execute({ guild: { id: GUILD }, user: { id: AUTRE }, options: { getSubcommand: () => sub, getString: () => 'affiche' }, reply: async r => reponses.push(r) });
         return reponses[0].embeds[0].data.title;
     };
-    assert.match(await lancer('style'), /Contrat à accepter/);
     assert.match(await lancer('off'), /arrêtées/);
-    recordAcceptance(AUTRE);
     assert.match(await lancer('style'), /Style enregistré/);
     assert.equal(quotes.lireConfig(GUILD).style, 'affiche');
 });

@@ -7,7 +7,6 @@ const {
 } = require('./welcomeMessage');
 const { enClair } = require('../modules/quotes/text');
 const { getGuildTimezone } = require('../modules/scheduler');
-const { contratAAccepter } = require('./contractGuard');
 const { userError } = require('./errors');
 
 /**
@@ -174,8 +173,6 @@ function createConfigCommand(opts) {
                 });
 
             } else if (sub === 'image') {
-                const contrat = contratAAccepter(interaction.user.id, 'ces images sont couvertes');
-                if (contrat) return userError(interaction, contrat);
                 if (!images.disponible()) {
                     return userError(interaction, {
                         title: 'Images indisponibles',

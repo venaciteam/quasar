@@ -23,6 +23,19 @@
   « ## » est ignoré.
 -->
 
+## 🌌 Quasar — v4.18.2
+### Le contrat de l'instance publique vaut aussi sur Discord
+> *22 décembre 2026*
+
+**🔧 Améliorations**
+- **Sur l'instance publique, les commandes qui règlent Quasar demandent maintenant que le contrat soit accepté**, comme le dashboard le faisait déjà. Une connexion au dashboard suffit : il s'y affiche.
+- Si vous administrez le serveur, l'acceptation est la vôtre. Les personnes à qui vous confiez un réglage sans ce droit sont couvertes dès que vous l'avez accepté.
+- Modérer, consulter les réglages et arrêter une fonction restent possibles dans tous les cas.
+- Si vous hébergez Quasar vous-même, rien ne change : aucun contrat n'est demandé.
+
+**🐛 Corrections**
+- Les bibliothèques de Quasar sont à jour : huit alertes de sécurité connues sont corrigées. Si vous hébergez Quasar vous-même, cette mise à jour est recommandée.
+
 ## 🌌 Quasar — v4.17.1
 ### Des images pour accueillir et dire au revoir
 > *22 décembre 2026*

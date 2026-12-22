@@ -252,20 +252,6 @@ test('/welcome : une image qui ne partira pas est annoncée', { skip: !images.di
     assert.match((await lancer('image', { style: 'journal' })).content, /arrêtés/);
 });
 
-test('/welcome image demande le contrat à jour sur l\'instance publique', { skip: !images.disponible() }, async (t) => {
-    const { recordAcceptance } = require('../api/services/contract');
-    const mode = process.env.QUASAR_MODE;
-    process.env.QUASAR_MODE = 'public';
-    t.after(() => { if (mode === undefined) delete process.env.QUASAR_MODE; else process.env.QUASAR_MODE = mode; });
-    const lancer = commande(salon());
-    regler({});
-    assert.match((await lancer('image', { style: 'journal' })).embeds[0].data.title, /Contrat/);
-    assert.equal(db.prepare('SELECT welcome_image FROM welcome_config').get().welcome_image, null);
-    recordAcceptance(MOCHI);
-    await lancer('image', { style: 'journal' });
-    assert.equal(enBase().style, 'journal');
-});
-
 test('mise à jour d\'une base plus ancienne : les colonnes sont ajoutées, les réglages gardés', () => {
     const Database = require('better-sqlite3');
     const os = require('node:os'), fs = require('node:fs'), path = require('node:path');

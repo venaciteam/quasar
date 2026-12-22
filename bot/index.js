@@ -8,6 +8,7 @@ const { deployCommands } = require('./utils/deploy-commands');
 const { DISABLED_COMMAND_FILES } = require('./utils/disabledCommands');
 const { reportIncident, userError } = require('./utils/errors');
 const { isSuspended } = require('./utils/suspension');
+const { contratAAccepter } = require('./utils/contractGuard');
 
 // ═══════════════════════════════════════════════════════════════
 //  Commandes personnalisées — contrôle d'accès
@@ -395,6 +396,9 @@ function createBot() {
         );
 
         try {
+            const contrat = await contratAAccepter(interaction);
+            if (contrat) return await userError(interaction, contrat);
+
             await command.execute(interaction);
 
             // Log commande utilisée
