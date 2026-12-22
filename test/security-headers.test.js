@@ -34,7 +34,7 @@ const bases = {};
 // second, qui a deja emis quand on se met a l ecouter. Le test se bloquait la.
 function ecouter(app) {
     return new Promise((resolve) => {
-        const serveur = app.listen(0, () => resolve(serveur));
+        const serveur = app.listen(0, '127.0.0.1', () => resolve(serveur));
     });
 }
 

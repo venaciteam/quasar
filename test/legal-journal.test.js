@@ -78,7 +78,7 @@ let server, base, db;
 before(async () => {
     db = getDb();
     db.prepare('INSERT INTO guilds (guild_id, name) VALUES (?, ?)').run(GUILD, 'Serveur de test');
-    server = app.listen(0);
+    server = app.listen(0, '127.0.0.1');
     await new Promise((r) => server.once('listening', r));
     base = `http://127.0.0.1:${server.address().port}/api/guilds/${GUILD}`;
 });

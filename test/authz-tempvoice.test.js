@@ -43,7 +43,7 @@ before(async () => {
         'INSERT INTO tempvoice_active (channel_id, guild_id, owner_id, category_id) VALUES (?, ?, ?, ?)'
     ).run(SALON_DE_B, GUILD_B, '920000000000000000', '');
 
-    server = app.listen(0);
+    server = app.listen(0, '127.0.0.1');
     await new Promise((resolve) => server.once('listening', resolve));
     base = `http://127.0.0.1:${server.address().port}`;
 });
