@@ -12,7 +12,7 @@
 |--------|-------------|
 | 🛡️ **Modération** | Warn, mute, kick, ban, clear, historique des sanctions, logs automatiques |
 | 🤖 **Modération auto** — *bêta* | AutoMod de Discord piloté depuis le dashboard, escalade par avertissements, anti-raid, salon piège et arbitrage. Tout arrive désactivé |
-| 👋 **Welcome / Leave** | Messages de bienvenue et départ avec embed + avatar |
+| 👋 **Welcome / Leave** | Messages de bienvenue et départ : texte, embed, et image avec la photo de la personne, dans les mêmes styles que les citations |
 | 💬 **Citations** | Un salon où chaque phrase devient une image signée : photo de profil, nom, date. Six styles, couleur au choix, retrait par la personne citée |
 | 🎭 **Reaction Roles** | Panels avec emojis, mode unique ou multiple, toggle au clic |
 | ✅ **Autoroles** | Rôles attribués automatiquement à l'arrivée |
@@ -187,7 +187,7 @@ Vous n'avez normalement pas à faire ça vous-même : **le script d'installation
 >
 > - **Voir les salons** et **Envoyer des messages** — sans elles, aucun message de bienvenue, aucun panneau de tickets, aucune réponse ;
 > - **Intégrer des liens** — la quasi-totalité des réponses de Quasar sont des embeds ; sans cette permission elles n'apparaissent pas ;
-> - **Joindre des fichiers** — le transcript d'un ticket est remis en pièce jointe à la fermeture. Sans elle, Quasar **refuse de fermer le ticket** plutôt que de perdre la conversation. Les citations en ont besoin aussi, pour publier leurs images ;
+> - **Joindre des fichiers** — le transcript d'un ticket est remis en pièce jointe à la fermeture. Sans elle, Quasar **refuse de fermer le ticket** plutôt que de perdre la conversation. Les citations et les images d'arrivée et de départ en ont besoin aussi ;
 > - **Lire l'historique des messages** — nécessaire à `/clear` et à la constitution des transcripts ;
 > - **Ajouter des réactions** — le bot pose lui-même les réactions des panneaux de rôles.
 >
@@ -253,8 +253,10 @@ Deux choses valent d'être sues avant de se lancer sur un Pi :
 ### Welcome / Leave
 | Commande | Description |
 |----------|-------------|
-| `/welcome channel/message/embed/test/off` | Configurer les messages de bienvenue |
-| `/leave channel/message/embed/test/off` | Configurer les messages de départ |
+| `/welcome channel/message/embed/image/test/off` | Configurer les messages de bienvenue |
+| `/leave channel/message/embed/image/test/off` | Configurer les messages de départ |
+
+L'image s'ajoute au texte et à l'embed : photo de profil, nom, date, et une phrase au choix. Six styles et une couleur, avec l'aperçu dans le dashboard. Si elle ne peut pas être fabriquée (système 32 bits, permission manquante), le message part sans elle.
 
 ### Citations
 | Commande | Description |
