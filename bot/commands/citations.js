@@ -2,7 +2,6 @@ const { SlashCommandBuilder, EmbedBuilder, PermissionFlagsBits, ChannelType } = 
 const { cards } = require('../images');
 const { lireConfig, enregistrerConfig, estSalonPiege, permissionsManquantes, envoyerExplication } = require('../modules/quotes');
 const { userError } = require('../utils/errors');
-const { contratAAccepter } = require('../utils/contractGuard');
 
 const reponse = (titre, description) => ({
     embeds: [new EmbedBuilder().setTitle(titre).setColor(0xDE3163).setDescription(description)],
@@ -34,11 +33,6 @@ module.exports = {
     async execute(interaction) {
         const guildId = interaction.guild.id;
         const sub = interaction.options.getSubcommand();
-
-        // Sur l'instance publique, le contrat couvre cette fonction depuis sa version 1.2 :
-        // l'activer d'ici ne doit pas contourner son acceptation. Arrêter reste possible.
-        const contrat = sub !== 'off' && contratAAccepter(interaction.user.id, 'les citations sont couvertes');
-        if (contrat) return userError(interaction, contrat);
 
         if (sub === 'salon') {
             const channel = interaction.options.getChannel('salon');
