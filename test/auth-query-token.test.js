@@ -103,7 +103,9 @@ test('aucune route de l API ne lit le jeton dans la chaine de requete', () => {
             if (!entree.name.endsWith('.js')) continue;
             const source = fs.readFileSync(chemin, 'utf8');
             source.split('\n').forEach((ligne, i) => {
-                const repere = `${path.relative(racine, chemin)}:${i + 1}`;
+                // Toujours « / », y compris sous Windows : les comparaisons plus bas
+                // portent sur « middleware/auth.js ».
+                const repere = `${path.relative(racine, chemin).split(path.sep).join('/')}:${i + 1}`;
                 if (/req\.query\.token/.test(ligne)) trouvailles.push(repere);
                 // Une route qui se remettrait a importer ou poser
                 // `allowTokenInQuery` reviendrait au meme resultat sans jamais

@@ -34,7 +34,9 @@ function walk(dir) {
 }
 
 const FILES = walk(JS_DIR);
-const rel = f => path.relative(ROOT, f);
+// Toujours « / » : sous Windows, path.relative rend des « \ » et aucune
+// exception documentée ci-dessous ne serait reconnue.
+const rel = f => path.relative(ROOT, f).split(path.sep).join('/');
 
 // Exceptions documentées, pas oubliées.
 //
