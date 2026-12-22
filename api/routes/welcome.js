@@ -1,8 +1,10 @@
 const express = require('express');
+const { PermissionFlagsBits } = require('discord.js');
 const { requireAuth, requireGuildAdmin } = require('../middleware/auth');
 const { getDb } = require('../services/database');
 const { SNOWFLAKE } = require('../services/mentions');
 const legal = require('../services/legalJournal');
+const { cards, disponible } = require('../../bot/images');
 const router = express.Router({ mergeParams: true });
 
 // ═══════════════════════════════════════════════════════════════
@@ -49,6 +51,8 @@ const LIBELLES = {
     leave_message: 'Le message de départ',
     welcome_embed: "L'embed de bienvenue",
     leave_embed: "L'embed de départ",
+    welcome_image: "L'image de bienvenue",
+    leave_image: "L'image de départ",
 };
 
 /** Un salon : identifiant Discord, ou rien. */
@@ -125,6 +129,20 @@ function lireEmbed(valeur, champ) {
     return { value: Object.keys(propre).length ? propre : null };
 }
 
+/** L'image : un style connu, une couleur et une phrase facultatives. */
+function lireImage(valeur, champ) {
+    if (valeur === undefined || valeur === null || valeur === '') return { value: null };
+    if (typeof valeur !== 'object' || Array.isArray(valeur)) return { error: `${LIBELLES[champ]} doit être un objet.` };
+    const inconnue = Object.keys(valeur).find(k => !['enabled', 'style', 'accent', 'text'].includes(k));
+    if (inconnue) return { error: `${LIBELLES[champ]} ne connaît pas le champ « ${inconnue} ». Champs acceptés : enabled, style, accent, text.` };
+    if (typeof valeur.style !== 'string' || !cards.estStyle(valeur.style)) return { error: `${LIBELLES[champ]} demande un style qui n'existe pas.` };
+    if (valeur.accent && !cards.estCouleur(valeur.accent)) return { error: `${LIBELLES[champ]} attend une couleur hexadécimale, par exemple #c86e8e.` };
+    const texte = lireTexte(valeur.text, { libelle: `${LIBELLES[champ]} (phrase)`, max: cards.ACCUEIL_TEXTE_MAX });
+    if (texte.error) return { error: texte.error.replace(' : Discord refuserait de l\'envoyer', '') };
+    // Éteinte, l'image garde ses réglages.
+    return { value: { enabled: valeur.enabled !== false, style: valeur.style, accent: valeur.accent || null, text: texte.value } };
+}
+
 /**
  * Corps de requête (non fiable) → configuration prête à écrire, ou { error }.
  * Exportée pour être testée sans monter de serveur ni forger de session.
@@ -154,6 +172,12 @@ function validateWelcomeConfig(body) {
         config[champ] = lu.value;
     }
 
+    for (const champ of ['welcome_image', 'leave_image']) {
+        const lu = lireImage(body[champ], champ);
+        if (lu.error) return lu;
+        config[champ] = lu.value;
+    }
+
     // Les deux interrupteurs restent tolérants : ils n'ont que deux états, et
     // n'importe quelle valeur se range dans l'un ou l'autre sans ambiguïté.
     config.welcome_enabled = body.welcome_enabled ? 1 : 0;
@@ -162,23 +186,40 @@ function validateWelcomeConfig(body) {
     return { value: config };
 }
 
+/** Ce qui empêcherait une image demandée de partir. Le message, lui, part toujours. */
+function avertissements(req, images) {
+    const voulues = images.filter(i => i.image && i.image.enabled !== false);
+    if (!voulues.length) return [];
+    if (!disponible()) return ['La machine qui héberge Quasar ne sait pas fabriquer d\'images : les messages partiront sans elles.'];
+    const guild = req.app.get('discordClient')?.guilds?.cache?.get(req.params.guildId);
+    const moi = guild?.members?.me;
+    if (!moi) return [];
+    const salons = new Set(voulues.map(i => guild.channels.cache.get(i.channel))
+        .filter(c => c?.permissionsFor?.(moi)?.has(PermissionFlagsBits.AttachFiles) === false));
+    return [...salons].map(c => `Il me manque la permission « Joindre des fichiers » dans #${c.name} : le message y partira sans son image.`);
+}
+
+const lireJson = (texte) => { try { return texte ? JSON.parse(texte) : null; } catch { return null; } };
+
 router.get('/config', requireAuth, requireGuildAdmin, (req, res) => {
     const db = getDb();
     const config = db.prepare('SELECT * FROM welcome_config WHERE guild_id = ?').get(req.params.guildId);
-    if (!config) return res.json({});
-    let welcomeEmbed = null;
-    let leaveEmbed = null;
-    try { welcomeEmbed = config.welcome_embed ? JSON.parse(config.welcome_embed) : null; } catch { welcomeEmbed = null; }
-    try { leaveEmbed = config.leave_embed ? JSON.parse(config.leave_embed) : null; } catch { leaveEmbed = null; }
+    const membres = req.app.get('discordClient')?.guilds?.cache?.get(req.params.guildId)?.memberCount;
+    if (!config) return res.json({ member_count: membres });
+    const welcomeImage = lireJson(config.welcome_image), leaveImage = lireJson(config.leave_image);
     res.json({
         welcome_channel: config.welcome_channel,
         welcome_message: config.welcome_message,
-        welcome_embed: welcomeEmbed,
+        welcome_embed: lireJson(config.welcome_embed),
+        welcome_image: welcomeImage,
         welcome_enabled: !!config.welcome_enabled,
         leave_channel: config.leave_channel,
         leave_message: config.leave_message,
-        leave_embed: leaveEmbed,
-        leave_enabled: !!config.leave_enabled
+        leave_embed: lireJson(config.leave_embed),
+        leave_image: leaveImage,
+        leave_enabled: !!config.leave_enabled,
+        member_count: membres,
+        warnings: avertissements(req, [{ image: welcomeImage, channel: config.welcome_channel }, { image: leaveImage, channel: config.leave_channel }])
     });
 });
 
@@ -201,13 +242,15 @@ router.put('/config', requireAuth, requireGuildAdmin, (req, res) => {
         db.prepare('INSERT OR IGNORE INTO welcome_config (guild_id) VALUES (?)').run(guildId);
         db.prepare(`UPDATE welcome_config SET
             welcome_channel = ?, welcome_message = ?, welcome_embed = ?, welcome_enabled = ?,
-            leave_channel = ?, leave_message = ?, leave_embed = ?, leave_enabled = ?
+            leave_channel = ?, leave_message = ?, leave_embed = ?, leave_enabled = ?,
+            welcome_image = ?, leave_image = ?
             WHERE guild_id = ?
         `).run(
             d.welcome_channel, d.welcome_message,
             d.welcome_embed ? JSON.stringify(d.welcome_embed) : null, d.welcome_enabled,
             d.leave_channel, d.leave_message,
             d.leave_embed ? JSON.stringify(d.leave_embed) : null, d.leave_enabled,
+            d.welcome_image ? JSON.stringify(d.welcome_image) : null, d.leave_image ? JSON.stringify(d.leave_image) : null,
             guildId
         );
         for (const kind of ['welcome', 'leave']) {
@@ -217,7 +260,10 @@ router.put('/config', requireAuth, requireGuildAdmin, (req, res) => {
             });
         }
     })();
-    res.json({ success: true });
+    res.json({
+        success: true,
+        warnings: avertissements(req, [{ image: d.welcome_image, channel: d.welcome_channel }, { image: d.leave_image, channel: d.leave_channel }]),
+    });
 });
 
 module.exports = router;

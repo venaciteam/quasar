@@ -1,6 +1,6 @@
 const { EmbedBuilder } = require('discord.js');
 const { getDb } = require('../../api/services/database');
-const { resolveVariables, buildEmbed } = require('../utils/welcomeMessage');
+const { envoyerMessage } = require('../utils/welcomeMessage');
 const { sendLog } = require('../utils/logger');
 
 module.exports = {
@@ -27,15 +27,8 @@ module.exports = {
         const channel = member.guild.channels.cache.get(config.leave_channel);
         if (!channel) return;
 
-        const embed = buildEmbed(config.leave_embed, member);
-        const content = config.leave_message ? resolveVariables(config.leave_message, member) : null;
-
         try {
-            if (embed) {
-                await channel.send({ content: content || undefined, embeds: [embed] });
-            } else if (content) {
-                await channel.send({ content });
-            }
+            await envoyerMessage('leave', config, member, channel);
         } catch (e) {
             console.error('[Quasar] Erreur message leave:', e.message);
         }

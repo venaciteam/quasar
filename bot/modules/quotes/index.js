@@ -26,7 +26,7 @@ const images = require('../../images');
 const { getDb } = require('../../../api/services/database');
 const legal = require('../../../api/services/legalJournal');
 const { isSuspended } = require('../../utils/suspension');
-const { getGuildTimezone } = require('../scheduler');
+const { getGuildTimezone, dateLongue } = require('../scheduler');
 const { lireCitation, nettoyer, REFUS } = require('./text');
 const config = require('./config');
 const { composerExplication } = require('./explication');
@@ -49,12 +49,6 @@ const estRemplace = messageId => remplaces.has(messageId);
 const problemesSignales = new Set();
 
 const customId = (citeId, ajoutId) => `quote_remove_${citeId}_${ajoutId}`;
-
-function dateLongue(date, guildId) {
-    return date
-        .toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: getGuildTimezone(guildId) })
-        .replace(/^1 /, '1er ');
-}
 
 /** Publie la consigne dans le salon des citations, que la fonction soit activée ou non. */
 async function envoyerExplication(channel) {
@@ -189,13 +183,15 @@ async function traiterMessage(message) {
     if (!lu) return;
     if (lu.refus) return prevenir(message, lu.refus);
 
+    const sature = () => prevenir(message, 'Trop de citations sont arrivées en même temps, celle-ci n\'a pas été transformée. Elle peut être renvoyée dans un instant.');
     const deja = enCours.get(message.guildId) || 0;
-    if (deja >= EN_COURS_MAX) {
-        return prevenir(message, 'Trop de citations sont arrivées en même temps, celle-ci n\'a pas été transformée. Elle peut être renvoyée dans un instant.');
-    }
+    if (deja >= EN_COURS_MAX) return sature();
     enCours.set(message.guildId, deja + 1);
     try {
         await publier(message, lu, row);
+    } catch (err) {
+        if (!err.sature) throw err;
+        await sature();
     } finally {
         const reste = enCours.get(message.guildId) - 1;
         if (reste > 0) enCours.set(message.guildId, reste); else enCours.delete(message.guildId);

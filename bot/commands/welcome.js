@@ -9,6 +9,7 @@ module.exports = createConfigCommand({
     channelCol: 'welcome_channel',
     messageCol: 'welcome_message',
     embedCol: 'welcome_embed',
+    imageCol: 'welcome_image',
     enabledCol: 'welcome_enabled',
     defaultEmbedTitle: 'Bienvenue sur {server} !',
     defaultEmbedDesc: '{user} arrive — membre numéro **{membercount}**.',

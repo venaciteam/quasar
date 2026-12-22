@@ -9,6 +9,7 @@ module.exports = createConfigCommand({
     channelCol: 'leave_channel',
     messageCol: 'leave_message',
     embedCol: 'leave_embed',
+    imageCol: 'leave_image',
     enabledCol: 'leave_enabled',
     defaultEmbedTitle: '{username} s\'en va...',
     defaultEmbedDesc: 'Il reste **{membercount}** membres. Bonne route 👋',

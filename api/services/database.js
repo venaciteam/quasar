@@ -49,6 +49,7 @@ function getDb() {
         migrateDropTranscripts();
         migrateLot2Compliance();
         migrateAutomodScope();
+        migrateWelcomeImages();
         migrateWarnEscalationTiers();
         migrateAutoSanctionsToTiers();
 
@@ -153,6 +154,8 @@ function initTables() {
             leave_message TEXT,
             leave_embed TEXT,
             leave_enabled INTEGER DEFAULT 0,
+            welcome_image TEXT,
+            leave_image TEXT,
             FOREIGN KEY (guild_id) REFERENCES guilds(guild_id)
         );
 
@@ -1057,6 +1060,17 @@ function migrateAutomodScope() {
         } catch (err) {
             console.error(`[Quasar] Erreur migration portée ${table} :`, err.message);
         }
+    }
+}
+
+// --- Migration : images d'arrivée et de départ (v4.17.0) ---
+// JSON { style, accent, text }, NULL tant que l'image n'est pas demandée.
+function migrateWelcomeImages() {
+    const cols = db.pragma('table_info(welcome_config)').map(c => c.name);
+    for (const name of ['welcome_image', 'leave_image']) {
+        if (cols.includes(name)) continue;
+        db.exec(`ALTER TABLE welcome_config ADD COLUMN ${name} TEXT`);
+        console.log(`[Quasar] Migration: welcome_config + ${name}`);
     }
 }
 

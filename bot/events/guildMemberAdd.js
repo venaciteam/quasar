@@ -1,8 +1,19 @@
 const { EmbedBuilder } = require('discord.js');
 const { getDb } = require('../../api/services/database');
-const { resolveVariables, buildEmbed } = require('../utils/welcomeMessage');
+const { envoyerMessage } = require('../utils/welcomeMessage');
 const { sendLog } = require('../utils/logger');
 const { handleMemberJoin } = require('../modules/antiraid');
+
+async function accueillir(member, db) {
+    try {
+        const config = db.prepare('SELECT * FROM welcome_config WHERE guild_id = ?').get(member.guild.id);
+        if (!config?.welcome_enabled || !config.welcome_channel) return;
+        const channel = member.guild.channels.cache.get(config.welcome_channel);
+        if (channel) await envoyerMessage('welcome', config, member, channel);
+    } catch (e) {
+        console.error('[Quasar] Erreur message welcome:', e.message);
+    }
+}
 
 module.exports = {
     name: 'guildMemberAdd',
@@ -56,24 +67,10 @@ module.exports = {
         // autorôles ci-dessous — y compris celui sur `!channel`, qui faisait
         // silencieusement disparaître les autorôles d'un serveur pourtant bien
         // configuré dès la suppression de son salon d'accueil.
-        const config = db.prepare('SELECT * FROM welcome_config WHERE guild_id = ?').get(member.guild.id);
-        if (config && config.welcome_enabled && config.welcome_channel) {
-            const channel = member.guild.channels.cache.get(config.welcome_channel);
-            if (channel) {
-                const embed = buildEmbed(config.welcome_embed, member);
-                const content = config.welcome_message ? resolveVariables(config.welcome_message, member) : null;
-
-                try {
-                    if (embed) {
-                        await channel.send({ content: content || undefined, embeds: [embed] });
-                    } else if (content) {
-                        await channel.send({ content });
-                    }
-                } catch (e) {
-                    console.error('[Quasar] Erreur message welcome:', e.message);
-                }
-            }
-        }
+        //
+        // Pas de `await` ici : fabriquer l'image demande de télécharger une photo, et
+        // les rôles de la personne ne doivent pas attendre son message d'accueil.
+        const accueil = accueillir(member, db);
 
         // ─── Autoroles ───
         //
@@ -90,5 +87,6 @@ module.exports = {
                 console.error('[Quasar] Erreur autorole:', e.message);
             }
         }
+        await accueil;
     }
 };
