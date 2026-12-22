@@ -114,8 +114,6 @@ cp .env.example .env
 | `INCIDENT_WEBHOOK_URL` | Webhook Discord où ton instance annonce ses propres incidents techniques (erreur inattendue, promesse rejetée). **Vide par défaut** : les incidents restent alors dans les journaux |
 | `GUILD_PURGE_GRACE_DAYS` | Délai avant suppression des données d'un serveur quitté (défaut : `7` jours, `0` = immédiat) |
 | `QUASAR_ADMIN_API_KEY` | Clé d'administration du journal des nouveautés (`/api/admin/nouveautes`). **Vide par défaut** : sans elle, ces routes répondent 503 et rien ne peut être publié |
-| `STRIPE_LINK_ONCE_2` &nbsp;·&nbsp; `_5` &nbsp;·&nbsp; `_CUSTOM` | Liens de paiement ponctuels de la page `/soutenir`. Chacun est optionnel : un lien absent masque son bouton |
-| `STRIPE_LINK_MONTHLY_2` &nbsp;·&nbsp; `_5` &nbsp;·&nbsp; `_10` | Idem pour les soutiens mensuels. Si **aucun** lien n'est défini, `/soutenir` bascule d'elle-même en mode « bientôt » |
 
 > **Quasar contrôle sa configuration au démarrage** — Les cinq variables ci-dessus (`DISCORD_TOKEN`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `CALLBACK_URL`, `JWT_SECRET`) sont vérifiées avant toute connexion à Discord : présence, valeur d'exemple laissée en place, et longueur minimale pour le secret de signature. Toutes celles qui manquent sont annoncées **d'un seul coup**, avec ce que chacune rend possible — une seule relance suffit à corriger le fichier `.env`. En `QUASAR_MODE=site` (vitrine seule), aucune n'est exigée : ce mode ne démarre ni bot, ni API métier, ni base.
 >
@@ -441,7 +439,7 @@ Pour un auto-hébergeur, rien ne change : sans cette variable, Quasar démarre e
 | `/ethique` | Ce que Quasar fait des données, et ce qu'il n'en fait pas — détaillé par mode d'hébergement |
 | `/pourquoi` | Un mot de la créatrice |
 | `/nouveautes` | Le journal des mises à jour (voir ci-dessous) |
-| `/soutenir` | Participer aux frais de l'instance publique |
+| `/soutenir` | Redirige vers [vena.city/soutenir](https://vena.city/soutenir), la page de soutien commune aux services Venacity |
 
 Toutes partagent le chrome du design system Venacity — en-tête flottant, menu « … », bascule de thème — mutualisé dans `public/partials/`. Les liens légaux vivent dans ce menu : le pied de page a été retiré avec le chrome historique du design system.
 

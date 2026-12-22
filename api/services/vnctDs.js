@@ -217,44 +217,14 @@ const path = require('path');
 const PUBLIC_DIR = path.join(__dirname, '..', '..', 'public');
 const pageFile = (name) => path.join(PUBLIC_DIR, name);
 
-/**
- * Liens de paiement de la page /soutenir, lus dans l'environnement.
- *
- * TOUS optionnels, et c'est le mécanisme central de la page : une variable
- * absente masque le bouton correspondant, et si AUCUNE n'est définie la page
- * bascule d'elle-même en mode « bientôt » (drapeau `supportSoon`). Aucun lien
- * de paiement n'est donc jamais écrit en dur dans le HTML — et tant que le
- * soutien n'est pas ouvert, la page reste honnête toute seule, sans qu'il faille
- * penser à la modifier.
- *
- * Même convention de nommage que Prisma (STRIPE_LINK_*) : les deux services
- * puisent dans le même compte, autant que les variables se lisent pareil.
- */
-function supportLinks() {
-    const link = (name) => (process.env[name] || '').trim();
-    const links = {
-        once2: link('STRIPE_LINK_ONCE_2'),
-        once5: link('STRIPE_LINK_ONCE_5'),
-        onceCustom: link('STRIPE_LINK_ONCE_CUSTOM'),
-        monthly2: link('STRIPE_LINK_MONTHLY_2'),
-        monthly5: link('STRIPE_LINK_MONTHLY_5'),
-        monthly10: link('STRIPE_LINK_MONTHLY_10'),
-    };
-    const hasOnce = Boolean(links.once2 || links.once5 || links.onceCustom);
-    const hasMonthly = Boolean(links.monthly2 || links.monthly5 || links.monthly10);
-    return { ...links, hasOnce, hasMonthly, supportSoon: !hasOnce && !hasMonthly };
-}
-
 const PAGE_DATA = {
     // Depuis la v4.13.0, la barre du haut est la même sur toutes les pages
     // (partials/header.html) : `app` et `ctx` ne pilotent plus le header. Ils
-    // restent des variables de page disponibles ; seul /soutenir en a besoin
-    // (liens de paiement).
+    // restent des variables de page disponibles.
     [pageFile('index.html')]: { app: true },
     [pageFile('ethique.html')]: { ctx: 'éthique' },
     [pageFile('pourquoi.html')]: { ctx: 'un mot de la créatrice' },
     [pageFile('nouveautes.html')]: { ctx: 'nouveautés' },
-    [pageFile('soutenir.html')]: { ctx: 'soutenir', ...supportLinks() },
     [pageFile('instance-bientot.html')]: { ctx: 'instance publique' },
 };
 
