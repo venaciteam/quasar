@@ -87,6 +87,10 @@ test('les permissions citées dans le code sont toutes couvertes par le masque',
     // Administrator n'est jamais une permission demandée : c'est le raccourci
     // proposé à l'invitation, et le test de droits de la personne qui commande.
     citees.delete('Administrator');
+    // MentionEveryone est lue sur la PERSONNE qui lance une commande personnalisée,
+    // pour ne pas lui prêter un droit de notifier qu'elle n'a pas
+    // (bot/utils/customCommandMentions.js). Le bot ne la demande pas pour lui.
+    citees.delete('MentionEveryone');
 
     const manquantes = [...citees].filter((nom) => !PERMISSIONS[nom]);
     assert.deepEqual(manquantes, [],

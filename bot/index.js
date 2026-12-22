@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { getDb, effectiveAccessMode } = require('../api/services/database');
 const { buildMentionPayload } = require('../api/services/mentions');
+const { mentionsAutoriseesPour, restreindreMentions } = require('./utils/customCommandMentions');
 const { deployCommands } = require('./utils/deploy-commands');
 const { DISABLED_COMMAND_FILES } = require('./utils/disabledCommands');
 const { reportIncident, userError } = require('./utils/errors');
@@ -11,12 +12,14 @@ const { isSuspended } = require('./utils/suspension');
 // ═══════════════════════════════════════════════════════════════
 //  Commandes personnalisées — contrôle d'accès
 //
-//  Une commande custom est déclenchable à volonté par n'importe qui, et elle
-//  rejoue désormais les mentions de son embed (@everyone compris) comme celles
-//  écrites dans sa réponse texte. C'est ce contrôle d'accès, et lui seul, qui
-//  empêche que `/faq` devienne un bouton « pinger tout le serveur » à
-//  disposition de tous. Il est donc appliqué côté bot, à l'exécution — jamais
-//  uniquement dans l'interface du dashboard.
+//  Il décide QUI peut déclencher une commande. Il est appliqué côté bot, à
+//  l'exécution — jamais uniquement dans l'interface du dashboard.
+//
+//  Il ne décide PAS ce que la commande a le droit de notifier : une commande est
+//  ouverte à tous par défaut, et ce contrôle laisse alors passer tout le monde.
+//  Ce qui empêche `/faq` de devenir un bouton « pinger tout le serveur », c'est
+//  le verrou de mentions de bot/utils/customCommandMentions.js, posé sur les deux
+//  chemins de réponse plus bas.
 //
 //  Trois modes exclusifs, portés par la ligne `custom_commands` :
 //    'everyone' → tout le monde (défaut, et comportement historique)
@@ -344,28 +347,24 @@ function createBot() {
                         if (embedRow) {
                             const { buildDiscordEmbed } = require('./commands/embed');
                             const embed = buildDiscordEmbed(JSON.parse(embedRow.data));
-                            // Mentions de l'embed appliquées à l'identique de
-                            // `/embed send` et des rappels programmés : même helper,
-                            // même payload à configuration égale. C'est le contrôle
-                            // d'accès ci-dessus qui protège de l'abus.
+                            // Mentions de l'embed construites par le même helper que
+                            // `/embed send` et les rappels programmés, puis RESTREINTES
+                            // à ce que la personne qui lance la commande pourrait
+                            // notifier elle-même.
                             const { content, allowedMentions } = buildMentionPayload(embedRow);
-                            const payload = { embeds: [embed], allowedMentions };
+                            const payload = { embeds: [embed], allowedMentions: restreindreMentions(allowedMentions, interaction) };
                             if (content) payload.content = content;
                             return interaction.reply(payload);
                         }
                     }
                     if (customCmd.response) {
-                        // Réponse texte : volontairement SANS allowedMentions, à
-                        // l'inverse du chemin embed juste au-dessus. Ce qui est
-                        // écrit dans la réponse doit pinger normalement (@everyone,
-                        // rôles, membres) — c'est le comportement d'origine, et le
-                        // contrôle d'accès ci-dessus limite déjà qui peut déclencher
-                        // la commande.
-                        // Les deux chemins divergent délibérément : l'embed rejoue
-                        // strictement les mentions cochées sur lui (parse: [] + listes
-                        // explicites), le texte laisse Discord analyser son contenu.
-                        // Ne pas les « harmoniser ».
-                        return interaction.reply({ content: customCmd.response });
+                        // Réponse texte, AVEC son verrou : les mentions que la
+                        // commande déclenche sont celles que la personne qui la lance
+                        // pourrait faire elle-même (cf. customCommandMentions.js).
+                        return interaction.reply({
+                            content: customCmd.response,
+                            allowedMentions: mentionsAutoriseesPour(interaction, customCmd.response),
+                        });
                     }
                 } catch (err) {
                     reportIncident(interaction, err, { command: `commande personnalisée /${interaction.commandName}` });
