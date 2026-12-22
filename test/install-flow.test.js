@@ -5,7 +5,16 @@
 // « curl … | bash », c'est-à-dire un script lu sur l'entrée standard. C'est très
 // exactement ce chemin qui était cassé : les questions de setup.sh lisaient une
 // entrée déjà à EOF, « read » rendait 1, et « set -e » sortait sans un mot.
-const { test } = require('node:test');
+const { test: testNode } = require('node:test');
+
+// L'installateur est un script bash pour Linux et macOS, et ces tests le lancent
+// pour de vrai, avec un PATH et des droits POSIX. Sous Windows ils ne peuvent
+// qu'échouer sans rien dire de l'installateur : ils sont donc SAUTÉS, visiblement.
+// Toute modification d'install.sh ou de setup.sh se vérifie sur Linux ou macOS.
+const test = process.platform === 'win32'
+    ? (nom, fn) => testNode(nom, { skip: 'installateur : à vérifier sur Linux ou macOS' }, fn)
+    : testNode;
+
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');

@@ -1,7 +1,8 @@
 // Contrôle d'accès des commandes personnalisées.
-// Une commande custom rejoue les mentions de son embed (@everyone compris) :
-// c'est ce réglage qui décide qui peut déclencher ce ping — les administrateurs
-// du serveur passant toujours, quel que soit le mode. Il n'est ici qu'un
+// Ce réglage décide qui peut lancer la commande — les administrateurs du serveur
+// passant toujours, quel que soit le mode. Ce que la commande peut NOTIFIER est
+// tranché à part, côté bot, selon les permissions de la personne qui la lance
+// (bot/utils/customCommandMentions.js). Le réglage n'est ici qu'un
 // confort de configuration — la règle est appliquée côté bot à l'exécution, et
 // validée côté API à l'écriture.
 const ACCESS_MODES = [
@@ -108,7 +109,7 @@ async function loadCustomCmds(container, guildId) {
                     <select class="select" id="cmd-access" onchange="toggleCmdAccess()" style="max-width:300px">
                         ${ACCESS_MODES.map(m => `<option value="${m.value}">${m.icon} ${m.label}</option>`).join('')}
                     </select>
-                    <p style="font-size:.75rem;color:var(--text-muted);margin-top:.3rem">Les mentions configurées sur l'embed lié sont envoyées à chaque utilisation : restreignez l'accès si l'embed ping @everyone.</p>
+                    <p style="font-size:.75rem;color:var(--text-muted);margin-top:.3rem">Les mentions du texte ou de l'embed lié sont envoyées à chaque utilisation. @everyone, @here et les rôles non mentionnables ne notifient que si la personne qui lance la commande a la permission de les mentionner.</p>
                 </div>
                 <div id="cmd-access-role-field" style="display:none">
                     <label style="font-size:.8rem;color:var(--text-secondary);margin-bottom:.3rem;display:block">Rôle autorisé</label>

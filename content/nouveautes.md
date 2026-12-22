@@ -23,6 +23,19 @@
   « ## » est ignoré.
 -->
 
+## 🌌 Quasar — v4.14.0
+### Connexion et mentions mieux protégées
+> *22 décembre 2026*
+
+**🔧 Améliorations**
+- **Une commande personnalisée ne peut plus servir à notifier tout le serveur.** Quand son texte ou son embed contient `@everyone`, `@here` ou un rôle non mentionnable, la notification ne part que si la personne qui lance la commande a elle-même le droit de faire cette mention. Le message s'affiche toujours en entier. Si l'une de vos commandes sert à prévenir tout le monde, réservez-la aux personnes qui ont ce droit.
+- `/mes-donnees` indique aussi les dossiers d'arbitrage qui vous concernent et les demandes de suppression que vous avez déposées.
+- `/warns` précise quand la liste est coupée : seuls les 15 avertissements les plus récents y sont affichés.
+
+**🐛 Corrections**
+- **Un lien piégé pouvait vous connecter au dashboard avec le compte d'une autre personne.** Quasar vérifie maintenant que la connexion a bien été demandée depuis votre navigateur. Si vous hébergez Quasar vous-même, cette mise à jour est recommandée.
+- `/help` et `/tempvoice remove` renvoyaient vers des commandes qui n'existent pas.
+
 ## 🌌 Quasar — v4.10.0
 ### Installer Quasar est enfin une expérience agréable
 > *9 septembre 2026*

@@ -86,7 +86,7 @@ module.exports = {
                 return userError(interaction, {
                     title: 'Ce salon n\'est pas un salon d\'accueil',
                     cause: 'Ce salon vocal ne déclenche pas la création de salons temporaires.',
-                    action: 'Consultez les salons d\'accueil configurés avec `/tempvoice list`.',
+                    action: 'Consultez les salons d\'accueil configurés avec `/tempvoice info`.',
                 });
             }
 

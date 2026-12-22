@@ -6,7 +6,16 @@
 // aperçoive, parce qu'aucun test ne l'avait jamais exécuté. Ces tests le lancent
 // réellement, en mode non interactif, avec un faux « docker » en tête de PATH :
 // tout le parcours devient vérifiable sans Docker dans Docker.
-const { test } = require('node:test');
+const { test: testNode } = require('node:test');
+
+// L'installateur est un script bash pour Linux et macOS, et ces tests le lancent
+// pour de vrai, avec un PATH et des droits POSIX. Sous Windows ils ne peuvent
+// qu'échouer sans rien dire de l'installateur : ils sont donc SAUTÉS, visiblement.
+// Toute modification d'install.sh ou de setup.sh se vérifie sur Linux ou macOS.
+const test = process.platform === 'win32'
+    ? (nom, fn) => testNode(nom, { skip: 'installateur : à vérifier sur Linux ou macOS' }, fn)
+    : testNode;
+
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');

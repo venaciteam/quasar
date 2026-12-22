@@ -10,10 +10,10 @@ const { validateChatInputName, buildCustomCommandDescription } = require('../uti
 
 // Une commande custom rejoue désormais les mentions de l'embed qu'elle affiche,
 // exactement comme `/embed send` et les rappels programmés : une mention
-// configurée sur un embed est appliquée partout où cet embed est envoyé, sans
-// exception cachée. Ce qui protège de l'abus n'est plus le fait d'ignorer les
-// mentions, mais le contrôle d'accès de la commande (access_mode) : tout le
-// monde, les administrateurs, ou un rôle précis.
+// configurée sur un embed est appliquée partout où cet embed est envoyé. Deux
+// gardes distinctes protègent de l'abus : le contrôle d'accès (access_mode), qui
+// décide qui lance la commande, et le verrou de mentions, qui limite les pings à
+// ceux que cette personne pourrait faire elle-même (utils/customCommandMentions.js).
 const ACCES_CHOIX = [
     { name: 'Tout le monde', value: 'everyone' },
     { name: 'Administrateurs uniquement', value: 'admins' },
@@ -408,11 +408,12 @@ module.exports = {
             }
             const accesRoleId = accesMode === 'role' ? roleOpt.id : null;
 
-            // Rappel à l'admin : ping libre + accès libre = n'importe qui peut
-            // déclencher la mention. On le signale sans l'empêcher, c'est un
-            // choix légitime pour un embed qui ne ping qu'un petit rôle.
+            // Rappel à l'admin : avec un accès libre, les mentions de membres et de
+            // rôles mentionnables partent à chaque utilisation, par n'importe qui.
+            // On le signale sans l'empêcher : c'est un choix légitime pour un embed
+            // qui ne ping qu'un petit rôle.
             const avertPing = (mode) => (embedPing && mode === 'everyone')
-                ? '\n\n⚠️ Cet embed a des mentions configurées : elles seront envoyées à **chaque** utilisation, et la commande est ouverte à tout le monde. Restreignez son accès avec l\'option `acces` si ce n\'est pas voulu.'
+                ? '\n\n⚠️ Cet embed a des mentions configurées : elles seront envoyées à **chaque** utilisation, et la commande est ouverte à tout le monde. @everyone, @here et les rôles non mentionnables ne notifieront que si la personne qui la lance en a la permission. Restreignez son accès avec l\'option `acces` si ce n\'est pas voulu.'
                 : '';
 
             if (sub === 'create') {
