@@ -1,7 +1,8 @@
 const { SlashCommandBuilder, EmbedBuilder, PermissionFlagsBits, ChannelType } = require('discord.js');
 const { getDb } = require('../../api/services/database');
 const legal = require('../../api/services/legalJournal');
-const { resolveVariables, buildEmbed } = require('./welcomeMessage');
+const images = require('../images');
+const { resolveVariables, fabriquerImage, composerMessage } = require('./welcomeMessage');
 const { userError } = require('./errors');
 
 /**
@@ -18,6 +19,7 @@ function createConfigCommand(opts) {
         channelCol,         // 'welcome_channel' | 'leave_channel'
         messageCol,         // 'welcome_message' | 'leave_message'
         embedCol,           // 'welcome_embed' | 'leave_embed'
+        imageCol,           // 'welcome_image' | 'leave_image'
         enabledCol,         // 'welcome_enabled' | 'leave_enabled'
         defaultEmbedTitle,  // Titre par défaut de l'embed
         defaultEmbedDesc,   // Description par défaut de l'embed
@@ -67,6 +69,18 @@ function createConfigCommand(opts) {
             .addSubcommand(sub => sub
                 .setName('embedoff')
                 .setDescription(`Retirer l'embed de ${name === 'welcome' ? 'bienvenue' : 'départ'}`)
+            )
+            .addSubcommand(sub => sub
+                .setName('image')
+                .setDescription(`Joindre au message de ${name === 'welcome' ? 'bienvenue' : 'départ'} une image avec la photo de la personne`)
+                .addStringOption(opt => opt.setName('style').setDescription('Le style de l\'image').setRequired(true)
+                    .addChoices(...Object.entries(images.cards.STYLES).map(([value, s]) => ({ name: s.nom, value }))))
+                .addStringOption(opt => opt.setName('phrase').setDescription('La phrase écrite dessus. Variables : {username} {server} {membercount}')
+                    .setMaxLength(images.cards.ACCUEIL_TEXTE_MAX).setRequired(false))
+            )
+            .addSubcommand(sub => sub
+                .setName('imageoff')
+                .setDescription(`Retirer l'image de ${name === 'welcome' ? 'bienvenue' : 'départ'}`)
             )
             .addSubcommand(sub => sub
                 .setName('off')
@@ -127,18 +141,11 @@ function createConfigCommand(opts) {
                     });
                 }
 
-                const embed = buildEmbed(config[embedCol], interaction.member);
-                const content = config[messageCol] ? resolveVariables(config[messageCol], interaction.member) : null;
-
-                await interaction.reply({ content: '✅ Message de test envoyé !', ephemeral: true });
-
-                if (embed) {
-                    await channel.send({ content: content || undefined, embeds: [embed] });
-                } else if (content) {
-                    await channel.send({ content });
-                } else {
-                    await channel.send({ content: defaultTestMsg(interaction.member) });
-                }
+                // Fabriquer l'image peut dépasser les trois secondes laissées par Discord.
+                await interaction.deferReply({ ephemeral: true });
+                await channel.send(await composerMessage(name, config, interaction.member, channel)
+                    || { content: defaultTestMsg(interaction.member) });
+                await interaction.editReply({ content: '✅ Message de test envoyé !' });
 
             } else if (sub === 'embed') {
                 const titre = interaction.options.getString('titre') || defaultEmbedTitle;
@@ -166,6 +173,35 @@ function createConfigCommand(opts) {
                         .setTitle(`${emoji} Embed retiré`)
                         .setColor(color)
                         .setDescription('Le message repassera en texte simple.')
+                        .setTimestamp()]
+                });
+
+            } else if (sub === 'image') {
+                if (!images.disponible()) {
+                    return userError(interaction, {
+                        title: 'Images indisponibles',
+                        cause: 'La machine qui héberge Quasar ne sait pas fabriquer d\'images (il faut un système 64 bits).',
+                        action: `Un embed avec la photo de la personne reste possible : \`/${name} embed\`.`,
+                    });
+                }
+                const style = interaction.options.getString('style');
+                const reglages = { style, accent: null, text: interaction.options.getString('phrase')?.trim() || null };
+                await interaction.deferReply();
+                ecrireContenu(db, interaction, `UPDATE welcome_config SET ${imageCol} = ? WHERE guild_id = ?`,
+                    [JSON.stringify(reglages), interaction.guild.id]);
+                await interaction.editReply({
+                    content: `✅ Image de ${name === 'welcome' ? 'bienvenue' : 'départ'} configurée. La couleur se règle depuis le dashboard. Aperçu :`,
+                    files: [await fabriquerImage(name, reglages, interaction.member)],
+                });
+
+            } else if (sub === 'imageoff') {
+                ecrireContenu(db, interaction, `UPDATE welcome_config SET ${imageCol} = NULL WHERE guild_id = ?`,
+                    [interaction.guild.id]);
+                await interaction.reply({
+                    embeds: [new EmbedBuilder()
+                        .setTitle(`${emoji} Image retirée`)
+                        .setColor(color)
+                        .setDescription('Le message part de nouveau sans image.')
                         .setTimestamp()]
                 });
 

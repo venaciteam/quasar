@@ -7,17 +7,34 @@ async function loadWelcome(container, guildId) {
         <div id="welcome-content"><p style="color:var(--text-secondary)">Chargement...</p></div>
     `;
 
-    const [config, channels] = await Promise.all([
+    const [config, channels, photo] = await Promise.all([
         API.get(`/api/guilds/${guildId}/welcome/config`),
-        API.get(`/api/guilds/${guildId}/channels`)
+        API.get(`/api/guilds/${guildId}/channels`),
+        loadCardPhoto(currentUser)
     ]);
+    if (!document.getElementById('welcome-content')) return; // page quittée pendant le chargement
 
     window._guildId = guildId;
     window._welcomeConfig = config;
 
     const channelOptions = `<option value="">— Désactivé —</option>${channels.map(c => `<option value="${escapeHtml(c.id)}">#${escapeHtml(c.name)}</option>`).join('')}`;
 
+    const { ACCUEIL, ACCUEIL_TEXTE_MAX, contenuAccueil } = QuasarCards;
+    const imageBlock = kind => `
+                        <div>
+                            <div class="welcome-image__switch">
+                                <span>Joindre une image avec la photo de la personne</span>
+                                <label class="toggle"><input type="checkbox" id="${kind}-image-enabled" aria-label="Joindre une image" ${config[`${kind}_image`] ? 'checked' : ''}><span class="toggle-slider"></span></label>
+                            </div>
+                            <canvas class="cards-canvas" id="${kind}-image-canvas"></canvas>
+                            <label class="cards-label" for="${kind}-image-text">Phrase de l'image</label>
+                            <input class="input" id="${kind}-image-text" maxlength="${ACCUEIL_TEXTE_MAX}" placeholder="${escapeHtml(ACCUEIL[kind].texte)}" value="${escapeHtml(config[`${kind}_image`]?.text || '')}">
+                            <p class="cards-hint">{username} · {server} · {membercount}. Le nom, la date et la photo s'ajoutent tout seuls.</p>
+                            <div id="${kind}-image-look"></div>
+                        </div>`;
+
     document.getElementById('welcome-content').innerHTML = `
+        <div id="welcome-notices"></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
 
             <!-- Welcome -->
@@ -60,6 +77,11 @@ async function loadWelcome(container, guildId) {
                                 </div>
                             </div>
                         </div>
+                    </details>
+
+                    <details class="welcome-image" ${config.welcome_image ? 'open' : ''}>
+                        <summary>🖼️ Image (optionnel)</summary>
+                        ${imageBlock('welcome')}
                     </details>
 
                     <button class="btn btn-primary" onclick="saveWelcomeConfig()">Enregistrer</button>
@@ -108,33 +130,71 @@ async function loadWelcome(container, guildId) {
                         </div>
                     </details>
 
+                    <details class="welcome-image" ${config.leave_image ? 'open' : ''}>
+                        <summary>🖼️ Image (optionnel)</summary>
+                        ${imageBlock('leave')}
+                    </details>
+
                     <button class="btn btn-blue" onclick="saveWelcomeConfig()">Enregistrer</button>
                 </div>
             </div>
         </div>
-    `;
-
-    document.getElementById('welcome-content').innerHTML += renderCommandsBlock([
+        ${renderCommandsBlock([
         ['/welcome channel #channel', 'Définir le channel de bienvenue'],
         ['/welcome message [texte]', 'Définir le message texte'],
         ['/welcome embed [titre] [desc] [couleur]', 'Activer un embed avec avatar'],
         ['/welcome embedoff', 'Retirer l\'embed (repasse en texte)'],
+        ['/welcome image [style] [phrase]', 'Joindre une image avec la photo de la personne'],
+        ['/welcome imageoff', 'Retirer l\'image'],
         ['/welcome test', 'Prévisualiser le message'],
         ['/welcome off', 'Désactiver les messages de bienvenue'],
         ['/leave channel #channel', 'Définir le channel de départ'],
         ['/leave message [texte]', 'Définir le message de départ'],
         ['/leave embed [titre] [desc] [couleur]', 'Activer un embed de départ'],
         ['/leave embedoff', 'Retirer l\'embed de départ'],
+        ['/leave image [style] [phrase]', 'Joindre une image au message de départ'],
+        ['/leave imageoff', 'Retirer l\'image de départ'],
         ['/leave test', 'Prévisualiser le message de départ'],
         ['/leave off', 'Désactiver les messages de départ'],
         ['/autorole add @role', 'Ajouter un rôle automatique à l\'arrivée'],
         ['/autorole remove @role', 'Retirer un autorole'],
         ['/autorole list', 'Voir les autoroles configurés']
-    ]);
+    ])}
+    `;
+
 
     // Pré-sélectionner les channels
     if (config.welcome_channel) document.getElementById('welcome-channel').value = config.welcome_channel;
     if (config.leave_channel) document.getElementById('leave-channel').value = config.leave_channel;
+
+    showWelcomeNotices(config);
+    const date = cardDate();
+    for (const kind of ['welcome', 'leave']) {
+        const text = document.getElementById(`${kind}-image-text`);
+        const look = createCardPicker({
+            host: document.getElementById(`${kind}-image-look`), canvas: document.getElementById(`${kind}-image-canvas`),
+            style: config[`${kind}_image`]?.style, accent: config[`${kind}_image`]?.accent,
+            contenu: () => ({
+                ...contenuAccueil(kind, { texte: text.value, nom: currentUser.username, serveur: currentGuild.name, membres: config.member_count || 128, date }),
+                photo,
+            }),
+        });
+        text.addEventListener('input', look.render);
+        welcomeLooks[kind] = look;
+    }
+}
+
+const welcomeLooks = {};
+
+/** Ce qui empêcherait l'image de partir, dit par le serveur. */
+function showWelcomeNotices({ warnings = [] }) {
+    document.getElementById('welcome-notices').innerHTML = warnings
+        .map(w => `<div class="card quotes-notice" role="status">⚠️ ${escapeHtml(w)}</div>`).join('');
+}
+
+function readWelcomeImage(kind) {
+    if (!document.getElementById(`${kind}-image-enabled`).checked) return null;
+    return { ...welcomeLooks[kind].value(), text: document.getElementById(`${kind}-image-text`).value.trim() || null };
 }
 
 async function saveWelcomeConfig() {
@@ -151,6 +211,7 @@ async function saveWelcomeConfig() {
             color: document.getElementById('welcome-embed-color').value,
             thumbnail: document.getElementById('welcome-embed-avatar').checked ? 'avatar' : null
         } : null,
+        welcome_image: readWelcomeImage('welcome'),
         leave_enabled: document.getElementById('leave-enabled').checked,
         leave_channel: document.getElementById('leave-channel').value || null,
         leave_message: document.getElementById('leave-message').value || null,
@@ -159,7 +220,8 @@ async function saveWelcomeConfig() {
             description: document.getElementById('leave-embed-desc').value,
             color: document.getElementById('leave-embed-color').value,
             thumbnail: document.getElementById('leave-embed-avatar').checked ? 'avatar' : null
-        } : null
+        } : null,
+        leave_image: readWelcomeImage('leave')
     };
 
     // L'API valide désormais ces champs (types, longueurs, schéma de l'embed) :
@@ -167,6 +229,7 @@ async function saveWelcomeConfig() {
     // croyait sa configuration enregistrée.
     const res = await API.put(`/api/guilds/${window._guildId}/welcome/config`, data);
     if (res?.error) return showToast(`❌ ${res.error}`, 'error');
+    if (res && document.getElementById('welcome-notices')) showWelcomeNotices(res);
     showToast('✅ Welcome/Leave sauvegardé !');
 }
 

@@ -17,6 +17,7 @@ const APP_SHELL = [
   '/dashboard/js/pages/moderation.js',
   '/dashboard/js/pages/welcome.js',
   '/dashboard/js/cards.js',
+  '/dashboard/js/cardPicker.js',
   '/dashboard/js/pages/quotes.js',
   '/dashboard/js/pages/reactionroles.js',
   '/dashboard/js/pages/embeds.js',

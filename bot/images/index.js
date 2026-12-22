@@ -15,7 +15,8 @@
 //  Le dessin est synchrone et occupe le processus quelques dizaines de
 //  millisecondes. Les demandes passent en file : dix citations collées d'un coup ne
 //  doivent pas geler les réponses du bot sur tous les serveurs, ni s'additionner en
-//  mémoire.
+//  mémoire. La limite couvre aussi les téléchargements : une vague d'arrivées ne doit
+//  pas en ouvrir des centaines à la fois.
 // ═══════════════════════════════════════════════════════════════
 
 const fs = require('fs');
@@ -56,7 +57,7 @@ function charger() {
         cards.definirToile((l, h) => canvas.createCanvas(l, h));
         moteur = canvas;
     } catch (err) {
-        console.warn(`[Quasar Images] Fabrication d'images indisponible sur ce système (${err.message.split('\n')[0]}). Les citations partiront en message classique.`);
+        console.warn(`[Quasar Images] Fabrication d'images indisponible sur ce système (${err.message.split('\n')[0]}). Les messages partiront sans image.`);
         moteur = null;
     }
     return moteur;
@@ -96,12 +97,10 @@ function photoDeSecours(nom) {
 // ─── File d'attente ─────────────────────────────────────────────────────────
 
 let file = Promise.resolve();
-let enAttente = 0;
+let enCours = 0;
 
 function aSonTour(travail) {
-    if (enAttente >= FILE_MAX) return Promise.reject(new Error('trop d\'images en attente'));
-    enAttente += 1;
-    const resultat = file.then(travail).finally(() => { enAttente -= 1; });
+    const resultat = file.then(travail);
     file = resultat.catch(() => {});
     return resultat;
 }
@@ -114,8 +113,18 @@ function aSonTour(travail) {
  * @param {{style?: string, accent?: string}} reglages
  * @returns {Promise<{ image: Buffer, extension: string }>}
  */
-async function fabriquerCarte({ photoUrl, emojiUrls = [], ...contenu }, reglages) {
+async function fabriquerCarte(demande, reglages) {
     if (!disponible()) throw new Error('fabrication d\'images indisponible');
+    if (enCours >= FILE_MAX) throw new Error('trop d\'images en attente');
+    enCours += 1;
+    try {
+        return await fabriquer(demande, reglages);
+    } finally {
+        enCours -= 1;
+    }
+}
+
+async function fabriquer({ photoUrl, emojiUrls = [], ...contenu }, reglages) {
     const [photo, ...emojis] = await Promise.all([
         telecharger(photoUrl).catch((err) => {
             console.warn('[Quasar Images] Photo de profil remplacée :', err.message);

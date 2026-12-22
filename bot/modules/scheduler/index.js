@@ -43,6 +43,13 @@ function getGuildTimezone(guildId) {
     return DEFAULT_TIMEZONE;
 }
 
+/** « 1er janvier 2027 », dans le fuseau du serveur. */
+function dateLongue(date, guildId) {
+    return date
+        .toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: getGuildTimezone(guildId) })
+        .replace(/^1 /, '1er ');
+}
+
 function getZonedParts(date, tz) {
     const fmt = new Intl.DateTimeFormat('en-CA', {
         timeZone: tz,
@@ -369,6 +376,6 @@ module.exports = {
     runDueMessages,
     computeNextRun,
     isValidTimezone,
-    getGuildTimezone,
+    getGuildTimezone, dateLongue,
     DEFAULT_TIMEZONE
 };

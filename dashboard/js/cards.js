@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-//  Moteur d'images de Quasar — les cartes (citations)
+//  Moteur d'images de Quasar — les cartes (citations, arrivées, départs)
 //
 //  Un seul code de dessin pour deux endroits :
 //    • le DASHBOARD, où il dessine l'aperçu dans le navigateur ;
@@ -386,6 +386,30 @@ function entreGuillemets(texte) {
     return `«\u00a0${t}\u00a0»`;
 }
 
+// ─── Arrivées et départs ────────────────────────────────────────────────────
+
+const ACCUEIL_TEXTE_MAX = 150;
+const ACCUEIL = {
+    welcome: { texte: 'Bienvenue, installez-vous !', rubrique: 'Arrivée', legende: n => `Membre n°\u00a0${n}` },
+    leave: { texte: 'Bonne route !', rubrique: 'Départ', legende: () => 'A quitté le serveur' },
+};
+
+/**
+ * Contenu d'une carte d'arrivée ou de départ, à compléter par la photo. Écrit ici pour
+ * que l'aperçu et le bot remplacent les variables de la même façon. Une image ne
+ * mentionne personne : {user} et {username} y donnent tous deux le nom affiché.
+ */
+function contenuAccueil(kind, { texte, nom, serveur, membres, date }) {
+    const t = ACCUEIL[kind], legende = t.legende(membres);
+    const valeurs = { user: nom, username: nom, server: serveur, membercount: String(membres) };
+    // Un seul passage : un pseudo qui contient « {server} » reste tel quel.
+    const complet = ((texte || '').trim() || t.texte).replace(/\{(user|username|server|membercount)\}/g, (_, v) => valeurs[v]);
+    return {
+        texte: enLettres(complet).slice(0, TEXTE_MAX).join(''), nom, serveur, date,
+        detail: `${legende} · ${date}`, legende, rubrique: t.rubrique,
+    };
+}
+
 const estStyle = v => Object.prototype.hasOwnProperty.call(STYLES, v);
 const estCouleur = v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
 
@@ -408,5 +432,5 @@ function dessiner(canvas, contenu, { style, accent, echelle = 1.2 } = {}) {
 /** Côté serveur, il n'y a pas de `document` : bot/images/ fournit sa fabrique. */
 function definirToile(fabrique) { toile = fabrique; }
 
-return { L, H, TEXTE_MAX, STYLES, STYLE_PAR_DEFAUT, POLICES, dessiner, entreGuillemets, estStyle, estCouleur, definirToile };
+return { L, H, TEXTE_MAX, STYLES, STYLE_PAR_DEFAUT, POLICES, dessiner, entreGuillemets, ACCUEIL, ACCUEIL_TEXTE_MAX, contenuAccueil, estStyle, estCouleur, definirToile };
 });

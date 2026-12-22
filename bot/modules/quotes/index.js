@@ -26,7 +26,7 @@ const images = require('../../images');
 const { getDb } = require('../../../api/services/database');
 const legal = require('../../../api/services/legalJournal');
 const { isSuspended } = require('../../utils/suspension');
-const { getGuildTimezone } = require('../scheduler');
+const { getGuildTimezone, dateLongue } = require('../scheduler');
 const { lireCitation, nettoyer, REFUS } = require('./text');
 const config = require('./config');
 const { composerExplication } = require('./explication');
@@ -49,12 +49,6 @@ const estRemplace = messageId => remplaces.has(messageId);
 const problemesSignales = new Set();
 
 const customId = (citeId, ajoutId) => `quote_remove_${citeId}_${ajoutId}`;
-
-function dateLongue(date, guildId) {
-    return date
-        .toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: getGuildTimezone(guildId) })
-        .replace(/^1 /, '1er ');
-}
 
 /** Publie la consigne dans le salon des citations, que la fonction soit activée ou non. */
 async function envoyerExplication(channel) {
