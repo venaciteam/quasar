@@ -28,7 +28,7 @@
 > *22 décembre 2026*
 
 **🔧 Améliorations**
-- **Sur l'instance publique, les commandes qui règlent Quasar demandent maintenant que le contrat soit accepté**, comme le dashboard le faisait déjà. Une connexion au dashboard suffit : il s'y affiche.
+- **Sur l'instance publique, les commandes qui règlent Quasar demandent maintenant que le contrat soit accepté**, comme le dashboard le faisait déjà. Il s'affiche à la connexion au dashboard, où vous pouvez le lire et l'accepter.
 - Si vous administrez le serveur, l'acceptation est la vôtre. Les personnes à qui vous confiez un réglage sans ce droit sont couvertes dès que vous l'avez accepté.
 - Modérer, consulter les réglages et arrêter une fonction restent possibles dans tous les cas.
 - Si vous hébergez Quasar vous-même, rien ne change : aucun contrat n'est demandé.
