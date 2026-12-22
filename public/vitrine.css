@@ -409,7 +409,7 @@ html:not(.qv-js) .qv-panel { display: block; margin-bottom: 18px; }
 .qv-motion[aria-pressed="true"]::before { background: var(--text-muted); }
 .qv-motion:disabled { cursor: default; }
 
-/* ── Pages secondaires (éthique, pourquoi, nouveautés, soutenir…) ──── */
+/* ── Pages secondaires (éthique, pourquoi, nouveautés…) ────────────── */
 /* Leur contenu ne change pas ; un peu d'air sous la barre du haut. */
 .qv-page-top { padding-top: 48px; }
 

@@ -755,12 +755,18 @@ function mountVitrine(app, mode) {
     // publiques (menu « … », liens sortants, partages) et elles doivent le
     // rester. Le garde-fou *.html ci-dessous continue de servir les mêmes
     // fichiers sur /<nom>.html, mais ces URLs-là ne sont exposées nulle part.
-    const PRODUCT_PAGES = ['ethique', 'pourquoi', 'nouveautes', 'soutenir'];
+    const PRODUCT_PAGES = ['ethique', 'pourquoi', 'nouveautes'];
     for (const name of PRODUCT_PAGES) {
         app.get(`/${name}`, (req, res) => {
             vnctDs.send(res, path.join(PUBLIC_DIR, `${name}.html`), vitrineContext(mode));
         });
     }
+
+    // Le soutien a une page commune à tous les services Venacity. L'ancienne page
+    // de Quasar y renvoie, pour les partages et les favoris déjà en circulation.
+    app.get(['/soutenir', '/soutenir.html'], (req, res) => {
+        res.redirect(301, 'https://vena.city/soutenir');
+    });
 
     // Garde-fou : toute requête GET/HEAD vers un *.html de public/ passe par le
     // rendu, quelle que soit la route. Empêche express.static de livrer un HTML
