@@ -256,7 +256,7 @@ Deux choses valent d'être sues avant de se lancer sur un Pi :
 | `/welcome channel/message/embed/image/test/off` | Configurer les messages de bienvenue |
 | `/leave channel/message/embed/image/test/off` | Configurer les messages de départ |
 
-L'image s'ajoute au texte et à l'embed : photo de profil, nom, date, et une phrase au choix. Six styles et une couleur, avec l'aperçu dans le dashboard. Si elle ne peut pas être fabriquée (système 32 bits, permission manquante), le message part sans elle.
+L'image remplace l'embed et part sous le message texte, s'il y en a un : photo de profil, nom, date, et une phrase au choix. Six styles et une couleur, avec l'aperçu dans le dashboard. Si elle ne peut pas être fabriquée (système 32 bits, permission manquante), l'embed reprend sa place.
 
 ### Citations
 | Commande | Description |
