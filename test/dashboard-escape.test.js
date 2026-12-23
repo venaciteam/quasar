@@ -185,3 +185,27 @@ test('la page Modération n\'injecte plus le motif d\'une sanction brut', () => 
     assert.deepEqual(bruts, [], `Champs de sanction rendus bruts : ${bruts.join(', ')}`);
     assert.ok(contenu.includes('escapeHtml(s.reason'), 'le motif doit passer par escapeHtml');
 });
+
+// ── L'aperçu des embeds, exécuté ─────────────────────────────────────────────
+
+function loadPreview() {
+    const box = { window: {} };
+    vm.createContext(box);
+    vm.runInContext(fs.readFileSync(path.join(JS_DIR, 'utils.js'), 'utf8'), box);
+    box.escapeHtml = box.window.escapeHtml;
+    vm.runInContext(fs.readFileSync(path.join(JS_DIR, 'pages', 'embeds.js'), 'utf8'), box);
+    return vm.runInContext('parseDiscordMd', box);
+}
+
+test('aperçu des embeds : une citation s\'affiche avec sa barre, sans son chevron', () => {
+    const rendu = loadPreview()('Avant\n> une **citation**\nAprès');
+    assert.match(rendu, /^Avant<br><div style="border-left:[^"]*">une <strong>citation<\/strong><\/div>Après$/);
+    assert.doesNotMatch(rendu, /&gt;/);
+});
+
+test('aperçu des embeds : un chevron ailleurs reste du texte, et le HTML reste échappé', () => {
+    const parse = loadPreview();
+    assert.equal(parse('a > b'), 'a &gt; b');
+    assert.equal(parse('>collé'), '&gt;collé');
+    assert.match(parse('> <img src=x onerror=alert(1)>'), />&lt;img src=x onerror=alert\(1\)&gt;<\/div>$/);
+});

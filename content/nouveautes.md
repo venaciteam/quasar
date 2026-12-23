@@ -23,6 +23,23 @@
   « ## » est ignoré.
 -->
 
+## 🌌 Quasar — v4.19.0
+### Une page d'accueil repensée
+> *23 décembre 2026*
+
+**✨ Nouveautés**
+- **La page d'accueil a été refaite.** Quatre fonctions y sont montrées en images, avec de vraies captures du dashboard, en thème sombre comme en thème clair.
+- Sur téléphone, un menu mène maintenant aux différentes parties de la page et au dashboard.
+- Une adresse de contact pour les personnes sans compte GitHub, ou pour un message privé : contact@vena.city.
+
+**🔧 Améliorations**
+- Les premiers pas et l'installation chez vous tiennent chacun en trois étapes.
+- Si vous hébergez Quasar vous-même, le guide d'installation est plus court et plus précis : ce qu'il faut avant de commencer, les données gardées, et quoi faire si une mise à jour échoue.
+
+**🐛 Corrections**
+- Les rôles donnés le temps d'un vocal (`/voicerole`) n'étaient pas effacés avec le reste des données quand le bot quittait un serveur. Ils le sont maintenant, au bout de sept jours.
+- Quelques messages du bot tutoyaient encore : le vouvoiement est maintenant partout.
+
 ## 🌌 Quasar — v4.18.2
 ### Le contrat de l'instance publique vaut aussi sur Discord
 > *22 décembre 2026*

@@ -17,7 +17,7 @@ const { getLogConfig } = require('./logger');
 
 // Marge très en dessous de la limite d'upload Discord la plus basse (8 Mo sur les
 // anciens paliers). Un transcript de 500 messages pèse en pratique quelques dizaines
-// de Ko : ce plafond ne sert qu'aux cas pathologiques.
+// de Ko : ce plafond ne sert qu'aux conversations démesurées.
 const MAX_ATTACHMENT_BYTES = 7 * 1024 * 1024;
 
 /**

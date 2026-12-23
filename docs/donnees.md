@@ -64,6 +64,8 @@ La durée de conservation des sanctions sert aussi de fenêtre à l'escalade par
 
 Le transcript est donc **remis dans Discord** — dans le salon de logs, ou en message privé à la personne qui ferme le ticket — et **rien n'est écrit en base**. Si aucune des deux voies n'aboutit, la fermeture est refusée : mieux vaut un ticket qui reste ouvert qu'une conversation perdue.
 
+Toute la conversation est relue avant la suppression du salon, jusqu'à 20 000 messages et 7 Mo de texte. Au-delà, le fichier indique ce qui manque.
+
 ## Garder le signalement accessible
 
 `/signaler` est ouverte à tous les membres, sans permission particulière. Mais son accès dépend de la permission Discord **« Utiliser les commandes d'application »**, que l'administration du serveur contrôle — au niveau du rôle `@everyone`, du salon, ou dans Paramètres du serveur → Intégrations.

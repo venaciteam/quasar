@@ -6,6 +6,14 @@ const legal = require('../../api/services/legalJournal');
 
 const ACCENT_COLOR = 0xDE3163;
 
+// Garde-fou, pas une limite d'usage : à 100 messages par appel, c'est 200 appels à
+// Discord. Au-delà, la fermeture dépasserait les 15 minutes laissées pour répondre.
+const MAX_TRANSCRIPT_MESSAGES = 20000;
+
+// Tickets dont la fermeture est en cours. Relire une longue conversation prend du
+// temps : un second clic entre-temps remettrait le transcript deux fois.
+const closing = new Set();
+
 module.exports = {
     data: new SlashCommandBuilder()
         .setName('ticket')
@@ -271,6 +279,24 @@ module.exports = {
 };
 
 async function closeTicket(interaction, reason) {
+    const channelId = interaction.channel.id;
+    if (closing.has(channelId)) {
+        return userError(interaction, {
+            title: 'Fermeture déjà en cours',
+            cause: 'Quasar relit la conversation pour en remettre une copie avant de supprimer le salon.',
+            action: 'Patientez : cela peut prendre quelques minutes sur un très long ticket.',
+        });
+    }
+
+    closing.add(channelId);
+    try {
+        return await archiveAndClose(interaction, reason);
+    } finally {
+        closing.delete(channelId);
+    }
+}
+
+async function archiveAndClose(interaction, reason) {
     const db = getDb();
     const guildId = interaction.guild.id;
 
@@ -292,7 +318,7 @@ async function closeTicket(interaction, reason) {
     // L'ordre compte. Le salon Discord va être supprimé et la conversation n'est
     // plus conservée en base : tant que le transcript n'a pas été remis à
     // l'administrateur, la fermeture ne doit pas avoir lieu.
-    const { transcript, messageCount } = await collectTranscript(interaction.channel);
+    const { transcript, messageCount, incomplete } = await collectTranscript(interaction.channel);
 
     const logEmbed = new EmbedBuilder()
         .setTitle('🎫 Ticket fermé')
@@ -314,6 +340,16 @@ async function closeTicket(interaction, reason) {
         transcript,
         messageCount,
     });
+
+    // Dit dans l'embed remis avec le fichier : le message laissé dans le salon
+    // disparaît avec lui quelques secondes plus tard.
+    const missing = [
+        incomplete && `Le début manque : seuls les ${messageCount} derniers messages ont été relus.`,
+        file.truncated && 'La fin manque : la conversation dépasse la taille maximale d\'une pièce jointe Discord.',
+    ].filter(Boolean);
+    if (missing.length) {
+        logEmbed.addFields({ name: '⚠️ Transcript incomplet', value: missing.join('\n') });
+    }
 
     const delivery = await deliverTranscript({
         guild: interaction.guild,
@@ -356,7 +392,7 @@ async function closeTicket(interaction, reason) {
     console.log(
         `[Quasar] Ticket #${ticket.id} fermé — transcript remis ` +
         `(${delivery.via === 'dm' ? 'message privé' : 'salon de logs'}, ` +
-        `${messageCount} message(s)${file.truncated ? ', tronqué' : ''})`
+        `${messageCount} message(s)${missing.length ? ', incomplet' : ''})`
     );
 
     const notices = [];
@@ -365,8 +401,8 @@ async function closeTicket(interaction, reason) {
     } else {
         notices.push('📄 Le transcript a été archivé dans le salon de logs.');
     }
-    if (delivery.truncated) {
-        notices.push('⚠️ La conversation était trop longue : le transcript a été tronqué.');
+    if (missing.length) {
+        notices.push('⚠️ La conversation était trop longue : le transcript est incomplet.');
     }
 
     await interaction.editReply({
@@ -393,17 +429,26 @@ async function closeTicket(interaction, reason) {
 
 // Collecte les messages du salon pour en faire un transcript remis à l'administrateur.
 // Le résultat n'est jamais persisté : il part directement en pièce jointe.
-async function collectTranscript(channel) {
+//
+// Toute la conversation est relue : le salon est supprimé juste après, un message
+// oublié ici serait perdu. Une lecture qui échoue en route remonte telle quelle, et
+// le ticket reste ouvert.
+async function collectTranscript(channel, max = MAX_TRANSCRIPT_MESSAGES) {
     const messages = [];
     let lastId;
+    let incomplete = false;
 
-    // Récupérer jusqu'à 500 messages
-    for (let i = 0; i < 5; i++) {
-        const options = { limit: 100 };
+    for (;;) {
+        // `cache: false` : des milliers de messages n'ont pas à rester en mémoire.
+        const options = { limit: 100, cache: false };
         if (lastId) options.before = lastId;
 
         const fetched = await channel.messages.fetch(options);
         if (fetched.size === 0) break;
+        if (messages.length >= max) {
+            incomplete = true;
+            break;
+        }
 
         fetched.forEach(msg => {
             messages.push({
@@ -426,7 +471,12 @@ async function collectTranscript(channel) {
         return line;
     });
 
-    return { transcript: lines.join('\n'), messageCount: messages.length };
+    if (incomplete) {
+        lines.unshift(`[...] Le début de la conversation manque : seuls les ${messages.length} derniers messages ont été relus.`);
+    }
+
+    return { transcript: lines.join('\n'), messageCount: messages.length, incomplete };
 }
 
 module.exports.closeTicket = closeTicket;
+module.exports.collectTranscript = collectTranscript;
