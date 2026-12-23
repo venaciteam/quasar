@@ -39,10 +39,17 @@ h1, h2, h3, .brand, .needs-figure { font-family: var(--font-display); font-weigh
 .footer-bottom button:hover { color: var(--accent); }
 /* Une commande qui dépend d'un script n'apparaît qu'avec lui. */
 html:not(.has-js) .avec-script { display: none; }
-@media (max-width: 1100px) { .nav-end .nav-support { display: none; } }
+/* « Soutenir » en pastille ronde quand le mot ne tient plus, au format du drapeau et du menu « … ». */
+@media (max-width: 1100px) {
+  .nav-end .nav-support { flex: none; width: 44px; height: 44px; min-height: 0; padding: 0; border-radius: 50%; }
+  .nav-end .nav-support > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 @media (max-width: 860px) {
   .nav { gap: 8px; }
   .nav .nav-links { margin-inline: 0; }
   .nav-end { margin-left: auto; }
   .menu-toggle { order: 1; margin-left: 0; }
 }
+/* Marque, trois pastilles et « Menu » : le mot s'efface quand il ne tient plus, l'icône reste. */
+@media (max-width: 389px) { .menu-toggle { padding-inline: 4px; } }
+@media (max-width: 369px) { .menu-toggle { gap: 0; padding: 14px; margin-right: -14px; font-size: 0; } }
