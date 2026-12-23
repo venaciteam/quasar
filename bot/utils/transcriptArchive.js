@@ -17,7 +17,7 @@ const { getLogConfig } = require('./logger');
 
 // Marge très en dessous de la limite d'upload Discord la plus basse (8 Mo sur les
 // anciens paliers). Un transcript de 500 messages pèse en pratique quelques dizaines
-// de Ko : ce plafond ne sert qu'aux cas pathologiques.
+// de Ko : ce plafond ne sert qu'aux conversations démesurées.
 const MAX_ATTACHMENT_BYTES = 7 * 1024 * 1024;
 
 /**
@@ -108,7 +108,7 @@ async function deliverTranscript({ guild, moderator, embed, file }) {
         await moderator.send({
             content:
                 '📄 Transcript du ticket que vous venez de fermer.\n' +
-                'Il t\'arrive en privé parce que ce serveur n\'a pas de salon de logs configuré, ' +
+                'Il vous arrive en privé parce que ce serveur n\'a pas de salon de logs configuré, ' +
                 'ou que Quasar ne peut pas y écrire. Ce fichier est la seule copie de la conversation : ' +
                 'le bot n\'en garde aucune.',
             embeds: [embed],

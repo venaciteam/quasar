@@ -210,7 +210,10 @@ function parseDiscordMd(text) {
         .replace(/__(.+?)__/g, '<u>$1</u>')
         .replace(/~~(.+?)~~/g, '<s>$1</s>')
         .replace(/`(.+?)`/g, '<code style="background:rgba(255,255,255,.1);padding:.1rem .3rem;border-radius:3px;font-size:.85em">$1</code>')
-        .replace(/^> (.+)$/gm, '<div style="border-left:3px solid rgba(255,255,255,.2);padding-left:.6rem;color:var(--text-muted, #b9bbbe)">$1</div>')
+        // Le chevron est déjà échappé à ce stade. Le saut de ligne qui suit la citation
+        // part avec elle : le bloc passe seul à la ligne. Pas de couleur propre : l'aperçu
+        // reste sombre dans les deux thèmes, celles du thème clair y seraient illisibles.
+        .replace(/^&gt; (.+)(?:\n|$)/gm, '<div style="border-left:4px solid #4e5058;padding-left:.6rem">$1</div>')
         // Un échappement HTML ne suffit pas dans un `href` : `javascript:alert(1)`
         // y survit intact. Seuls http(s) donnent un lien, le reste reste du texte.
         .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (tout, libelle, url) =>
