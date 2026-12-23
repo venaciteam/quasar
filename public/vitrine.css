@@ -90,7 +90,7 @@ html[data-dashboard-cta="on"] .qv-cta-off { display: none !important; }
 .qv-field { margin-top: 10px; min-width: 0; }
 .qv-field > span { display: block; margin-bottom: 4px; color: #a6a3bd; font-size: 11.5px; font-weight: 600; }
 .qv-field > div { padding: 8px 10px; border: 1px solid #ffffff17; border-radius: 8px; background: #0a0910; overflow-wrap: anywhere; }
-.qv-dash code { padding: 0; background: none; color: #ffb3dc; font-weight: 500; font-size: 12px; }
+.qv-dash code { white-space: nowrap; padding: 0; background: none; color: #ffb3dc; font-weight: 500; font-size: 12px; }
 .qv-field--row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; }
 .qv-swatch { display: inline-block; width: 14px; height: 14px; border-radius: 4px; background: #c86e8e; vertical-align: -2px; margin-right: 6px; }
 .qv-dash__save { display: inline-flex; margin-top: 16px; padding: 8px 14px; border-radius: 8px; background: #ff4fa8; color: #16081a; font-weight: 700; font-size: 12.5px; }
