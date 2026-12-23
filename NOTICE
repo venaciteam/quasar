@@ -12,44 +12,44 @@ Elle n'accorde aucun droit d'usage sur :
 
 L'article 7(e) de l'AGPL-3.0 autorise expressément un auteur à ne pas concéder
 de droits au titre du droit des marques. C'est l'objet de cette notice : elle ne
-restreint en rien tes libertés sur le code, elle précise seulement que le nom
+restreint en rien vos libertés sur le code, elle précise seulement que le nom
 n'en fait pas partie.
 
 
-Ce que tu peux faire
---------------------
+Ce que vous pouvez faire
+------------------------
 
   - Héberger Quasar, l'utiliser, le modifier et le redistribuer, dans les
     conditions de l'AGPL-3.0.
-  - Indiquer factuellement que ton service fonctionne avec Quasar :
+  - Indiquer factuellement que votre service fonctionne avec Quasar :
     « propulsé par Quasar », « basé sur Quasar, développé par Venacity ».
   - Conserver et afficher le lien vers le dépôt d'origine — l'article 13 de
-    l'AGPL t'oblige d'ailleurs à proposer ton code source aux personnes qui
-    utilisent ton dashboard à distance.
+    l'AGPL vous oblige d'ailleurs à proposer votre code source aux personnes qui
+    utilisent votre dashboard à distance.
 
 
-Ce que tu ne peux pas faire
----------------------------
+Ce que vous ne pouvez pas faire
+-------------------------------
 
-  - Te présenter comme Venacity, ou laisser croire que ton instance est opérée
-    par Venacity. En particulier, ne renseigne INSTANCE_OPERATOR_NAME avec
-    « Venacity » que si tu es effectivement Venacity : ce champ sert à dire aux
+  - Vous présenter comme Venacity, ou laisser croire que votre instance est opérée
+    par Venacity. En particulier, ne renseignez pas INSTANCE_OPERATOR_NAME avec
+    « Venacity » : ce champ sert à dire aux
     administrateurs de serveurs à qui ils confient les données de leurs membres.
   - Utiliser les logos ou l'identité visuelle de Venacity ou de Quasar pour
-    désigner ton propre service ou ta version modifiée.
-  - Laisser entendre que ta version est approuvée, certifiée ou soutenue par
+    désigner votre propre service ou votre version modifiée.
+  - Laisser entendre que votre version est approuvée, certifiée ou soutenue par
     Venacity.
 
-Si tu publies une version modifiée, donne-lui ton propre nom. C'est une pratique
-courante dans le logiciel libre, et elle protège tout le monde : tes utilisateurs
-savent à qui s'adresser, et les nôtres ne te confondent pas avec nous.
+Si vous publiez une version modifiée, donnez-lui votre propre nom. C'est une pratique
+courante dans le logiciel libre, et elle protège tout le monde : les personnes qui
+utilisent votre version savent à qui s'adresser, et aucune ne la confond avec l'original.
 
 
 Instance officielle
 -------------------
 
 La seule instance de Quasar opérée par Venacity est accessible à l'adresse
-https://dashboard.vena.city
+https://quasar.vena.city
 
 Toute autre instance est opérée par un tiers, sous sa propre responsabilité.
 

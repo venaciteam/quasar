@@ -1,4 +1,18 @@
-# Image de partage
+# Dashboard de démonstration et image de partage
+
+`dashboard-demo.mjs` sert le vrai dashboard avec des données inventées (serveur « Le Repaire »), animations coupées. Il fournit les captures de la vitrine et du README, et l'image de partage. Rien de réel ne peut y figurer.
+
+```bash
+node scripts/og/dashboard-demo.mjs
+```
+
+Une page précise s'ouvre par `http://127.0.0.1:4789/dashboard/app.html?token=demo&vue=quotes` (`overview`, `quotes`, `tickets`, `embeds` ont leurs données).
+
+## Captures de la vitrine
+
+`public/img/captures/dash-<vue>-<sombre|clair>` : 1440 × 900 à l'échelle 2, dans les deux thèmes, puis `node gabarit/scripts/socle/images.mjs <dossier des PNG> --vers ../quasar/public/img/captures`, depuis le modèle des vitrines (`modele-landing`), qui écrit les formats et les tailles. À refaire quand une de ces quatre pages change.
+
+## Image de partage
 
 `public/og-image.jpg` (1200 × 630) est l'image que montrent Discord, les réseaux et les messageries quand on partage un lien vers la vitrine. Elle se refait en trois temps, depuis la racine du dépôt.
 

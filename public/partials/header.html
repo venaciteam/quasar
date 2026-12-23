@@ -1,44 +1,41 @@
 <!--
-    Barre du haut commune aux pages de la vitrine (v4.13.0), sur le modèle des
-    landings de Polyptyque et de Steam Upgraded : marque à gauche, liens vers
-    les parties de l'accueil au centre, actions à droite.
+    Barre du haut commune aux pages de la vitrine, sur le modèle des vitrines
+    Venacity : marque, parties de l'accueil, puis les actions.
 
     - Les liens pointent vers /#… et non #… : depuis une page secondaire ils
-      ramènent à l'accueil ; depuis l'accueil, le navigateur reste sur la page
-      et défile.
-    - Drapeau « Signaler ou proposer » : pastille iconique, libellé porté par
-      title + aria-label (même dérogation que Maât et Prisma). Ouvre la modale
-      VNCT.Feedback du DS, relais /api/feedback/vnct (cf. partials/scripts.html).
-    - Menu « … » : partial menu.html, piloté par le DS (VNCT.HeaderMenu). Il
-      porte la bascule de thème et les liens légaux.
-    - Bouton d'action : « Ouvrir le dashboard » quand l'instance publique est
-      ouverte (bloc retiré du HTML sinon, cf. api/services/vnctDs.js), sinon
-      « Installer ».
+      ramènent à l'accueil ; depuis l'accueil, le navigateur reste sur la page.
+    - « Soutenir » : bloc écrit par le modèle (node outils/socle.mjs), jamais à la main.
+    - Drapeau « Signaler ou proposer » : libellé porté par title + aria-label. Il ouvre
+      la modale VNCT.Feedback du DS, relais /api/feedback/vnct (cf. scripts.html).
+    - Menu « … » : partial menu.html, piloté par le DS. Il porte le thème et les
+      liens légaux.
+    - Bouton d'action : le dashboard quand l'instance publique est ouverte (bloc
+      retiré du HTML sinon, cf. api/services/vnctDs.js), sinon l'installation. Sur
+      téléphone, il passe dans le menu des parties.
     - Le contenu principal de chaque page porte id="contenu" (lien d'évitement).
 -->
-<a class="qv-skip" href="#contenu">Aller au contenu</a>
-<header class="qv-header">
-  <nav class="qv-nav qv-wrap" aria-label="Navigation principale">
-    <a class="qv-brand" href="/" aria-label="Quasar, accueil">
-      <img src="/icons/icon-192.png?v=__VERSION__" alt="" width="32" height="32">
-      <span>Qua<span class="qv-iris">sar</span></span>
-    </a>
-    <ul class="qv-links">
-      <li><a href="/#principe">Le principe</a></li>
-      <li><a href="/#dashboard">Le dashboard</a></li>
-      <li><a href="/#modules">Les modules</a></li>
-      <li><a href="/#installer">Installer</a></li>
-      <li><a href="/#questions">Questions</a></li>
-    </ul>
-    <div class="qv-nav__actions">
-      <button class="vnct-header__icon" type="button" data-quasar-action="report" title="Signaler ou proposer" aria-label="Signaler ou proposer">
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="header">
+  <nav class="nav wrap" aria-label="Navigation principale">
+    <a class="brand" href="/" aria-label="Quasar, accueil"><img class="mark" src="/icons/icon-192.png?v=__VERSION__" alt="" width="30" height="30"><span>Qua<span class="qv-iris">sar</span></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu <svg class="icon-line" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+    <div class="nav-links" id="nav-links">
+      <a href="/#points-forts">Points forts</a><a href="/#essai">Essayer</a><a href="/#possibilites">Modules</a><a href="/#installer">Installer</a><a href="/#questions">Questions</a>
+      <!-- __DASHBOARD_CTA_ON__ -->
+      <a class="nav-acces" href="/dashboard">Ouvrir le dashboard</a>
+      <!-- /__DASHBOARD_CTA_ON__ -->
+    </div>
+    <div class="nav-end">
+      <!-- bloc:soutien-haut --><a class="button button-small nav-support" href="https://vena.city/soutenir" title="Soutenir Venacity"><svg class="icon-support" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4zM6 1v3M10 1v3M14 1v3"/></svg>Soutenir</a><!-- /bloc:soutien-haut -->
+      <!-- __DASHBOARD_CTA_ON__ -->
+      <a class="button button-small nav-download" href="/dashboard">Dashboard</a>
+      <!-- /__DASHBOARD_CTA_ON__ -->
+      <a class="button button-small nav-download qv-cta-off" href="/#installer">Installer</a>
+      <button class="vnct-header__icon avec-script" type="button" data-quasar-action="report" title="Signaler ou proposer" aria-label="Signaler ou proposer">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
       </button>
       {{> menu}}
-      <!-- __DASHBOARD_CTA_ON__ -->
-      <a class="qv-btn qv-btn--primary qv-btn--sm qv-nav__cta" href="/dashboard">Ouvrir le dashboard</a>
-      <!-- /__DASHBOARD_CTA_ON__ -->
-      <a class="qv-btn qv-btn--ghost qv-btn--sm qv-nav__cta qv-cta-off" href="/#installer">Installer</a>
     </div>
   </nav>
 </header>

@@ -110,7 +110,7 @@ module.exports = {
                 new TextInputBuilder()
                     .setCustomId('description')
                     .setLabel('Que se passe-t-il ?')
-                    .setPlaceholder('Décris l\'usage abusif du bot sur ce serveur, aussi précisément que possible.')
+                    .setPlaceholder('Décrivez l\'usage abusif du bot sur ce serveur, aussi précisément que possible.')
                     .setStyle(TextInputStyle.Paragraph)
                     .setMaxLength(1500)
                     .setRequired(true)

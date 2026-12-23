@@ -47,8 +47,8 @@ async function loadModeration(container, guildId) {
             <div class="card-title">🗃️ Conservation des sanctions</div>
             <p style="color:var(--text-secondary);font-size:.85rem;margin-bottom:1rem">
                 Au-delà de cette durée, les sanctions sont supprimées définitivement de la base.
-                Elles contiennent des données nominatives (membre visé, modérateur, motif) : c'est vous,
-                administrateur de ce serveur, qui décides combien de temps les garder.
+                Elles contiennent des données nominatives (membre visé, modérateur, motif) : c'est à vous,
+                qui administrez ce serveur, de décider combien de temps les garder.
             </p>
             <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;max-width:500px">
                 <label style="width:140px;font-size:.9rem">Conserver pendant</label>

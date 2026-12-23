@@ -24,6 +24,8 @@ const ROOT = path.join(__dirname, '..');
 // Zones où vit de la copy visible par l'utilisateur.
 const SCAN_DIRS = ['bot', 'api', 'dashboard/js', 'public', 'content'];
 const SCAN_FILES = ['index.js', 'install.sh', 'setup.sh'];
+// Lus par toute personne qui installe Quasar : prose, sans extension qui le dise.
+const PROSE_FILES = ['.env.example', 'NOTICE', 'README.md'];
 const PROSE_EXT = new Set(['.html', '.md']);
 const CODE_EXT = new Set(['.js', '.sh']);
 const SKIP_DIRS = new Set(['node_modules', '.git', '.claude']);
@@ -48,7 +50,7 @@ function collectFiles() {
             if (PROSE_EXT.has(ext) || CODE_EXT.has(ext)) files.push(f);
         }
     }
-    for (const f of SCAN_FILES) {
+    for (const f of [...SCAN_FILES, ...PROSE_FILES]) {
         const abs = path.join(ROOT, f);
         if (fs.existsSync(abs)) files.push(abs);
     }
@@ -58,7 +60,7 @@ function collectFiles() {
 function findMatches(files, regex, { proseOnly = false } = {}) {
     const hits = [];
     for (const file of files) {
-        if (proseOnly && !PROSE_EXT.has(path.extname(file))) continue;
+        if (proseOnly && !PROSE_EXT.has(path.extname(file)) && !PROSE_FILES.includes(path.basename(file))) continue;
         const content = fs.readFileSync(file, 'utf8');
         const lines = content.split('\n');
         lines.forEach((line, i) => {

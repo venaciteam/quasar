@@ -9,667 +9,266 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=__VERSION__">
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=__VERSION__">
     <meta name="theme-color" content="#06060c">
-    <meta name="description" content="Bot Discord français, gratuit et open source, avec un dashboard web complet : modération, tickets, rôles par réaction, salons vocaux temporaires. Auto-hébergeable en une commande.">
+    <meta name="description" content="Bot Discord français, gratuit et open source, avec un dashboard web complet : modération, tickets, rôles par réaction, citations en images, salons vocaux temporaires. En ligne, ou installé chez vous en une commande.">
     <meta property="og:title" content="Quasar — Bot Discord français, gratuit et open source">
-    <meta property="og:description" content="Toutes les fonctionnalités premium d'un bot Discord, sans palier premium : gratuit, open source, en français, auto-hébergeable, avec un dashboard web.">
+    <meta property="og:description" content="Modération, tickets, rôles, citations en images : tout est inclus, sans palier premium. En français, avec un dashboard web, en ligne ou installé chez vous.">
     <meta property="og:url" content="https://quasar.vena.city/">
     <link rel="canonical" href="https://quasar.vena.city/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Quasar">
+    <meta property="og:locale" content="fr_FR">
     <meta property="og:image" content="https://quasar.vena.city/og-image.jpg?v=__VERSION__">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Quasar, bot Discord français : le dashboard web, en thème sombre, avec ses modules de modération, tickets et rôles.">
     <meta name="twitter:card" content="summary_large_image">
     <!-- Données structurées : bloc de données, jamais exécuté (la CSP ne s'y applique pas). -->
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Quasar","description":"Bot Discord français, gratuit et open source, avec un dashboard web complet. Auto-hébergeable.","url":"https://quasar.vena.city/","applicationCategory":"CommunicationApplication","operatingSystem":"Discord, Docker","inLanguage":"fr","isAccessibleForFree":true,"license":"https://www.gnu.org/licenses/agpl-3.0.html","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Organization","name":"Venacity","url":"https://vena.city"}}</script>
-    <link rel="stylesheet" href="__VNCT_CSS_URL__">
-    <link rel="stylesheet" href="/vitrine.css?v=__VERSION__">
-    <link rel="preload" as="image" href="/img/dashboard.jpg?v=__VERSION__">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Quasar","description":"Bot Discord français, gratuit et open source, avec un dashboard web complet. En ligne, ou installé chez soi.","featureList":["Modération et modération automatique","Tickets en salon privé","Rôles par réaction","Citations et messages d’arrivée en images","Salons vocaux temporaires","Dashboard web"],"url":"https://quasar.vena.city/","applicationCategory":"CommunicationApplication","operatingSystem":"Discord, Docker","inLanguage":"fr","isAccessibleForFree":true,"license":"https://www.gnu.org/licenses/agpl-3.0.html","sameAs":"https://github.com/venaciteam/quasar","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Venacity","url":"https://vena.city"}}</script>
+    {{> styles}}
 </head>
-<body class="qv-body">
+<body>
     <!--
-        Accueil de la vitrine — refonte v4.13.0 (DA : documentation-vnct/Quasar-Vitrine-DA.md).
+        Accueil, sur le modèle commun des vitrines Venacity (variante « service »).
+        Structure, styles et animations : public/socle/, jamais modifié ici.
+        Propre à Quasar : ces textes, vitrine.css et cards-demo.js.
 
-        Les maquettes de Discord sont reconstituées en HTML à partir des messages
-        que le bot envoie réellement (bot/commands, bot/interactions, bot/events) :
-        mêmes titres, mêmes champs, mêmes boutons. Seuls les noms (serveur « Le
-        Repaire », membres nova, Lumen, Orage) sont inventés. La capture du
-        dashboard sort de scripts/og/dashboard-demo.mjs : données inventées elles
-        aussi, aucune donnée réelle ne peut finir sur cette page.
+        Les messages Discord sont reconstitués d'après ceux que le bot envoie
+        (bot/commands, bot/interactions, bot/events) : mêmes titres, mêmes champs,
+        mêmes boutons. Les noms (serveur « Le Repaire », nova, Lumen, Orage) sont
+        inventés. Les captures du dashboard sortent de scripts/og/dashboard-demo.mjs :
+        données inventées elles aussi, rien de réel ne peut finir sur cette page.
     -->
-    <div class="qv-progress" aria-hidden="true"><span></span></div>
     {{> header}}
 
-    <main id="contenu">
+  <main id="contenu">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="eyebrow">BOT DISCORD <span class="eyebrow-divider">/</span> GRATUIT &amp; OPEN SOURCE <span class="eyebrow-divider">/</span> EN FRANÇAIS</div>
+      <h1 id="hero-title" data-title-reveal>Le bot Discord français,<br><span>sans palier premium.</span></h1>
+      <p class="hero-copy">Modération, tickets, rôles, citations en images, vocaux temporaires&#8239;: tout est inclus. <br>Et tous les réglages se font depuis un dashboard web, sans taper une commande.</p>
+      <div class="hero-actions">
+        <!-- __DASHBOARD_CTA_ON__ -->
+        <a class="button button-primary" href="/dashboard">Ouvrir le dashboard <svg class="icon-download" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+        <a class="button button-secondary" href="#installer">Installer chez vous</a>
+        <!-- /__DASHBOARD_CTA_ON__ -->
+        <a class="button button-primary qv-cta-off" href="#installer">Installer chez vous <svg class="icon-download" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+        <a class="text-link" href="https://github.com/venaciteam/quasar">Voir le code sur GitHub</a>
+      </div>
+      <p class="release-note"><span>Gratuit</span><span>Aucune option payante</span><span>Connexion avec Discord</span><span>Permission Administrateur nécessaire</span></p>
 
-        <!-- ═══ Ouverture ═══ -->
-        <section class="qv-hero qv-wrap" aria-labelledby="titre-quasar">
-            <ul class="qv-eyebrow" aria-label="En bref">
-                <li class="is-hot">Gratuit</li>
-                <li>Open source</li>
-                <li>En français</li>
-                <li>Auto-hébergeable</li>
-            </ul>
-            <h1 id="titre-quasar" data-title-reveal>Le bot Discord français,<br><span class="qv-iris">sans palier premium.</span></h1>
-            <p class="qv-hero__copy" data-reveal>
-                Modération, tickets, rôles par réaction, citations en images : tout est inclus,
-                avec un dashboard web pour tout régler sans taper une commande.
-            </p>
-            <div class="qv-hero__actions" data-reveal>
-                <!-- __DASHBOARD_CTA_ON__ -->
-                <a class="qv-btn qv-btn--primary" href="/dashboard">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
-                    Ouvrir le dashboard
-                </a>
-                <a class="qv-btn qv-btn--ghost" href="#installer">Installer chez vous</a>
-                <!-- /__DASHBOARD_CTA_ON__ -->
-                <a class="qv-btn qv-btn--primary qv-cta-off" href="#installer">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-                    Installer chez vous
-                </a>
-                <a class="qv-link qv-cta-off" href="https://github.com/venaciteam/quasar" target="_blank" rel="noopener">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                    Voir le code sur GitHub<span class="vnct-sr-only"> (nouvelle fenêtre)</span>
-                </a>
-            </div>
-            <ul class="qv-hero__note" data-reveal>
-                <li>Une seule version, gratuite</li>
-                <li>Aucun tracking</li>
-                <li>Licence AGPL-3.0</li>
-            </ul>
+      <div class="hero-stack" aria-hidden="true">
+        <div class="hero-pane pane-left">
+          <div class="pane-top"><span># BIENVENUE</span><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <div class="qv-chat"><div class="qv-chat__body"><div class="qv-msg"><span class="qv-avatar"><img src="/icons/icon-192.png?v=__VERSION__" alt="" width="34" height="34"></span><div><div class="qv-msg__head"><span class="qv-msg__name">Quasar</span><span class="qv-msg__tag">APP</span></div><p class="qv-msg__text">Bienvenue <span class="qv-mention">@nova</span>&#8239;! 🎉</p><img class="qv-image" src="/img/arrivee.webp?v=__VERSION__" width="1200" height="648" alt="" decoding="async"></div></div></div></div>
+        </div>
+        <div class="hero-pane pane-center">
+          <div class="pane-top"><span>DASHBOARD</span><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <picture class="only-dark"><source srcset="/img/captures/dash-apercu-sombre-800.avif?v=__VERSION__ 800w, /img/captures/dash-apercu-sombre.avif?v=__VERSION__ 1600w" sizes="(max-width: 700px) 66vw, 650px" type="image/avif"><img src="/img/captures/dash-apercu-sombre-800.jpg?v=__VERSION__" srcset="/img/captures/dash-apercu-sombre-800.jpg?v=__VERSION__ 800w, /img/captures/dash-apercu-sombre.jpg?v=__VERSION__ 1600w" sizes="(max-width: 700px) 66vw, 650px" alt="" width="1600" height="1000" decoding="async"></picture><picture class="only-light"><source srcset="/img/captures/dash-apercu-clair-800.avif?v=__VERSION__ 800w, /img/captures/dash-apercu-clair.avif?v=__VERSION__ 1600w" sizes="(max-width: 700px) 66vw, 650px" type="image/avif"><img src="/img/captures/dash-apercu-clair-800.jpg?v=__VERSION__" srcset="/img/captures/dash-apercu-clair-800.jpg?v=__VERSION__ 800w, /img/captures/dash-apercu-clair.jpg?v=__VERSION__ 1600w" sizes="(max-width: 700px) 66vw, 650px" alt="" width="1600" height="1000" decoding="async"></picture>
+        </div>
+        <div class="hero-pane pane-right">
+          <div class="pane-top"><span></span><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <div class="qv-chat"><div class="qv-chat__body"><div class="qv-msg"><span class="qv-avatar"><img src="/icons/icon-192.png?v=__VERSION__" alt="" width="34" height="34"></span><div><div class="qv-msg__head"><span class="qv-msg__name">Quasar</span><span class="qv-msg__tag">APP</span></div>
+              <div class="qv-embed qv-embed--rose"><p class="qv-embed__title">🎨 Vos centres d’intérêt</p><p class="qv-embed__desc">Cliquez sur un emoji pour obtenir le rôle correspondant.</p><p class="qv-embed__desc">🎮 → <span class="qv-mention">@Jeux</span><br>🎧 → <span class="qv-mention">@Musique</span><br>📚 → <span class="qv-mention">@Lecture</span></p><p class="qv-embed__foot">Panel #3 • Mode multiple</p></div>
+              <div class="qv-reactions"><span>🎮 1</span><span>🎧 1</span><span>📚 1</span></div></div></div></div></div>
+        </div>
+      </div>
+      <a class="explore-link" href="#points-forts"><span class="explore-line" aria-hidden="true"></span>Faites défiler. Voici ce qu’il change sur un serveur.</a>
+    </section>
 
-            <!-- Trois fenêtres : deux messages du bot autour du dashboard. Décor :
-                 masqué des lecteurs d'écran, le texte de la page dit la même chose. -->
-            <div class="qv-stack" aria-hidden="true">
-                <div class="qv-pane qv-pane--left">
-                    <div class="qv-chat">
-                        <div class="qv-chat__top"><b>bienvenue</b><span>Le Repaire</span></div>
-                        <div class="qv-chat__body">
-                            <div class="qv-msg">
-                                <span class="qv-avatar"><img src="/icons/icon-192.png?v=__VERSION__" alt=""></span>
-                                <div>
-                                    <div class="qv-msg__head"><span class="qv-msg__name">Quasar</span><span class="qv-msg__tag">APP</span></div>
-                                    <p class="qv-msg__text">Bienvenue <span class="qv-mention">@nova</span> ! 🎉</p>
-                                    <img class="qv-cards__shot" src="/img/arrivee.webp?v=__VERSION__" width="1200" height="648" alt="" decoding="async">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+    <section class="strengths section wrap" id="points-forts" aria-labelledby="strengths-title">
+      <!-- Aucun concurrent nommé, aucune limite d'un autre bot décrite : ces offres
+           changent, une affirmation datée deviendrait fausse toute seule. -->
+      <div class="section-heading"><p class="kicker">POINTS FORTS</p><h2 data-title-reveal id="strengths-title">Tout est inclus.<br><span class="muted">Rien n’est à débloquer.</span></h2><p>Ce que les bots Discord réservent souvent à un abonnement est ici compris, sans limite à débloquer ni option grisée. Il n’existe qu’une version de Quasar, gratuite, au code ouvert, pensée et écrite en français.</p></div>
+      <div class="strength-list">
+        <article class="strength" data-reveal><div class="strength-copy"><span class="feature-number">01 /</span><h3>Chaque demande a son salon privé.</h3><p>Un bouton dans le salon de votre choix, et la personne ouvre un ticket&#8239;: un salon privé, avec votre équipe. À la fermeture, la conversation est remise en fichier dans Discord (les 500 derniers messages), et Quasar n’en garde aucune copie.</p></div><figure class="strength-shot" role="img" aria-label="Le salon support : un message de Quasar avec le bouton « Ouvrir un ticket », puis le salon privé ticket-nova-3 créé pour nova.">
+          <div class="qv-chat">
+            <div class="qv-chat__top"><b>support</b><span>Le Repaire</span></div>
+            <div class="qv-chat__body"><div class="qv-msg"><span class="qv-avatar"><img src="/icons/icon-192.png?v=__VERSION__" alt="" width="34" height="34"></span><div><div class="qv-msg__head"><span class="qv-msg__name">Quasar</span><span class="qv-msg__tag">APP</span></div>
+              <div class="qv-embed qv-embed--accent"><p class="qv-embed__title">🎫 Support — Ouvrir un ticket</p><p class="qv-embed__desc">Cliquez sur le bouton ci-dessous pour ouvrir un ticket.<br>Un membre du staff vous répondra dès que possible.</p></div>
+              <div class="qv-buttons"><span class="is-primary">🎫 Ouvrir un ticket</span></div>
+              <p class="qv-ephemeral">✅ Votre ticket a été créé&#8239;: <span class="qv-mention">#ticket-nova-3</span> · Message visible par vous uniquement</p></div></div></div>
+            <div class="qv-chat__top qv-chat__top--suite"><b>ticket-nova-3</b><span>Privé</span></div>
+            <div class="qv-chat__body"><div class="qv-msg"><span class="qv-avatar"><img src="/icons/icon-192.png?v=__VERSION__" alt="" width="34" height="34"></span><div><div class="qv-msg__head"><span class="qv-msg__name">Quasar</span><span class="qv-msg__tag">APP</span></div><p class="qv-msg__text"><span class="qv-mention">@nova</span> | <span class="qv-mention">@Staff</span></p>
+              <div class="qv-embed qv-embed--accent"><p class="qv-embed__title">🎫 Ticket #3</p><p class="qv-embed__desc">Bienvenue <span class="qv-mention">@nova</span>&#8239;!<br><br>Un membre du staff va vous répondre sous peu. Décrivez votre problème en détail.</p><dl class="qv-embed__fields"><div><dt>Ouvert par</dt><dd><span class="qv-mention">@nova</span></dd></div><div><dt>Staff</dt><dd><span class="qv-mention">@Staff</span></dd></div></dl></div>
+              <div class="qv-buttons"><span class="is-danger">🔒 Fermer le ticket</span></div></div></div></div>
+          </div></figure></article>
+        <article class="strength" data-reveal><div class="strength-copy"><span class="feature-number">02 /</span><h3>Chaque sanction laisse une trace.</h3><p>Avertir, rendre muet, expulser, bannir&#8239;: chaque sanction est numérotée, gardée dans l’historique du membre et notée dans le salon de votre choix. La modération automatique, en bêta, s’ajoute si vous l’activez.</p></div><figure class="strength-shot" role="img" aria-label="Le salon modération : Orage utilise la commande warn, et Quasar publie l’avertissement numéro 41, avec le membre, la personne qui sanctionne, la raison et le nombre d’avertissements actifs.">
+          <div class="qv-chat"><div class="qv-chat__top"><b>modération</b><span>Le Repaire</span></div><div class="qv-chat__body"><div class="qv-msg"><span class="qv-avatar qv-avatar--c">O</span><div><div class="qv-msg__head"><span class="qv-msg__name">Orage</span><span class="qv-msg__time">a utilisé /warn</span></div></div></div>
+            <div class="qv-msg"><span class="qv-avatar"><img src="/icons/icon-192.png?v=__VERSION__" alt="" width="34" height="34"></span><div><div class="qv-msg__head"><span class="qv-msg__name">Quasar</span><span class="qv-msg__tag">APP</span><span class="qv-msg__time">Aujourd’hui à 21:07</span></div>
+              <div class="qv-embed qv-embed--jaune"><p class="qv-embed__title">⚠️ Avertissement</p><dl class="qv-embed__fields"><div><dt>Membre</dt><dd><span class="qv-mention">@Spark</span> (spark)</dd></div><div><dt>Modérateur</dt><dd><span class="qv-mention">@Orage</span></dd></div><div class="is-wide"><dt>Raison</dt><dd>Publicité non sollicitée en message privé</dd></div><div><dt>Warns actifs (12 mois)</dt><dd>2</dd></div><div><dt>ID sanction</dt><dd>#41</dd></div></dl></div></div></div></div></div></figure></article>
+        <article class="strength" data-reveal><div class="strength-copy"><span class="feature-number">03 /</span><h3>Un vocal pour chaque groupe, qui s’efface tout seul.</h3><p>En rejoignant un salon dédié, chaque membre crée le sien, puis le règle avec des boutons&#8239;: nom, limite, verrou, accès. Le salon disparaît quand tout le monde est parti. Votre liste de salons reste courte.</p></div><figure class="strength-shot" role="img" aria-label="Le salon vocal temporaire de Lumen, avec les boutons Renommer, Limite, Verrouiller, Déverrouiller, Autoriser, Expulser et Reset préfs.">
+          <div class="qv-chat"><div class="qv-chat__top"><b>🎧 Salon de Lumen</b><span>Vocal temporaire</span></div><div class="qv-chat__body"><div class="qv-msg"><span class="qv-avatar"><img src="/icons/icon-192.png?v=__VERSION__" alt="" width="34" height="34"></span><div><div class="qv-msg__head"><span class="qv-msg__name">Quasar</span><span class="qv-msg__tag">APP</span></div>
+              <div class="qv-embed qv-embed--rose"><p class="qv-embed__title">🎧 C’est votre salon, Lumen&#8239;!</p><p class="qv-embed__desc">Personnalisez-le avec les boutons ci-dessous ou les commandes <code>/voice</code>.</p><p class="qv-embed__desc">Vos préférences (nom, limite) seront <b>mémorisées</b> pour cette catégorie. ✨</p><p class="qv-embed__foot">Ce salon sera supprimé quand tout le monde sera parti.</p></div>
+              <div class="qv-buttons"><span>✏️ Renommer</span><span>👥 Limite</span><span>🔒 Verrouiller</span><span>🔓 Déverrouiller</span></div>
+              <div class="qv-buttons"><span>✅ Autoriser</span><span>👋 Expulser</span><span>🗑️ Reset préfs</span></div></div></div></div></div></figure></article>
+        <article class="strength" data-reveal><div class="strength-copy"><span class="feature-number">04 /</span><h3>Les rôles se choisissent d’un clic.</h3><p>Un panneau, des emojis, et chaque membre prend ses rôles sans rien demander à personne. Un seul choix ou plusieurs, comme vous préférez. D’autres rôles se donnent à l’arrivée, ou le temps d’un vocal.</p></div><figure class="strength-shot" role="img" aria-label="Le salon rôles : un panneau « Vos centres d’intérêt » où trois emojis donnent les rôles Jeux, Musique et Lecture.">
+          <div class="qv-chat"><div class="qv-chat__top"><b>rôles</b><span>Le Repaire</span></div><div class="qv-chat__body"><div class="qv-msg"><span class="qv-avatar"><img src="/icons/icon-192.png?v=__VERSION__" alt="" width="34" height="34"></span><div><div class="qv-msg__head"><span class="qv-msg__name">Quasar</span><span class="qv-msg__tag">APP</span></div>
+              <div class="qv-embed qv-embed--rose"><p class="qv-embed__title">🎨 Vos centres d’intérêt</p><p class="qv-embed__desc">Cliquez sur un emoji pour obtenir le rôle correspondant.</p><p class="qv-embed__desc">🎮 → <span class="qv-mention">@Jeux</span><br>🎧 → <span class="qv-mention">@Musique</span><br>📚 → <span class="qv-mention">@Lecture</span></p><p class="qv-embed__foot">Panel #3 • Mode multiple</p></div>
+              <div class="qv-reactions"><span>🎮 1</span><span>🎧 1</span><span>📚 1</span></div></div></div></div></div></figure></article>
+      </div>
+    </section>
+
+    <section class="principle section wrap" id="principe" aria-labelledby="principle-title">
+      <div class="section-heading"><p class="kicker">LE PRINCIPE</p><h2 data-title-reveal id="principle-title">Réglé ici.<br><span class="muted">Visible sur Discord.</span></h2><p>Chaque module se règle depuis le navigateur. Un salon, un texte, une couleur, et le bot s’en charge&#8239;: le message de bienvenue part tout seul à chaque arrivée.</p></div>
+
+      <div class="mode-story" id="scene" data-seuil=".5">
+        <div class="story-chapters" aria-hidden="true"><span class="is-active" data-chapter="0"><b>01</b> Dans le dashboard</span><i></i><span data-chapter="1"><b>02</b> Sur votre serveur</span><i></i><span data-chapter="2"><b>03</b> Pour chaque module</span></div>
+        <div class="mode-console">
+          <div class="console-top"><span><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span> UN RÉGLAGE, UN MESSAGE.</span><span class="console-summary">WELCOME / LEAVE</span></div>
+          <div class="mode-grid">
+            <!-- Bloc « Bienvenue » de la page Welcome / Leave (dashboard/js/pages/welcome.js) : mêmes libellés. -->
+            <figure class="mode-card mode-desk" role="img" aria-label="Le bloc Bienvenue du dashboard : salon bienvenue, titre « Bienvenue sur {server} ! », description « {user} arrive, membre numéro {membercount} », couleur rose, avatar en vignette.">
+              <figcaption class="mode-title"><span><b>01</b> Dans le dashboard</span><span>RÉGLAGE</span></figcaption>
+              <div class="qv-dash">
+                <p class="qv-dash__title">👋 Welcome / Leave</p>
+                <p class="qv-dash__sub">Messages de bienvenue et de départ personnalisés</p>
+                <div class="qv-dash__card">
+                  <p class="qv-dash__nom">👋 Bienvenue <span class="qv-toggle"></span></p>
+                  <div class="qv-field"><span>Channel</span><div># bienvenue</div></div>
+                  <div class="qv-field"><span>Titre embed</span><div>Bienvenue sur <code>{server}</code>&#8239;!</div></div>
+                  <div class="qv-field"><span>Description embed</span><div><code>{user}</code> arrive — membre numéro <code>**{membercount}**</code>.</div></div>
+                  <div class="qv-field--row"><div class="qv-field"><span>Couleur</span><div><i class="qv-swatch"></i>#c86e8e</div></div><div class="qv-field"><span>Avatar en thumbnail</span><div>Oui</div></div></div>
+                  <span class="qv-dash__save">Enregistrer</span>
                 </div>
-                <div class="qv-pane qv-pane--center">
-                    <div class="qv-window">
-                        <div class="qv-window__bar"><span>DASHBOARD</span><span class="qv-dots"><i></i><i></i><i></i></span></div>
-                        <img src="/img/dashboard.jpg?v=__VERSION__" width="2000" height="1140" alt="" decoding="async">
-                    </div>
-                </div>
-                <div class="qv-pane qv-pane--right">
-                    <div class="qv-chat">
-                        <div class="qv-chat__top"><b>rôles</b><span>Le Repaire</span></div>
-                        <div class="qv-chat__body">
-                            <div class="qv-msg">
-                                <span class="qv-avatar"><img src="/icons/icon-192.png?v=__VERSION__" alt=""></span>
-                                <div>
-                                    <div class="qv-msg__head"><span class="qv-msg__name">Quasar</span><span class="qv-msg__tag">APP</span></div>
-                                    <div class="qv-embed" style="--bar:#c86e8e">
-                                        <p class="qv-embed__title">🎨 Vos centres d'intérêt</p>
-                                        <p class="qv-embed__desc">Cliquez sur un emoji pour obtenir le rôle correspondant.</p>
-                                        <p class="qv-embed__desc">🎮 → <span class="qv-mention">@Jeux</span><br>🎧 → <span class="qv-mention">@Musique</span><br>📚 → <span class="qv-mention">@Lecture</span></p>
-                                        <p class="qv-embed__foot">Panel #3 • Mode multiple</p>
-                                    </div>
-                                    <div class="qv-reactions"><span class="is-mine">🎮 24</span><span>🎧 17</span><span class="is-mine">📚 9</span></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <a class="qv-explore" href="#principe"><i></i>Ce que Quasar fait pour votre serveur</a>
-        </section>
+              </div>
+            </figure>
+            <figure class="mode-card mode-pad" role="img" aria-label="Le message publié par Quasar dans le salon bienvenue : « Bienvenue sur Le Repaire ! », nova arrive, membre numéro 128, avec son avatar. Lumen répond en dessous.">
+              <figcaption class="mode-title"><span><b>02</b> Sur votre serveur</span><span># BIENVENUE</span></figcaption>
+              <div class="qv-chat"><div class="qv-chat__body">
+                <div class="qv-msg"><span class="qv-avatar"><img src="/icons/icon-192.png?v=__VERSION__" alt="" width="34" height="34"></span><div><div class="qv-msg__head"><span class="qv-msg__name">Quasar</span><span class="qv-msg__tag">APP</span><span class="qv-msg__time">Aujourd’hui à 18:42</span></div>
+                  <div class="qv-embed qv-embed--rose qv-embed--thumb"><div><p class="qv-embed__title">Bienvenue sur Le Repaire&#8239;!</p><p class="qv-embed__desc"><span class="qv-mention">@nova</span> arrive — membre numéro <b>128</b>.</p></div><span class="qv-avatar qv-avatar--a">N</span></div></div></div>
+                <div class="qv-msg"><span class="qv-avatar qv-avatar--b">L</span><div><div class="qv-msg__head"><span class="qv-msg__name">Lumen</span><span class="qv-msg__time">Aujourd’hui à 18:43</span></div><p class="qv-msg__text">Bienvenue <span class="qv-mention">@nova</span> 👋</p></div></div>
+                <div class="qv-msg"><span class="qv-avatar qv-avatar--a">N</span><div><div class="qv-msg__head"><span class="qv-msg__name">nova</span><span class="qv-msg__time">Aujourd’hui à 18:44</span></div><p class="qv-msg__text">Merci pour l’accueil&#8239;!</p></div></div>
+              </div><p class="qv-chat__saisie">Envoyer un message dans #bienvenue</p></div>
+            </figure>
+          </div>
+          <div class="shared-links" aria-hidden="true"><i></i><i></i></div>
+          <ul class="shared-row">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span>Connexion Discord<small>Aucun compte à créer</small></span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span>Aperçu en direct<small>Pour les images et les embeds</small></span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>Module par module<small>Chacun se règle à part</small></span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Clair ou sombre<small>Au choix</small></span></li>
+          </ul>
+        </div>
+        <p class="simulation-note">Affichage reconstitué, serveur et membres inventés. Les messages sont ceux que Quasar envoie.</p>
+      </div>
+      <div class="principle-outro" data-reveal><p>Les commandes restent là pour qui les aime.<br><strong>Le dashboard est là pour tout le reste.</strong></p><span class="outro-note">COMMANDES SLASH<br>ET DASHBOARD WEB</span></div>
+    </section>
 
-        <!-- ═══ Le principe ═══ -->
-        <section class="qv-section qv-wrap" id="principe" aria-labelledby="titre-principe">
-            <div class="qv-heading">
-                <p class="qv-kicker">Le principe</p>
-                <h2 id="titre-principe" data-title-reveal>Tout est inclus.<br><span class="is-dim">Rien n'est à débloquer.</span></h2>
-                <!-- Formulé SANS nommer de concurrent ni décrire les limites d'un
-                     produit tiers : ces offres changent, une affirmation datée
-                     deviendrait fausse toute seule. -->
-                <p data-reveal>
-                    Les fonctionnalités que les bots Discord grand public réservent à leurs abonnements
-                    sont ici incluses, sans limite artificielle : pas de quota de panneaux, pas d'option
-                    grisée en attendant un paiement, pas de niveau supérieur. Il n'existe qu'une seule
-                    version de Quasar, gratuite, et c'est celle-ci.
-                </p>
-            </div>
-            <ol class="qv-facts">
-                <li data-reveal>
-                    <b>01</b>
-                    <h3>Gratuit, pour de bon</h3>
-                    <p>Aucun abonnement, aucune option payante. Tous les modules sont ouverts à tous les serveurs.</p>
-                </li>
-                <li data-reveal>
-                    <b>02</b>
-                    <h3>Ouvert et vérifiable</h3>
-                    <p>Le code est public, sous licence AGPL-3.0 : ce que la page affirme se vérifie <a href="https://github.com/venaciteam/quasar" target="_blank" rel="noopener">sur GitHub<span class="vnct-sr-only"> (nouvelle fenêtre)</span></a>.</p>
-                </li>
-                <li data-reveal>
-                    <b>03</b>
-                    <h3>En français, partout</h3>
-                    <p>Les commandes, les messages du bot et le dashboard sont écrits en français, pas traduits à la volée.</p>
-                </li>
-            </ol>
-        </section>
+    <section class="try section wrap" id="essai" data-version="__VERSION__" aria-labelledby="try-title">
+      <div class="try-copy">
+        <p class="kicker">ESSAYEZ</p>
+        <h2 data-title-reveal id="try-title">Une phrase culte&#8239;?<br><span class="accent">Une image à garder.</span></h2>
+        <p>Dans le salon choisi, une phrase suffit&#8239;: Quasar en fait une image, avec la photo de profil, le nom et la date. Les arrivées et les départs ont droit à la leur.</p>
+        <!-- Réglages masqués tant que le moteur n'est pas là (public/cards-demo.js). -->
+        <div class="pick avec-script qv-choix qv-choix--type"><div class="pick-options" data-card="types" role="group" aria-label="Type d’image">
+          <button type="button" class="pick-option" data-valeur="citation" aria-pressed="true">Citation</button>
+          <button type="button" class="pick-option" data-valeur="welcome" aria-pressed="false">Arrivée</button>
+          <button type="button" class="pick-option" data-valeur="leave" aria-pressed="false">Départ</button>
+        </div></div>
+        <div class="pick avec-script qv-choix"><h3><label for="card-texte">Votre phrase</label></h3><input class="qv-saisie" id="card-texte" data-card="texte" type="text" autocomplete="off"></div>
+        <div class="pick avec-script qv-choix"><h3 id="card-style">Style</h3><div class="qv-styles" data-card="styles" role="group" aria-labelledby="card-style"></div></div>
+        <div class="pick avec-script qv-choix"><h3 id="card-couleur">Couleur</h3><div class="qv-couleurs" data-card="couleurs" role="group" aria-labelledby="card-couleur">
+          <button type="button" data-valeur="#e879b9" aria-label="Rose" style="--c:#e879b9"></button>
+          <button type="button" data-valeur="#8b7bff" aria-label="Violet" style="--c:#8b7bff"></button>
+          <button type="button" data-valeur="#5b8def" aria-label="Bleu" style="--c:#5b8def"></button>
+          <button type="button" data-valeur="#2bb8a3" aria-label="Turquoise" style="--c:#2bb8a3"></button>
+          <button type="button" data-valeur="#ffd23f" aria-label="Jaune" style="--c:#ffd23f"></button>
+          <button type="button" data-valeur="#d7263d" aria-label="Rouge" style="--c:#d7263d"></button>
+        </div></div>
+      </div>
+      <div class="qv-essai">
+        <div class="demo">
+          <div class="demo-haut"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span># <span data-card="salon">citations</span></span></div>
+          <div class="qv-chat"><div class="qv-chat__body"><div class="qv-msg"><span class="qv-avatar"><img src="/icons/icon-192.png?v=__VERSION__" alt="" width="34" height="34"></span><div>
+            <div class="qv-msg__head"><span class="qv-msg__name">Quasar</span><span class="qv-msg__tag">APP</span><span class="qv-msg__time">Aujourd’hui à 21:42</span></div>
+            <p class="qv-msg__text" data-card="ligne-citation">Citation de <span class="qv-mention">@Lumen</span>, ajoutée par <span class="qv-mention">@nova</span></p>
+            <p class="qv-msg__text" data-card="ligne-welcome" hidden>Bienvenue <span class="qv-mention">@nova</span>&#8239;! 🎉</p>
+            <div class="qv-toile"><img data-card="attente" src="/img/citation.webp?v=__VERSION__" width="1200" height="648" loading="lazy" decoding="async" alt="« Je ne suis pas en retard, c’est la réunion qui est en avance. » Lumen, avec sa photo de profil dans un décor de nébuleuse."><canvas data-card="canvas" role="img" width="1200" height="648" hidden></canvas></div>
+            <div class="qv-buttons" data-card="retirer"><span>Retirer</span></div>
+          </div></div></div></div>
+        </div>
+        <p class="qv-essai__note">La personne citée retire sa citation d’un clic. Quasar n’enregistre ni la phrase, ni la photo, ni l’image.<span class="qv-direct"> Ici, l’image est dessinée dans votre navigateur par le code du bot&#8239;: votre phrase n’est envoyée nulle part.</span></p>
+      </div>
+    </section>
 
-        <!-- ═══ Scène : réglé dans le dashboard, visible sur Discord ═══ -->
-        <section class="qv-section qv-wrap" id="dashboard" aria-labelledby="titre-dashboard">
-            <div class="qv-heading">
-                <p class="qv-kicker">Le dashboard</p>
-                <h2 id="titre-dashboard" data-title-reveal>Réglé ici.<br><span class="qv-iris">Visible sur Discord.</span></h2>
-                <p data-reveal>
-                    Chaque module se configure depuis le navigateur, avec votre compte Discord.
-                    Un salon, un texte, une couleur, et le bot s'en charge : le message de bienvenue
-                    part tout seul à chaque arrivée.
-                </p>
-            </div>
+    <section class="desk-section section wrap" id="apercu" aria-labelledby="desk-title">
+      <div class="desk-heading" data-reveal><p class="kicker">LE DASHBOARD</p><h2 data-title-reveal id="desk-title">Tout se règle ici.<br><span class="muted">Avec le résultat sous&nbsp;les&nbsp;yeux.</span></h2><p>De vraies captures, sur un serveur inventé.</p></div>
+      <div class="product-shot" data-reveal>
+        <div class="shot-tabs" role="tablist" aria-label="Captures du dashboard">
+          <button type="button" role="tab" id="tab-citations" aria-controls="shot-citations" aria-selected="true">Citations</button>
+          <button type="button" role="tab" id="tab-tickets" aria-controls="shot-tickets" aria-selected="false" tabindex="-1">Tickets</button>
+          <button type="button" role="tab" id="tab-embeds" aria-controls="shot-embeds" aria-selected="false" tabindex="-1">Embeds</button>
+          <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+        <div class="shot-frames">
+          <div class="shot-frame is-active" role="tabpanel" id="shot-citations" aria-labelledby="tab-citations"><picture class="only-dark"><source srcset="/img/captures/dash-citations-sombre-800.avif?v=__VERSION__ 800w, /img/captures/dash-citations-sombre.avif?v=__VERSION__ 1600w" sizes="(max-width: 1200px) 92vw, 1140px" type="image/avif"><img src="/img/captures/dash-citations-sombre-800.jpg?v=__VERSION__" srcset="/img/captures/dash-citations-sombre-800.jpg?v=__VERSION__ 800w, /img/captures/dash-citations-sombre.jpg?v=__VERSION__ 1600w" sizes="(max-width: 1200px) 92vw, 1140px" alt="Page Citations : l’aperçu de l’image à gauche ; à droite, le salon, les six styles et la couleur." width="1600" height="1000" loading="lazy" decoding="async"></picture><picture class="only-light"><source srcset="/img/captures/dash-citations-clair-800.avif?v=__VERSION__ 800w, /img/captures/dash-citations-clair.avif?v=__VERSION__ 1600w" sizes="(max-width: 1200px) 92vw, 1140px" type="image/avif"><img src="/img/captures/dash-citations-clair-800.jpg?v=__VERSION__" srcset="/img/captures/dash-citations-clair-800.jpg?v=__VERSION__ 800w, /img/captures/dash-citations-clair.jpg?v=__VERSION__ 1600w" sizes="(max-width: 1200px) 92vw, 1140px" alt="Page Citations : l’aperçu de l’image à gauche ; à droite, le salon, les six styles et la couleur." width="1600" height="1000" loading="lazy" decoding="async"></picture></div>
+          <div class="shot-frame" role="tabpanel" id="shot-tickets" aria-labelledby="tab-tickets"><picture class="only-dark"><source srcset="/img/captures/dash-tickets-sombre-800.avif?v=__VERSION__ 800w, /img/captures/dash-tickets-sombre.avif?v=__VERSION__ 1600w" sizes="(max-width: 1200px) 92vw, 1140px" type="image/avif"><img src="/img/captures/dash-tickets-sombre-800.jpg?v=__VERSION__" srcset="/img/captures/dash-tickets-sombre-800.jpg?v=__VERSION__ 800w, /img/captures/dash-tickets-sombre.jpg?v=__VERSION__ 1600w" sizes="(max-width: 1200px) 92vw, 1140px" alt="Page Tickets : le rôle de l’équipe, la catégorie des salons, le message du panneau et le message d’accueil." width="1600" height="1000" loading="lazy" decoding="async"></picture><picture class="only-light"><source srcset="/img/captures/dash-tickets-clair-800.avif?v=__VERSION__ 800w, /img/captures/dash-tickets-clair.avif?v=__VERSION__ 1600w" sizes="(max-width: 1200px) 92vw, 1140px" type="image/avif"><img src="/img/captures/dash-tickets-clair-800.jpg?v=__VERSION__" srcset="/img/captures/dash-tickets-clair-800.jpg?v=__VERSION__ 800w, /img/captures/dash-tickets-clair.jpg?v=__VERSION__ 1600w" sizes="(max-width: 1200px) 92vw, 1140px" alt="Page Tickets : le rôle de l’équipe, la catégorie des salons, le message du panneau et le message d’accueil." width="1600" height="1000" loading="lazy" decoding="async"></picture></div>
+          <div class="shot-frame" role="tabpanel" id="shot-embeds" aria-labelledby="tab-embeds"><picture class="only-dark"><source srcset="/img/captures/dash-embeds-sombre-800.avif?v=__VERSION__ 800w, /img/captures/dash-embeds-sombre.avif?v=__VERSION__ 1600w" sizes="(max-width: 1200px) 92vw, 1140px" type="image/avif"><img src="/img/captures/dash-embeds-sombre-800.jpg?v=__VERSION__" srcset="/img/captures/dash-embeds-sombre-800.jpg?v=__VERSION__ 800w, /img/captures/dash-embeds-sombre.jpg?v=__VERSION__ 1600w" sizes="(max-width: 1200px) 92vw, 1140px" alt="Page Embeds : le formulaire à gauche ; à droite, l’aperçu du message et la liste des embeds enregistrés." width="1600" height="1000" loading="lazy" decoding="async"></picture><picture class="only-light"><source srcset="/img/captures/dash-embeds-clair-800.avif?v=__VERSION__ 800w, /img/captures/dash-embeds-clair.avif?v=__VERSION__ 1600w" sizes="(max-width: 1200px) 92vw, 1140px" type="image/avif"><img src="/img/captures/dash-embeds-clair-800.jpg?v=__VERSION__" srcset="/img/captures/dash-embeds-clair-800.jpg?v=__VERSION__ 800w, /img/captures/dash-embeds-clair.jpg?v=__VERSION__ 1600w" sizes="(max-width: 1200px) 92vw, 1140px" alt="Page Embeds : le formulaire à gauche ; à droite, l’aperçu du message et la liste des embeds enregistrés." width="1600" height="1000" loading="lazy" decoding="async"></picture></div>
+        </div>
+      </div>
+    </section>
 
-            <div class="qv-story" data-phase="open">
-                <ol class="qv-chapters">
-                    <li data-chapter class="is-active"><b>01</b>Dans le dashboard</li>
-                    <li class="qv-chapters__line" aria-hidden="true"></li>
-                    <li data-chapter><b>02</b>Sur votre serveur</li>
-                    <li class="qv-chapters__line" aria-hidden="true"></li>
-                    <li data-chapter><b>03</b>Le reste suit</li>
-                </ol>
-                <div class="qv-console">
-                    <div class="qv-console__top">
-                        <span><span class="qv-dots" aria-hidden="true"><i></i><i></i><i></i></span>Module Welcome / Leave</span>
-                        <span>1 réglage → 1 message</span>
-                    </div>
-                    <div class="qv-scene">
-                        <div class="qv-scene__card qv-scene__card--dash">
-                            <div class="qv-scene__label"><span><b>01</b>Dans le dashboard</span><span>Welcome / Leave</span></div>
-                            <!-- Reconstitution du bloc « Bienvenue » de la page Welcome / Leave
-                                 (dashboard/js/pages/welcome.js) : mêmes libellés. -->
-                            <div class="qv-dash" role="img" aria-label="Le bloc Bienvenue du dashboard : salon #bienvenue, titre d'embed « Bienvenue sur {server} ! », description « {user} arrive, membre numéro {membercount} », avatar en vignette.">
-                                <div class="qv-dash__top"><span class="qv-brandmini">Qua<span>sar</span></span><span>· Le Repaire</span></div>
-                                <div class="qv-dash__body">
-                                    <p class="qv-dash__title">👋 Welcome / Leave</p>
-                                    <p class="qv-dash__sub">Messages de bienvenue et de départ personnalisés</p>
-                                    <div class="qv-dash__card">
-                                        <h4>👋 Bienvenue <span class="qv-toggle" aria-hidden="true"></span></h4>
-                                        <div class="qv-field"><span>Channel</span><div># bienvenue</div></div>
-                                        <div class="qv-field"><span>Titre embed</span><div>Bienvenue sur <code>{server}</code> !</div></div>
-                                        <div class="qv-field"><span>Description embed</span><div><code>{user}</code> arrive — membre numéro <code>{membercount}</code>.</div></div>
-                                        <div class="qv-field qv-field--row">
-                                            <div class="qv-field" style="margin:0"><span>Couleur</span><div><i class="qv-swatch"></i>#c86e8e</div></div>
-                                            <div class="qv-field" style="margin:0"><span>Avatar en thumbnail</span><div>Oui</div></div>
-                                        </div>
-                                        <span class="qv-dash__save">Enregistrer</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="qv-scene__card qv-scene__card--discord">
-                            <div class="qv-scene__label"><span><b>02</b>Sur votre serveur</span><span>#bienvenue</span></div>
-                            <div class="qv-chat" role="img" aria-label="Le message publié par Quasar dans #bienvenue : « Bienvenue sur Le Repaire ! », nova arrive, membre numéro 128, avec son avatar.">
-                                <div class="qv-chat__top"><b>bienvenue</b><span>Le Repaire</span></div>
-                                <div class="qv-chat__body">
-                                    <div class="qv-msg">
-                                        <span class="qv-avatar"><img src="/icons/icon-192.png?v=__VERSION__" alt=""></span>
-                                        <div>
-                                            <div class="qv-msg__head"><span class="qv-msg__name">Quasar</span><span class="qv-msg__tag">APP</span><span class="qv-msg__time">Aujourd'hui à 18:42</span></div>
-                                            <div class="qv-embed qv-embed--thumb" style="--bar:#c86e8e">
-                                                <div>
-                                                    <p class="qv-embed__title">Bienvenue sur Le Repaire !</p>
-                                                    <p class="qv-embed__desc"><span class="qv-mention">@nova</span> arrive — membre numéro <b>128</b>.</p>
-                                                </div>
-                                                <span class="qv-avatar qv-avatar--a">N</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="qv-msg">
-                                        <span class="qv-avatar qv-avatar--b">L</span>
-                                        <div>
-                                            <div class="qv-msg__head"><span class="qv-msg__name">Lumen</span><span class="qv-msg__time">Aujourd'hui à 18:43</span></div>
-                                            <p class="qv-msg__text">Bienvenue <span class="qv-mention">@nova</span> 👋</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="qv-links-row" aria-hidden="true"><i></i><i></i></div>
-                    <ul class="qv-shared">
-                        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg><span>Connexion avec Discord<small>Aucun compte à créer</small></span></li>
-                        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span>Aperçu en direct<small>Pour composer vos embeds</small></span></li>
-                        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>Tous les modules<small>Au même endroit</small></span></li>
-                        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Clair ou sombre<small>Au choix</small></span></li>
-                    </ul>
-                </div>
-                <p class="qv-note">Serveur et membres inventés pour l'exemple. Les messages sont ceux que Quasar envoie.</p>
-            </div>
+    <section class="capabilities section wrap" id="possibilites" aria-labelledby="capabilities-title">
+      <div class="section-heading"><p class="kicker">TOUT CE QUE QUASAR SAIT FAIRE</p><h2 data-title-reveal id="capabilities-title">Tout ce qu’il faut.<br><span class="muted">Au même endroit.</span></h2><p>Chaque module se règle à part, serveur par serveur. Le bot ne publie rien tant que rien n’est réglé.</p></div>
+      <div class="capability-grid">
+        <article data-reveal><h3>Modération</h3><ul><li>Avertissement, mise en sourdine, expulsion, bannissement</li><li>Nettoyage d’un salon, jusqu’à 100 messages à la fois</li><li>Sanctions numérotées, avec l’historique de chaque membre</li><li>Journal dans le salon de votre choix</li></ul></article>
+        <article data-reveal><h3>Modération automatique <span class="qv-badge">bêta</span></h3><ul><li>AutoMod de Discord, piloté depuis le dashboard</li><li>Paliers&#8239;: une sanction après un nombre d’avertissements</li><li>Anti-raid et salon piège</li><li>Tout arrive désactivé</li></ul></article>
+        <article data-reveal><h3>Accueil et images</h3><ul><li>Messages d’arrivée et de départ&#8239;: texte, embed ou image</li><li>Citations signées, avec la photo et le nom</li><li>Six styles, couleur au choix</li><li>Retrait par la personne citée</li></ul></article>
+        <article data-reveal><h3>Rôles et vocaux</h3><ul><li>Panneaux d’emojis, en choix unique ou multiple</li><li>Rôles donnés à l’arrivée</li><li>Rôles donnés le temps d’un vocal</li><li>Salons vocaux créés à la demande</li></ul></article>
+        <article data-reveal><h3>Tickets et messages</h3><ul><li>Un salon privé par demande, conversation remise à la fermeture</li><li>Embeds enregistrés, avec aperçu</li><li>Commandes personnalisées, en texte ou en embed</li><li>Rappels ponctuels ou récurrents</li></ul></article>
+        <article data-reveal><h3>Dashboard et données</h3><ul><li>Réservé aux personnes qui administrent le serveur</li><li><code>/mes-donnees</code>&#8239;: chaque membre sait ce qui est gardé à son sujet, et peut en demander la suppression</li><li>Thème clair ou sombre</li><li>Chez vous, mise à jour en un clic</li></ul></article>
+      </div>
+    </section>
 
-            <div class="qv-outro">
-                <p data-reveal>Les commandes restent là pour qui les aime.<br><strong>Le dashboard est là pour tout le reste.</strong></p>
-                <span class="qv-outro__note" data-reveal>Commandes /slash<br>et dashboard web</span>
-            </div>
-        </section>
+    <section class="privacy-band" aria-labelledby="privacy-title"><div class="wrap privacy-content"><svg class="privacy-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 33 9v11c0 9-13 16-13 16S7 29 7 20V9zM14 20l4 4 8-8"/></svg><div><p class="kicker">CONFIDENTIALITÉ</p><h2 data-title-reveal id="privacy-title">Rien n’est mesuré.<br><span class="muted">Rien n’est vendu.</span></h2></div><p>Quasar garde ce qu’il lui faut pour fonctionner&#8239;: réglages, sanctions, liste des tickets, préférences de vocal. Jamais les conversations, les citations ni les images. Quand le bot quitte un serveur, ces données sont effacées sept jours après, sauf ce que la loi demande de garder. Installé chez vous, il ne se connecte qu’à&#8239;:<span class="privacy-tags"><span>Discord, pour fonctionner</span><span>GitHub et les dépôts de paquets, pour les mises à jour</span><span>Venacity, si un bug ou une idée lui est envoyé</span></span><a class="lien qv-suite" href="https://github.com/venaciteam/quasar/blob/main/docs/donnees.md">Le détail des données et des durées</a></p></div></section>
 
-        <!-- ═══ Sur Discord : messages à onglets ═══ -->
-        <section class="qv-section qv-wrap" id="discord" aria-labelledby="titre-discord">
-            <div class="qv-heading qv-heading--center">
-                <p class="qv-kicker">Sur votre serveur</p>
-                <h2 id="titre-discord" data-title-reveal>Quasar travaille.<br><span class="is-dim">Votre équipe respire.</span></h2>
-            </div>
-            <div class="qv-showcase">
-                <div class="qv-tabs" role="tablist" aria-label="Exemples de messages de Quasar">
-                    <button class="qv-tab" type="button" role="tab" id="tab-tickets" aria-controls="panel-tickets" aria-selected="true"><b>01</b><strong>Tickets</strong><span>Un bouton, et chaque demande a son salon privé avec l'équipe. À la fermeture, le transcript part dans Discord.</span></button>
-                    <button class="qv-tab" type="button" role="tab" id="tab-moderation" aria-controls="panel-moderation" aria-selected="false" tabindex="-1"><b>02</b><strong>Modération</strong><span>Avertir, rendre muet, exclure, bannir : chaque sanction est numérotée, journalisée et retrouvable.</span></button>
-                    <button class="qv-tab" type="button" role="tab" id="tab-vocaux" aria-controls="panel-vocaux" aria-selected="false" tabindex="-1"><b>03</b><strong>Vocaux temporaires</strong><span>Chaque membre crée son salon vocal en rejoignant un salon dédié, le règle avec des boutons, et le salon disparaît quand tout le monde part.</span></button>
-                </div>
-                <div class="qv-panels">
-                    <div class="qv-panel is-active" role="tabpanel" id="panel-tickets" aria-labelledby="tab-tickets" tabindex="0">
-                        <div class="qv-chat">
-                            <div class="qv-chat__top"><b>support</b><span>Le Repaire</span></div>
-                            <div class="qv-chat__body">
-                                <div class="qv-msg">
-                                    <span class="qv-avatar"><img src="/icons/icon-192.png?v=__VERSION__" alt=""></span>
-                                    <div>
-                                        <div class="qv-msg__head"><span class="qv-msg__name">Quasar</span><span class="qv-msg__tag">APP</span></div>
-                                        <div class="qv-embed" style="--bar:#de3163">
-                                            <p class="qv-embed__title">🎫 Support — Ouvrir un ticket</p>
-                                            <p class="qv-embed__desc">Cliquez sur le bouton ci-dessous pour ouvrir un ticket.<br>Un membre du staff vous répondra dès que possible.</p>
-                                        </div>
-                                        <div class="qv-buttons"><span class="is-primary">🎫 Ouvrir un ticket</span></div>
-                                        <p class="qv-ephemeral">✅ Votre ticket a été créé : <span class="qv-mention">#ticket-nova-3</span> · Message visible par vous uniquement</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="qv-chat__top" style="border-top:1px solid #ffffff12"><b>ticket-nova-3</b><span>Privé</span></div>
-                            <div class="qv-chat__body">
-                                <div class="qv-msg">
-                                    <span class="qv-avatar"><img src="/icons/icon-192.png?v=__VERSION__" alt=""></span>
-                                    <div>
-                                        <div class="qv-msg__head"><span class="qv-msg__name">Quasar</span><span class="qv-msg__tag">APP</span></div>
-                                        <p class="qv-msg__text"><span class="qv-mention">@nova</span> | <span class="qv-mention">@Staff</span></p>
-                                        <div class="qv-embed" style="--bar:#de3163">
-                                            <p class="qv-embed__title">🎫 Ticket #3</p>
-                                            <p class="qv-embed__desc">Bienvenue <span class="qv-mention">@nova</span> !<br><br>Un membre du staff va vous répondre sous peu. Décrivez votre problème en détail.</p>
-                                            <dl class="qv-embed__fields"><div><dt>Ouvert par</dt><dd><span class="qv-mention">@nova</span></dd></div><div><dt>Staff</dt><dd><span class="qv-mention">@Staff</span></dd></div></dl>
-                                        </div>
-                                        <div class="qv-buttons"><span class="is-danger">🔒 Fermer le ticket</span></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="qv-panel" role="tabpanel" id="panel-moderation" aria-labelledby="tab-moderation" tabindex="0">
-                        <div class="qv-chat">
-                            <div class="qv-chat__top"><b>modération</b><span>Le Repaire</span></div>
-                            <div class="qv-chat__body">
-                                <div class="qv-msg">
-                                    <span class="qv-avatar qv-avatar--c">O</span>
-                                    <div>
-                                        <div class="qv-msg__head"><span class="qv-msg__name">Orage</span><span class="qv-msg__time">a utilisé /warn</span></div>
-                                    </div>
-                                </div>
-                                <div class="qv-msg">
-                                    <span class="qv-avatar"><img src="/icons/icon-192.png?v=__VERSION__" alt=""></span>
-                                    <div>
-                                        <div class="qv-msg__head"><span class="qv-msg__name">Quasar</span><span class="qv-msg__tag">APP</span><span class="qv-msg__time">Aujourd'hui à 21:07</span></div>
-                                        <div class="qv-embed" style="--bar:#f1c40f">
-                                            <p class="qv-embed__title">⚠️ Avertissement</p>
-                                            <dl class="qv-embed__fields">
-                                                <div><dt>Membre</dt><dd><span class="qv-mention">@Spark</span> (spark)</dd></div>
-                                                <div><dt>Modérateur</dt><dd><span class="qv-mention">@Orage</span></dd></div>
-                                                <div class="is-wide"><dt>Raison</dt><dd>Publicité non sollicitée en message privé</dd></div>
-                                                <div><dt>Warns actifs</dt><dd>2</dd></div>
-                                                <div><dt>ID sanction</dt><dd>#41</dd></div>
-                                            </dl>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="qv-panel" role="tabpanel" id="panel-vocaux" aria-labelledby="tab-vocaux" tabindex="0">
-                        <div class="qv-chat">
-                            <div class="qv-chat__top"><b>🎧 Salon de Lumen</b><span>Vocal temporaire</span></div>
-                            <div class="qv-chat__body">
-                                <div class="qv-msg">
-                                    <span class="qv-avatar"><img src="/icons/icon-192.png?v=__VERSION__" alt=""></span>
-                                    <div>
-                                        <div class="qv-msg__head"><span class="qv-msg__name">Quasar</span><span class="qv-msg__tag">APP</span></div>
-                                        <div class="qv-embed" style="--bar:#c86e8e">
-                                            <p class="qv-embed__title">🎧 C'est votre salon, Lumen !</p>
-                                            <p class="qv-embed__desc">Personnalisez-le avec les boutons ci-dessous ou les commandes <code>/voice</code>.</p>
-                                            <p class="qv-embed__desc">Vos préférences (nom, limite) seront <b>mémorisées</b> pour cette catégorie. ✨</p>
-                                            <p class="qv-embed__foot">Ce salon sera supprimé quand tout le monde sera parti.</p>
-                                        </div>
-                                        <div class="qv-buttons"><span>✏️ Renommer</span><span>👥 Limite</span><span>🔒 Verrouiller</span><span>🔓 Déverrouiller</span></div>
-                                        <div class="qv-buttons" style="margin-top:6px"><span>✅ Autoriser</span><span>👋 Expulser</span><span>🗑️ Reset préfs</span></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <!-- __DASHBOARD_CTA_ON__ -->
+    <!-- Instance publique : tout ce bloc est retiré du HTML par le serveur quand
+         elle est fermée (PUBLIC_INSTANCE_OPEN et mode « public », cf. api/index.js). -->
+    <section class="download section wrap" id="utiliser" aria-labelledby="use-title">
+      <div class="download-copy">
+        <p class="kicker">PREMIERS PAS</p>
+        <h2 data-title-reveal id="use-title">Trois étapes.<br><span class="accent">Et le bot répond.</span></h2>
+        <ol class="steps">
+          <li data-reveal><span>01</span><div><h3>Connectez-vous avec Discord.</h3><p>Aucun compte à créer. Quasar lit votre nom, votre photo de profil et la liste de vos serveurs. Un contrat, à accepter une fois, dit ce qu’il fait des données.</p></div></li>
+          <li data-reveal><span>02</span><div><h3>Choisissez un serveur, invitez le bot.</h3><p>Il faut y avoir la permission Administrateur. Le lien d’invitation est dans le dashboard.</p></div></li>
+          <li data-reveal><span>03</span><div><h3>Activez les modules utiles.</h3><p>Un salon, un texte, une couleur, puis Enregistrer. Le bot s’en sert aussitôt.</p></div></li>
+        </ol>
+      </div>
+      <div class="download-panel" data-reveal>
+        <div class="download-panel-top"><img class="mark" src="/icons/icon-192.png?v=__VERSION__" alt="" width="46" height="46"><div>Quasar<small>Rien à installer</small></div><span class="version-badge">GRATUIT</span></div>
+        <div class="download-choices"><a class="button button-primary" href="/dashboard">Ouvrir le dashboard <svg class="icon-download" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></div>
+        <p>L’instance publique est tenue par Venacity, qui héberge alors les données de votre serveur. Les nouvelles versions y arrivent toutes seules.</p>
+        <div class="release-links"><a href="/nouveautes">Nouveautés</a><a href="https://strata.vena.city/cgu">Conditions d’utilisation</a></div>
+      </div>
+    </section>
+    <!-- /__DASHBOARD_CTA_ON__ -->
 
-        <!-- ═══ En images : citations, arrivées, départs ═══ -->
-        <section class="qv-section qv-wrap" id="images" data-version="__VERSION__" aria-labelledby="titre-images">
-            <div class="qv-heading qv-heading--center">
-                <p class="qv-kicker">En images</p>
-                <h2 id="titre-images" data-title-reveal>Une phrase culte.<br><span class="qv-iris">Une image à garder.</span></h2>
-                <p data-reveal>
-                    Citations, arrivées, départs : Quasar en fait des images, avec la photo de profil,
-                    le nom et la date. Six styles, la couleur et la phrase que vous voulez.
-                </p>
-            </div>
-            <div class="qv-cards">
-                <!-- Masqué tant que le moteur n'est pas là (public/cards-demo.js). -->
-                <div class="qv-cards__controls">
-                    <div class="qv-cards__types" data-card="types" role="group" aria-label="Type d'image">
-                        <button type="button" data-valeur="citation" aria-pressed="true">Citation</button>
-                        <button type="button" data-valeur="welcome" aria-pressed="false">Arrivée</button>
-                        <button type="button" data-valeur="leave" aria-pressed="false">Départ</button>
-                    </div>
-                    <label class="qv-cards__label" for="card-texte">Essayez avec votre phrase</label>
-                    <input class="qv-cards__input" id="card-texte" data-card="texte" type="text" autocomplete="off">
-                    <p class="qv-cards__label" id="card-style">Style</p>
-                    <div class="qv-cards__styles" data-card="styles" role="group" aria-labelledby="card-style"></div>
-                    <p class="qv-cards__label" id="card-couleur">Couleur</p>
-                    <div class="qv-cards__colors" data-card="couleurs" role="group" aria-labelledby="card-couleur">
-                        <button type="button" data-valeur="#e879b9" aria-label="Rose" style="--c:#e879b9"></button>
-                        <button type="button" data-valeur="#8b7bff" aria-label="Violet" style="--c:#8b7bff"></button>
-                        <button type="button" data-valeur="#5b8def" aria-label="Bleu" style="--c:#5b8def"></button>
-                        <button type="button" data-valeur="#2bb8a3" aria-label="Turquoise" style="--c:#2bb8a3"></button>
-                        <button type="button" data-valeur="#ffd23f" aria-label="Jaune" style="--c:#ffd23f"></button>
-                        <button type="button" data-valeur="#d7263d" aria-label="Rouge" style="--c:#d7263d"></button>
-                    </div>
-                </div>
-                <div class="qv-chat">
-                    <div class="qv-chat__top"><b data-card="salon">citations</b><span>Le Repaire</span></div>
-                    <div class="qv-chat__body">
-                        <div class="qv-msg">
-                            <span class="qv-avatar"><img src="/icons/icon-192.png?v=__VERSION__" alt=""></span>
-                            <div>
-                                <div class="qv-msg__head"><span class="qv-msg__name">Quasar</span><span class="qv-msg__tag">APP</span><span class="qv-msg__time">Aujourd'hui à 21:42</span></div>
-                                <p class="qv-msg__text" data-card="ligne-citation">Citation de <span class="qv-mention">@Lumen</span>, ajoutée par <span class="qv-mention">@nova</span></p>
-                                <p class="qv-msg__text" data-card="ligne-welcome" hidden>Bienvenue <span class="qv-mention">@nova</span> ! 🎉</p>
-                                <div class="qv-cards__image">
-                                    <img data-card="attente" src="/img/citation.webp?v=__VERSION__" width="1200" height="648" loading="lazy" decoding="async" alt="« Je ne suis pas en retard, c’est la réunion qui est en avance. » Lumen, avec sa photo de profil dans un décor de nébuleuse.">
-                                    <canvas data-card="canvas" role="img" width="1200" height="648" hidden></canvas>
-                                </div>
-                                <div class="qv-buttons" data-card="retirer"><span>Retirer</span></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <p class="qv-note">Serveur et membres inventés.<span class="qv-cards__live"> L'image est dessinée dans votre navigateur par le code du bot : votre phrase n'est envoyée nulle part.</span></p>
-            <ul class="qv-facts qv-cards__facts">
-                <li data-reveal>
-                    <h3>Aussi simple qu'un message</h3>
-                    <p>Dans le salon choisi, une phrase suffit. Avec une mention, c'est l'autre personne qui est citée. Quasar publie l'image, puis efface le message d'origine.</p>
-                </li>
-                <li data-reveal>
-                    <h3>La personne citée décide</h3>
-                    <p>Un clic sur « Retirer », et sa citation disparaît. Elle n'a rien à demander à personne.</p>
-                </li>
-                <li data-reveal>
-                    <h3>Aucune copie gardée</h3>
-                    <p>Quasar n'enregistre ni la phrase citée, ni la photo, ni l'image. Elle n'existe que sur votre serveur Discord.</p>
-                </li>
-            </ul>
-        </section>
+    <section class="self-host section wrap" id="installer" aria-labelledby="install-title">
+      <div class="section-heading"><p class="kicker">INSTALLER CHEZ VOUS</p><h2 data-title-reveal id="install-title">Une commande.<br><span class="muted">Et tout reste chez&nbsp;vous.</span></h2><p>Le même Quasar, sur votre machine. Docker et Git suffisent, même sur un Raspberry Pi 4. Réglages, sanctions et tickets restent dans une base qui ne la quitte pas.</p></div>
+      <div class="command" data-reveal><div class="command-top"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>TERMINAL LINUX OU MACOS</span><button type="button" class="command-copy" data-copier="commande" hidden>Copier la commande</button></div><pre><code id="commande">curl -sSL https://raw.githubusercontent.com/venaciteam/quasar/main/install.sh | bash</code></pre></div>
+      <ol class="steps steps-row">
+        <li data-reveal><span>01</span><div><h3>Préparez Docker, Git et un bot Discord.</h3><p>Le bot se crée gratuitement sur le portail développeur de Discord. Le script explique où trouver chaque identifiant.</p></div></li>
+        <li data-reveal><span>02</span><div><h3>Lancez la commande.</h3><p>Le script récupère la dernière version publiée, vérifie votre jeton auprès de Discord, puis donne le lien pour inviter le bot.</p></div></li>
+        <li data-reveal><span>03</span><div><h3>Ouvrez votre dashboard.</h3><p>Reste une adresse à recopier sur le portail de Discord, donnée par le script. Le dashboard ne répond que sur votre machine, sauf si vous l’ouvrez à votre réseau.</p></div></li>
+      </ol>
+      <div class="self-host-links"><a class="text-link" href="https://github.com/venaciteam/quasar#installation">Guide d’installation</a><a class="text-link" href="https://github.com/venaciteam/quasar/releases">Toutes les versions</a></div>
+    </section>
 
-        <!-- ═══ Les modules ═══ -->
-        <section class="qv-section qv-wrap" id="modules" aria-labelledby="titre-modules">
-            <div class="qv-heading">
-                <p class="qv-kicker">Les modules</p>
-                <h2 id="titre-modules" data-title-reveal>Ce qu'un serveur demande.<br><span class="is-dim">Au même endroit.</span></h2>
-                <p data-reveal>Chaque module s'active ou se coupe d'un geste, serveur par serveur, depuis le dashboard.</p>
-            </div>
-            <ul class="qv-modules">
-                <li class="qv-module" data-reveal>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                    <h3>Modération</h3>
-                    <p>Avertissements, mise en sourdine, exclusion, bannissement, nettoyage de salon, historique des sanctions et journaux automatiques.</p>
-                </li>
-                <li class="qv-module" data-reveal>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg>
-                    <h3>Modération auto <span class="qv-badge">bêta</span></h3>
-                    <p>L'AutoMod de Discord piloté depuis le dashboard, escalade par avertissements, anti-raid et salon piège. Tout arrive désactivé.</p>
-                </li>
-                <li class="qv-module" data-reveal>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
-                    <h3>Bienvenue et départs</h3>
-                    <p>Messages d'arrivée et de départ, en texte, en embed ou avec une image à la photo de la personne. Six styles au choix.</p>
-                </li>
-                <li class="qv-module" data-reveal>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21c3 0 7-1 7-8V5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h1c1 0 1 0 1 1v1c0 1-1 2-2 2s-1 0-1 1v2c0 1 0 1 0 1z"/><path d="M15 21c3 0 7-1 7-8V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
-                    <h3>Citations</h3>
-                    <p>Un salon où chaque phrase devient une image, avec la photo et le nom de la personne citée. Six styles, couleur au choix.</p>
-                </li>
-                <li class="qv-module" data-reveal>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
-                    <h3>Rôles par réaction</h3>
-                    <p>Des panneaux d'emojis pour se servir en rôles, en mode unique ou multiple. Plus les rôles automatiques à l'arrivée et les rôles vocaux.</p>
-                </li>
-                <li class="qv-module" data-reveal>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
-                    <h3>Embeds personnalisés</h3>
-                    <p>Composer, sauvegarder et envoyer des embeds, avec l'aperçu sous les yeux pendant l'écriture.</p>
-                </li>
-                <li class="qv-module" data-reveal>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                    <h3>Commandes personnalisées</h3>
-                    <p>Vos propres commandes, qui répondent par un texte ou un embed.</p>
-                </li>
-                <li class="qv-module" data-reveal>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
-                    <h3>Tickets</h3>
-                    <p>Un panneau personnalisable, un salon privé par demande, et le transcript envoyé dans Discord à la fermeture, jamais gardé en base.</p>
-                </li>
-                <li class="qv-module" data-reveal>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-                    <h3>Vocaux temporaires</h3>
-                    <p>Des salons vocaux créés à la demande, réglables par boutons, supprimés quand ils se vident.</p>
-                </li>
-                <li class="qv-module" data-reveal>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg>
-                    <h3>Rappels</h3>
-                    <p>Des messages programmés, ponctuels ou récurrents, avec les mentions de votre choix.</p>
-                </li>
-                <li class="qv-module" data-reveal>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m5 7-3 6a3.5 3.5 0 0 0 6 0z"/><path d="m19 7-3 6a3.5 3.5 0 0 0 6 0z"/><path d="M7 21h10"/></svg>
-                    <h3>Droits des personnes</h3>
-                    <p>Chaque membre consulte ses données avec <code>/mes-donnees</code> ; les demandes de suppression arrivent à l'administration du serveur.</p>
-                </li>
-                <li class="qv-module" data-reveal>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
-                    <h3>Mise à jour en un clic</h3>
-                    <p>Chez vous, la nouvelle version s'installe depuis le dashboard, avec son journal affiché en direct.</p>
-                </li>
-                <li class="qv-module" data-reveal>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
-                    <h3>Dashboard web</h3>
-                    <p>Tout se règle depuis un navigateur, en thème clair ou sombre, sans taper une commande.</p>
-                </li>
-            </ul>
-        </section>
-
-        <!-- ═══ Deux façons de l'utiliser ═══ -->
-        <section class="qv-section qv-wrap" id="installer" aria-labelledby="titre-installer">
-            <div class="qv-heading">
-                <p class="qv-kicker">Installer</p>
-                <!-- __DASHBOARD_CTA_ON__ -->
-                <h2 id="titre-installer" data-title-reveal>Deux façons de l'utiliser.<br><span class="is-dim">Le même Quasar.</span></h2>
-                <p data-reveal>L'instance publique et une installation chez vous font tourner exactement le même code. La seule différence : qui héberge vos données.</p>
-                <!-- /__DASHBOARD_CTA_ON__ -->
-                <h2 class="qv-cta-off" data-title-reveal>Chez vous,<br><span class="is-dim">en une commande.</span></h2>
-                <p class="qv-cta-off" data-reveal>Quasar tourne sur votre machine, et vos données y restent.</p>
-            </div>
-            <div class="qv-paths">
-                <!-- __DASHBOARD_CTA_ON__ -->
-                <!-- Carte de l'instance publique. Sa présence est décidée par le
-                     serveur (PUBLIC_INSTANCE_OPEN ET mode `public`, cf.
-                     api/index.js) : quand le bouton est fermé, tout ce bloc est
-                     retiré du HTML et la carte « Chez vous » occupe seule la largeur. -->
-                <article class="qv-path qv-path--hot" data-reveal>
-                    <p class="qv-path__kicker">Sans rien installer</p>
-                    <h3>L'instance publique</h3>
-                    <p>
-                        Quasar est déjà en ligne, maintenu par Venacity. Rien à héberger, rien à
-                        configurer sur votre machine : connexion avec Discord, et le dashboard est là.
-                    </p>
-                    <!-- Compteur de l'instance Venacity, rempli par vitrine.js depuis
-                         /api/public/stats (cf. api/routes/publicStats.js). Masqué tant
-                         que l'API n'a pas répondu, et pour de bon si elle échoue :
-                         aucun « … » ni zéro trompeur. Il ne compte QUE l'instance
-                         Venacity ; les instances auto-hébergées ne remontent rien. -->
-                    <p class="qv-path__stat" id="instance-stats" hidden>
-                        L'instance de Venacity est présente sur
-                        <strong data-stat="servers"></strong> <span data-stat="unit"></span> Discord.
-                        Les instances auto-hébergées ne sont pas comptées : elles ne communiquent rien.
-                    </p>
-                    <div class="qv-path__actions">
-                        <a class="qv-btn qv-btn--primary" href="/dashboard">Ouvrir le dashboard</a>
-                        <a class="qv-link" href="https://vena.city/soutenir" target="_blank" rel="noopener">Soutenir Venacity<span class="vnct-sr-only"> (nouvelle fenêtre)</span></a>
-                    </div>
-                </article>
-                <!-- /__DASHBOARD_CTA_ON__ -->
-                <article class="qv-path" data-reveal>
-                    <p class="qv-path__kicker">Chez vous</p>
-                    <h3>Auto-hébergement</h3>
-                    <p>
-                        Une commande, et Quasar tourne sur votre machine. Docker suffit, même sur un
-                        Raspberry&nbsp;Pi. Vos configurations, vos sanctions et vos tickets restent dans
-                        une base SQLite que vous seule ou seul hébergez.
-                    </p>
-                    <div class="qv-term">
-                        <div class="qv-term__bar"><span>TERMINAL</span><span class="qv-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
-                        <div class="qv-term__body">
-                            <span class="qv-term__prompt" aria-hidden="true">$</span>
-                            <code class="qv-term__cmd" id="install-cmd">curl -sSL https://raw.githubusercontent.com/venaciteam/quasar/main/install.sh | bash</code>
-                            <button class="qv-term__copy" type="button" data-quasar-action="copy-install" aria-label="Copier la commande d'installation">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                                <span class="qv-term__label">Copier</span>
-                                <span class="qv-term__done">Copié</span>
-                            </button>
-                        </div>
-                    </div>
-                    <ol class="qv-steps">
-                        <li>Il faut Docker et une application bot créée sur le portail développeur de Discord.</li>
-                        <li>Le script demande vos identifiants, en expliquant où les trouver, et vérifie le jeton avant de construire quoi que ce soit.</li>
-                        <li>Il donne le lien d'invitation du bot, démarre, puis contrôle que tout répond.</li>
-                    </ol>
-                    <div class="qv-path__actions">
-                        <a class="qv-btn qv-btn--ghost" href="https://github.com/venaciteam/quasar#-quick-start" target="_blank" rel="noopener">Guide d'installation<span class="vnct-sr-only"> (nouvelle fenêtre)</span></a>
-                        <a class="qv-link" href="https://github.com/venaciteam/quasar" target="_blank" rel="noopener">Code source<span class="vnct-sr-only"> sur GitHub (nouvelle fenêtre)</span></a>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- ═══ Vie privée ═══ -->
-        <section class="qv-section qv-wrap" id="vie-privee" aria-labelledby="titre-vie-privee">
-            <div class="qv-heading qv-heading--center">
-                <p class="qv-kicker">Vie privée</p>
-                <h2 id="titre-vie-privee" data-title-reveal>Ce que Quasar<br><span class="qv-iris">ne fait pas.</span></h2>
-            </div>
-            <ul class="qv-privacy">
-                <li data-reveal><b>Aucun tracking</b><span>Ni analytics, ni compteur d'usage, ni mouchard. Rien ne mesure ce que vous faites du bot.</span></li>
-                <li data-reveal><b>Aucune remontée</b><span>Une instance que vous hébergez ne parle à Venacity pour rien, pas même pour dire qu'elle existe.</span></li>
-                <li data-reveal><b>Aucune revente</b><span>Vos données ne sont ni recoupées, ni cédées, ni exploitées pour de la publicité ciblée.</span></li>
-            </ul>
-            <p class="qv-privacy__more" data-reveal>
-                Le code est ouvert : <a href="https://github.com/venaciteam/quasar" target="_blank" rel="noopener">vérifiez par vous-même<span class="vnct-sr-only"> sur GitHub (nouvelle fenêtre)</span></a>, ou lisez <a href="https://vena.city/ethique" target="_blank" rel="noopener">les engagements en détail<span class="vnct-sr-only"> (nouvelle fenêtre)</span></a>.
-            </p>
-        </section>
-
-        <!-- ═══ Questions ═══ -->
-        <section class="qv-section qv-wrap" id="questions" aria-labelledby="titre-questions">
-            <div class="qv-faq-grid">
-                <div class="qv-heading">
-                    <p class="qv-kicker">Questions</p>
-                    <h2 id="titre-questions" data-title-reveal>Avant de<br><span class="is-dim">l'inviter.</span></h2>
-                    <p data-reveal>Une autre question ? Le drapeau en haut de la page l'envoie directement.</p>
-                </div>
-                <div class="qv-faq">
-                    <details>
-                        <summary>Quasar est-il vraiment gratuit ?</summary>
-                        <div>
-                            <p>Oui. Il n'existe qu'une seule version de Quasar, sans abonnement ni option payante, et tous les modules sont ouverts.</p>
-                            <p>Un soutien financier ne change rien dans le bot : tout est expliqué sur la page <a href="https://vena.city/soutenir" target="_blank" rel="noopener">Soutenir Venacity<span class="vnct-sr-only"> (nouvelle fenêtre)</span></a>.</p>
-                        </div>
-                    </details>
-                    <!-- __DASHBOARD_CTA_ON__ -->
-                    <details>
-                        <summary>Instance publique ou installation chez soi ?</summary>
-                        <div>
-                            <p>Les deux font tourner le même code. L'instance publique ne demande rien : connexion avec Discord, et c'est prêt. Ses données sont hébergées par Venacity.</p>
-                            <p>Chez vous, tout reste sur votre machine, et vous choisissez quand mettre à jour.</p>
-                        </div>
-                    </details>
-                    <!-- /__DASHBOARD_CTA_ON__ -->
-                    <details>
-                        <summary>Que faut-il pour l'installer chez soi ?</summary>
-                        <div>
-                            <p>Docker, et une application bot créée sur le portail développeur de Discord. Une commande lance le script, qui guide chaque étape et donne le lien d'invitation du bot.</p>
-                            <p>Il installe la dernière version publiée : deux personnes qui installent le même jour obtiennent le même code.</p>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>Le dashboard est-il accessible à tout le monde ?</summary>
-                        <div>
-                            <p>Chez vous, non : par défaut, il n'écoute que sur la machine qui l'héberge. Le script propose de l'ouvrir au réseau local, et ne le fait jamais sans votre accord.</p>
-                            <p>Dans tous les cas, un serveur n'apparaît dans le dashboard que pour les personnes qui y ont la permission Administrateur, après connexion avec leur compte Discord.</p>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>Quelles données Quasar garde-t-il ?</summary>
-                        <div>
-                            <p>Ce qu'il faut pour fonctionner : la configuration des modules, l'historique des sanctions, les tickets en cours. Les transcripts de tickets partent dans Discord à la fermeture et ne sont jamais gardés en base. Les citations non plus : la phrase et l'image restent dans votre salon.</p>
-                            <p>Quand le bot quitte un serveur, les données de ce serveur sont supprimées après un court délai. Chaque membre peut consulter les siennes avec <code>/mes-donnees</code>.</p>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>Que permet la licence AGPL-3.0 ?</summary>
-                        <div>
-                            <p>Lire, installer, modifier et redistribuer Quasar librement. En échange, quiconque fait tourner une version modifiée pour d'autres personnes doit publier ses modifications : pas de copie fermée qui ferait autre chose de vos données en silence.</p>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>Comment signaler un bug ou proposer une idée ?</summary>
-                        <div>
-                            <p>Avec le drapeau en haut de cette page, ou directement sur Discord avec la commande <code>/signaler bug</code>. Les nouveautés de chaque version sont listées sur la page <a href="/nouveautes">Nouveautés</a>.</p>
-                        </div>
-                    </details>
-                </div>
-            </div>
-        </section>
-
-        <!-- ═══ Appel final ═══ -->
-        <section class="qv-wrap" aria-labelledby="titre-final">
-            <div class="qv-final" data-reveal>
-                <img src="/icons/icon-192.png?v=__VERSION__" alt="" width="64" height="64">
-                <h2 id="titre-final">Votre serveur mérite<br><span class="qv-iris">tout le premium.</span></h2>
-                <p>Gratuit, en français, ouvert. Il ne manque que votre serveur.</p>
-                <div class="qv-hero__actions">
-                    <!-- __DASHBOARD_CTA_ON__ -->
-                    <a class="qv-btn qv-btn--primary" href="/dashboard">Ouvrir le dashboard</a>
-                    <a class="qv-btn qv-btn--ghost" href="#installer">Installer chez vous</a>
-                    <!-- /__DASHBOARD_CTA_ON__ -->
-                    <a class="qv-btn qv-btn--primary qv-cta-off" href="#installer">Installer chez vous</a>
-                </div>
-            </div>
-        </section>
-
-    </main>
+    <section class="faq section wrap" id="questions" aria-labelledby="faq-title"><div><p class="kicker">LES DERNIERS DÉTAILS</p><h2 data-title-reveal id="faq-title">Avant de l’inviter<br><span class="accent">sur votre serveur.</span></h2></div><div class="faq-list">
+      <details><summary>Quasar est-il gratuit&#8239;?<span aria-hidden="true"><svg class="icon-line" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></span></summary><p>Oui. Quasar est un logiciel libre et gratuit, sous licence AGPL version 3. Il n’existe qu’une version, sans abonnement ni option payante, et tous les modules sont ouverts. Un soutien financier ne change rien dans le bot. <a href="https://github.com/venaciteam/quasar">Consulter le code source</a></p></details>
+      <!-- __DASHBOARD_CTA_ON__ -->
+      <details><summary>En ligne, ou installé chez vous&#8239;?<span aria-hidden="true"><svg class="icon-line" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></span></summary><p>Le code est exactement le même. En ligne, il n’y a rien à installer ni à mettre à jour, et Venacity héberge les données de votre serveur. Chez vous, tout reste sur votre machine, qui doit rester allumée, et vous choisissez quand mettre à jour.</p></details>
+      <!-- /__DASHBOARD_CTA_ON__ -->
+      <details><summary>Que faut-il pour l’installer&#8239;?<span aria-hidden="true"><svg class="icon-line" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></span></summary><p>Docker (avec Docker Compose), Git, une application bot créée sur le portail développeur de Discord, et une machine qui reste allumée. Un Raspberry Pi 4 avec 2&nbsp;Go de mémoire suffit. Les images (citations, arrivées, départs) demandent un système 64&nbsp;bits&#8239;; ailleurs, un message classique les remplace.</p></details>
+      <details><summary>Qui peut ouvrir le dashboard&#8239;?<span aria-hidden="true"><svg class="icon-line" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></span></summary><p>Les personnes qui ont la permission Administrateur sur le serveur Discord, après connexion avec leur compte. Installé chez vous, le dashboard ne répond en plus que sur la machine qui l’héberge, sauf si vous l’ouvrez à votre réseau.</p></details>
+      <details><summary>Quelles données sont gardées&#8239;?<span aria-hidden="true"><svg class="icon-line" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></span></summary><p>Les réglages, l’historique des sanctions (12&nbsp;mois par défaut, davantage pour un bannissement en cours), les cas soumis à l’arbitrage de la modération, la liste des tickets et les préférences de salon vocal (90&nbsp;jours). Les conversations de tickets, les citations et les images restent dans Discord. Un journal demandé par la loi note pendant un an qui a créé, modifié ou supprimé un contenu publié par le bot, avec l’adresse IP quand elle est connue, mais jamais le texte. Avec <code>/mes-donnees</code>, chaque membre sait ce qui est gardé à son sujet. <a href="https://strata.vena.city/pdc">Politique de confidentialité</a></p></details>
+      <details><summary>Que permet la licence AGPL&#8239;?<span aria-hidden="true"><svg class="icon-line" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></span></summary><p>Lire, installer, modifier et redistribuer Quasar librement. En échange, une personne qui ouvre sa version modifiée à d’autres doit leur en proposer le code&#8239;: pas de copie fermée qui ferait autre chose de vos données en silence.</p></details>
+      <details><summary>Comment se font les mises à jour&#8239;?<span aria-hidden="true"><svg class="icon-line" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></span></summary><p>Chez vous, Quasar cherche les nouvelles versions au démarrage, puis toutes les 12&nbsp;heures. Un bandeau les annonce dans le dashboard, et un clic suffit à la personne propriétaire de l’instance (son identifiant Discord est demandé à l’installation). Rien ne s’installe sans ce clic, et si la préparation échoue, la version en place continue de tourner. Sur l’instance publique, il n’y a rien à faire.</p></details>
+      <details><summary>Comment arrêter de s’en servir&#8239;?<span aria-hidden="true"><svg class="icon-line" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></span></summary><p>Expulsez le bot de votre serveur Discord. Ses données sont supprimées sept jours plus tard, sauf ce que la loi demande de garder&#8239;; le réinviter avant annule la suppression. Installé chez vous, deux commandes retirent le bot et sa base. <a href="https://github.com/venaciteam/quasar#d%C3%A9sinstallation">Voir le détail</a></p></details>
+      <details><summary>Comment signaler un problème&#8239;?<span aria-hidden="true"><svg class="icon-line" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></span></summary><p>Avec le drapeau en haut de cette page, ou sur Discord avec <code>/signaler bug</code>. Les retours sont aussi possibles sur GitHub (un compte est nécessaire, et un signalement y est public). <a href="https://github.com/venaciteam/quasar/issues">Signaler sur GitHub</a></p></details>
+    </div></section>
+  </main>
 
     {{> footer}}
     {{> scripts}}

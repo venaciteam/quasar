@@ -1,4 +1,4 @@
-// Vitrine Quasar — section « En images » : essayer une citation, une arrivée, un départ.
+// Vitrine Quasar — section « Essayez » : une citation, une arrivée, un départ.
 //
 // L'image est dessinée par dashboard/js/cards.js, le moteur dont se sert le bot : la
 // vitrine ne peut pas promettre un rendu que Discord ne montrerait pas. La phrase tapée
@@ -9,7 +9,7 @@
 // les réglages restent masqués.
 (function () {
   'use strict';
-  var section = document.getElementById('images');
+  var section = document.getElementById('essai');
   if (!section || !('IntersectionObserver' in window) || !window.FontFace) return;
   var version = section.dataset.version;
   var $ = function (role) { return section.querySelector('[data-card="' + role + '"]'); };

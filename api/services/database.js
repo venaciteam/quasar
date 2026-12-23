@@ -269,6 +269,15 @@ function initTables() {
             FOREIGN KEY (guild_id) REFERENCES guilds(guild_id)
         );
 
+        -- Rôles donnés le temps d'un vocal. Longtemps créée à la volée par /voicerole :
+        -- absente d'ici, elle avait été oubliée par la purge d'un serveur quitté.
+        CREATE TABLE IF NOT EXISTS voice_roles (
+            guild_id TEXT NOT NULL,
+            channel_id TEXT NOT NULL,
+            role_id TEXT NOT NULL,
+            PRIMARY KEY (guild_id, channel_id)
+        );
+
         -- TempVoice : triggers (plusieurs par guild, max 1 par catégorie)
         CREATE TABLE IF NOT EXISTS tempvoice_triggers (
             guild_id TEXT NOT NULL,

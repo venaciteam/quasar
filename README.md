@@ -17,7 +17,7 @@ Modération, tickets, rôles, citations en images, salons vocaux temporaires : l
 
 > Projet indépendant, sans lien avec Discord.
 
-![Dashboard de Quasar en thème sombre : statut du bot et liste des modules, chacun avec son état, sur un serveur inventé](public/img/dashboard.jpg)
+![Dashboard de Quasar en thème sombre : statut du bot et liste des modules, chacun avec son état, sur un serveur inventé](public/img/captures/dash-apercu-sombre.jpg)
 
 ## Utiliser Quasar
 
@@ -49,7 +49,7 @@ Toutes les versions : [publications](../../releases). Ce qui a changé, en clair
 
 - **Sur l'instance publique** : un compte Discord, et la permission Administrateur sur le serveur.
 - **Chez vous** :
-  - [Docker](https://docs.docker.com/get-docker/) ;
+  - [Docker](https://docs.docker.com/get-docker/), avec Docker Compose, et Git ;
   - une application bot Discord, gratuite, créée sur le [Developer Portal](https://discord.com/developers/applications). Le script d'installation explique où trouver chaque identifiant ;
   - une machine qui reste allumée. Un **Raspberry Pi 4** (2 Go minimum) suffit : Node.js et SQLite, pas de base de données externe. Les images (citations, arrivées, départs) demandent un système 64 bits ; ailleurs, elles partent en embed.
 
@@ -221,7 +221,7 @@ Dans ce salon, chaque phrase écrite devient une image et le message d'origine d
 
 Sur l'instance publique, rien à faire.
 
-Chez vous, Quasar cherche les nouvelles versions sur GitHub au démarrage, puis toutes les 12 heures. Un bandeau apparaît alors dans le dashboard : « Mettre à jour » lance l'opération, avec son journal en direct. Rien ne s'installe sans ce clic, et la version précédente est restaurée si la mise à jour échoue. L'opération marche avec Docker (code récupéré, image reconstruite, conteneur redémarré) comme sans (code récupéré, `npm ci`, processus redémarré). Les réglages et les données sont conservés.
+Chez vous, Quasar cherche les nouvelles versions sur GitHub au démarrage, puis toutes les 12 heures. Un bandeau apparaît alors dans le dashboard : « Mettre à jour » lance l'opération, avec son journal en direct. Rien ne s'installe sans ce clic, réservé à la personne propriétaire de l'instance (`BOT_OWNER_ID`, demandé à l'installation). Si le code ne se récupère pas ou si l'image ne se construit pas, la version en place continue de tourner. L'opération marche avec Docker (code récupéré, image reconstruite, conteneur redémarré) comme sans (code récupéré, `npm ci`, processus redémarré). Les réglages et les données sont conservés.
 
 > [!WARNING]
 > **Ce que la mise à jour en un clic vous coûte, et comment y renoncer**
@@ -260,8 +260,8 @@ Chez vous, Quasar cherche les nouvelles versions sur GitHub au démarrage, puis 
 Quasar ne mesure rien et ne vend rien. Chez vous, les données restent sur votre machine. Quasar ne se connecte qu'à :
 
 - **Discord**, pour fonctionner ;
-- **GitHub**, pour chercher les nouvelles versions, au démarrage puis toutes les 12 heures ;
-- **Sema**, l'outil de signalement de Venacity, seulement quand une personne envoie un signalement de bug (`REPORT_RELAY_URL` pour changer d'adresse) ;
+- **GitHub**, pour chercher les nouvelles versions, au démarrage puis toutes les 12 heures ; une mise à jour télécharge aussi ses composants depuis Docker Hub, Alpine et npm ;
+- **Sema**, l'outil de signalement de Venacity, seulement quand une personne envoie un signalement de bug ou une idée (`REPORT_RELAY_URL` pour changer d'adresse) ;
 - les adresses que vous ajoutez vous-même (webhook d'incidents, signalements d'abus).
 
 | Donnée | Conservation |

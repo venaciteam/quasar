@@ -1,4 +1,4 @@
-// Section « En images » de la vitrine : le moteur des images et ses polices doivent
+// Section « Essayez » de la vitrine : le moteur des images et ses polices doivent
 // être servis hors de /dashboard, qui n'existe pas en mode `site`, et rester absents
 // d'une instance auto-hébergée (mode `bot`), qui n'a pas de vitrine.
 process.env.QUASAR_DB_PATH = ':memory:';
@@ -25,11 +25,13 @@ const lire = (nom, chemin) => fetch(`http://127.0.0.1:${serveurs[nom].address().
 // Chemins lus dans la page et dans son script : un fichier renommé fait échouer le test.
 const script = fs.readFileSync(path.join(RACINE, 'public/cards-demo.js'), 'utf8');
 const polices = [...script.matchAll(/^    \['[^']+', '([^']+)'/gm)].map(m => `/cards/fonts/${m[1]}.woff2`);
-const images = [...new Set([...`${script}${fs.readFileSync(path.join(RACINE, 'public/index.html'), 'utf8')}`.matchAll(/\/img\/[a-z]+\.(?:webp|jpg)/g)].map(m => m[0]))];
+const images = [...new Set([...`${script}${fs.readFileSync(path.join(RACINE, 'public/index.html'), 'utf8')}`.matchAll(/\/img\/[a-z0-9/-]+\.(?:webp|jpg|avif)/g)].map(m => m[0]))].sort();
+const presentes = fs.readdirSync(path.join(RACINE, 'public/img'), { recursive: true }).map(f => `/img/${f.replaceAll('\\', '/')}`).filter(f => /\.\w+$/.test(f)).sort();
 
 test('la vitrine sert le moteur, les polices et les images de la section', async () => {
     assert.equal(polices.length, 7);
-    assert.equal(images.length, 5);
+    // Aucune image citée ne manque, aucune image du dossier n'est devenue inutile.
+    assert.deepEqual(images, presentes);
     for (const nom of ['site', 'public']) {
         for (const chemin of ['/cards/cards.js', '/cards-demo.js', ...polices, ...images]) {
             const res = await lire(nom, chemin);
