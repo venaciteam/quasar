@@ -1,45 +1,69 @@
-# 🌌 Quasar — Bot Discord Self-Hosted
+<p align="center">
+  <img src="public/icons/icon-512.png" alt="Logo de Quasar" width="112">
+</p>
 
-> Toutes les fonctionnalités premium d'un bot Discord — modération, tickets, reaction roles, embeds, TempVoice et dashboard web. 100% self-hosted, open source, 0 abonnement.
+<h1 align="center">Quasar</h1>
 
-![Quasar Dashboard Preview](dashboard/img/preview.png)
+<p align="center">
+  <strong>Le bot Discord français, sans palier premium.</strong><br>
+  Sur l'instance publique, ou installé chez vous
+</p>
 
----
+<p align="center">
+  <a href="https://quasar.vena.city"><strong>quasar.vena.city</strong></a>
+</p>
 
-## ✨ Features
+Modération, tickets, rôles, citations en images, salons vocaux temporaires : les fonctions que les bots Discord réservent souvent à un abonnement sont toutes incluses, et se règlent depuis un dashboard web, sans taper une commande. Une seule version, gratuite, au code ouvert.
 
-| Module | Description |
-|--------|-------------|
-| 🛡️ **Modération** | Warn, mute, kick, ban, clear, historique des sanctions, logs automatiques |
-| 🤖 **Modération auto** — *bêta* | AutoMod de Discord piloté depuis le dashboard, escalade par avertissements, anti-raid, salon piège et arbitrage. Tout arrive désactivé |
-| 👋 **Welcome / Leave** | Messages de bienvenue et départ : texte, embed, et image avec la photo de la personne, dans les mêmes styles que les citations |
-| 💬 **Citations** | Un salon où chaque phrase devient une image signée : photo de profil, nom, date. Six styles, couleur au choix, retrait par la personne citée |
-| 🎭 **Reaction Roles** | Panels avec emojis, mode unique ou multiple, toggle au clic |
-| ✅ **Autoroles** | Rôles attribués automatiquement à l'arrivée |
-| 🔊 **Rôles vocaux** | Rôle donné en vocal, retiré à la déconnexion |
-| 📝 **Embeds Custom** | Créer, sauvegarder et envoyer des embeds personnalisés |
-| ⚡ **Commandes Custom** | Commandes personnalisées avec texte ou embed |
-| 🎫 **Tickets** | Système de tickets, panel personnalisable — transcript envoyé dans Discord à la fermeture, jamais stocké en base |
-| 🔊 **TempVoice** | Salons vocaux temporaires avec boutons interactifs |
-| 🌐 **Dashboard Web** | Tout configurer depuis un navigateur — thème clair/sombre |
-| ⬆ **Auto-update** | Mise à jour en un clic depuis le dashboard avec logs temps réel |
-| ⚖️ **Droits des personnes** | `/mes-donnees`, demandes de suppression routées à l'administrateur, notification de violation de données, contrat de sous-traitance sur instance publique |
+> Projet indépendant, sans lien avec Discord.
 
----
+![Dashboard de Quasar en thème sombre : statut du bot et liste des modules, chacun avec son état, sur un serveur inventé](public/img/dashboard.jpg)
 
-## 🚀 Quick Start
+## Utiliser Quasar
 
-### Prérequis
-- [Docker](https://docs.docker.com/get-docker/) installé
-- Une application bot Discord ([Developer Portal](https://discord.com/developers/applications))
+Il n'y a rien à télécharger pour s'en servir. Deux façons, avec exactement le même code :
 
-### Installation en une commande
+- **[Ouvrir le dashboard](https://quasar.vena.city/dashboard)** : l'instance publique, tenue par Venacity. Se connecter avec Discord, choisir un serveur, inviter le bot. Il faut la permission Administrateur sur ce serveur.
+- **[L'installer chez vous](#installation)** : une commande, et Quasar tourne sur votre machine avec Docker, même sur un Raspberry Pi. Les réglages, les sanctions et les tickets restent chez vous.
+
+Toutes les versions : [publications](../../releases). Ce qui a changé, en clair : [nouveautés](https://quasar.vena.city/nouveautes).
+
+| Citations | Arrivées et départs | Thème clair |
+| --- | --- | --- |
+| ![Citation publiée par Quasar : la phrase, le nom, la date et la photo de profil sur un fond de nébuleuse](public/img/citation.webp) | ![Image de bienvenue publiée par Quasar, avec la photo de profil et le nom de la personne qui arrive](public/img/arrivee.webp) | ![Le même dashboard en thème clair](docs/captures/dashboard-clair.jpg) |
+
+## Ce que fait Quasar
+
+- **Modération** : avertir, rendre muet, expulser, bannir, nettoyer un salon. Chaque sanction est numérotée, gardée dans l'historique et notée dans le salon de logs.
+- **Modération automatique** (bêta) : AutoMod de Discord piloté depuis le dashboard, escalade par avertissements, anti-raid, salon piège et arbitrage. Tout arrive désactivé ([détail](docs/moderation-automatique.md)).
+- **Tickets** : un bouton, et chaque demande a son salon privé avec l'équipe. À la fermeture, la conversation est remise dans Discord et n'est jamais gardée en base.
+- **Citations** : un salon où chaque phrase devient une image signée, avec la photo de profil, le nom et la date. Six styles, couleur au choix, retrait par la personne citée.
+- **Arrivées et départs** : un texte, un embed ou une image, dans les mêmes styles que les citations.
+- **Rôles** : panneaux à réactions, rôles donnés à l'arrivée, rôles donnés le temps d'un vocal.
+- **Vocaux temporaires** : chaque membre crée son salon en rejoignant un salon dédié, le règle avec des boutons, et le salon disparaît quand tout le monde part.
+- **Embeds, commandes et rappels** : messages mis en forme, commandes personnalisées, messages programmés.
+- **Droits des personnes** : `/mes-donnees`, demandes de suppression transmises à l'administration du serveur, notification de violation de données, contrat de sous-traitance sur l'instance publique.
+- **Dashboard web** : tout se règle depuis un navigateur, en thème clair ou sombre, avec l'aperçu en direct.
+
+## Ce qu'il faut
+
+- **Sur l'instance publique** : un compte Discord, et la permission Administrateur sur le serveur.
+- **Chez vous** :
+  - [Docker](https://docs.docker.com/get-docker/) ;
+  - une application bot Discord, gratuite, créée sur le [Developer Portal](https://discord.com/developers/applications). Le script d'installation explique où trouver chaque identifiant ;
+  - une machine qui reste allumée. Un **Raspberry Pi 4** (2 Go minimum) suffit : Node.js et SQLite, pas de base de données externe. Les images (citations, arrivées, départs) demandent un système 64 bits ; ailleurs, elles partent en embed.
+
+<a name="-quick-start"></a>
+
+## Installation
+
+Cette partie concerne l'installation chez vous. Sur l'instance publique, il n'y a rien à installer.
 
 ```bash
 curl -sSL https://raw.githubusercontent.com/venaciteam/quasar/main/install.sh | bash
 ```
 
-Ou en clonant vous-même :
+Ou en clonant le dépôt :
 
 ```bash
 git clone https://github.com/venaciteam/quasar.git
@@ -50,6 +74,8 @@ cd quasar
 Le script vous guide de bout en bout : il contrôle les prérequis, vous demande vos identifiants Discord en expliquant où les trouver, **vérifie votre jeton auprès de Discord avant de construire quoi que ce soit** (inutile d'attendre plusieurs minutes de compilation pour découvrir une faute de frappe), écrit le `.env`, détecte le groupe Docker de votre machine, vous donne le lien d'invitation du bot, démarre, puis contrôle que le dashboard répond et que le bot est bien connecté.
 
 Il installe la **dernière version publiée**, pas l'état courant du dépôt : deux personnes qui installent le même jour obtiennent le même code.
+
+> **Vous installez à distance, en SSH ?** Le dashboard n'écoute que sur la machine qui l'héberge : ouvrir `http://localhost:3000` depuis votre ordinateur ne donnerait rien. Le script détecte ce cas, vous l'explique, et vous propose d'ouvrir l'accès au réseau local. Il ne le fait jamais sans votre accord, et affiche à la fin l'adresse réellement joignable.
 
 <details>
 <summary>Options du script</summary>
@@ -71,77 +97,7 @@ Toute variable déjà présente dans votre environnement n'est pas redemandée.
 
 </details>
 
-> **Vous installez à distance, en SSH ?** Le dashboard n'écoute que sur la machine qui l'héberge : ouvrir `http://localhost:3000` depuis votre ordinateur ne donnerait rien. Le script détecte ce cas, vous l'explique, et vous propose d'ouvrir l'accès au réseau local. Il ne le fait jamais sans votre accord, et affiche à la fin l'adresse réellement joignable.
-
-### Installation manuelle
-
-<details>
-<summary>Voir les étapes manuelles</summary>
-
-#### 1. Cloner le repo
-
-```bash
-git clone https://github.com/venaciteam/quasar.git
-cd quasar
-```
-
-#### 2. Configurer
-
-```bash
-cp .env.example .env
-```
-
-Édite le fichier `.env` avec tes informations :
-
-| Variable | Description |
-|----------|-------------|
-| `DISCORD_TOKEN` | Token du bot (onglet Bot du Developer Portal) |
-| `DISCORD_CLIENT_ID` | Client ID (onglet OAuth2) |
-| `DISCORD_CLIENT_SECRET` | Client Secret (onglet OAuth2) |
-| `CALLBACK_URL` | URL de callback OAuth2 — `http://localhost:3000/callback` par défaut. Si tu ouvres le dashboard au réseau, mets l'IP du serveur (ex: `http://192.168.1.100:3000/callback`) |
-| `JWT_SECRET` | Clé de signature des sessions du dashboard. **Vide dans `.env.example`**, à générer avec `openssl rand -hex 32` — Quasar refuse de démarrer tant qu'elle est absente, laissée sur une valeur d'exemple ou plus courte que 32 caractères |
-| `PORT` | Port du dashboard (défaut: `3000`) |
-| `BIND_ADDRESS` | **Exposition du dashboard en Docker** — `127.0.0.1` (défaut) = accessible seulement depuis la machine hôte, `0.0.0.0` = ouvert au réseau |
-| `DASHBOARD_HOST` | Équivalent hors Docker (lancement direct par `node index.js`). Ne pas y toucher en conteneur : le Dockerfile le force à `0.0.0.0` |
-| `BOT_OWNER_ID` | Ton ID Discord — active les fonctions admin dans le dashboard (gestion du statut du bot). Pour le trouver : active le mode développeur dans Discord → clic droit sur ton profil → Copier l'identifiant |
-| `INSTANCE_OPERATOR_NAME` | Qui héberge cette instance — affiché dans le badge de version, sur toutes les pages du dashboard (optionnel) |
-| `INSTANCE_LEGAL_URL` | Lien vers tes mentions légales (optionnel) — affiché au même endroit |
-| `CONTRACT_PUBLIC_URL` | Lien vers ton contrat de sous-traitance, **utilisé uniquement en `QUASAR_MODE=public`**. Vide : le contrat de l'instance Venacity |
-| `INSTANCE_SOURCE_URL` | Code source de ta version — **requis par l'AGPL si tu as modifié Quasar et que ton dashboard est accessible à d'autres** |
-| `ABUSE_REPORT_URL` | Où reçois-tu les signalements d'abus (`/signaler abus`). **Vide par défaut** : sans ça, aucun signalement d'abus ne quitte ton instance |
-| `INSTANCE_ABUSE_CONTACT` | Contact affiché pour signaler un abus quand `ABUSE_REPORT_URL` est vide (e-mail ou URL) |
-| `REPORT_RELAY_URL` | Où partent les bugs du logiciel (`/signaler bug`). Défaut : `https://sema.vena.city` |
-| `INCIDENT_WEBHOOK_URL` | Webhook Discord où ton instance annonce ses propres incidents techniques (erreur inattendue, promesse rejetée). **Vide par défaut** : les incidents restent alors dans les journaux |
-| `GUILD_PURGE_GRACE_DAYS` | Délai avant suppression des données d'un serveur quitté (défaut : `7` jours, `0` = immédiat) |
-| `QUASAR_ADMIN_API_KEY` | Clé d'administration du journal des nouveautés (`/api/admin/nouveautes`). **Vide par défaut** : sans elle, ces routes répondent 503 et rien ne peut être publié |
-
-> **Quasar contrôle sa configuration au démarrage** — Les cinq variables ci-dessus (`DISCORD_TOKEN`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `CALLBACK_URL`, `JWT_SECRET`) sont vérifiées avant toute connexion à Discord : présence, valeur d'exemple laissée en place, et longueur minimale pour le secret de signature. Toutes celles qui manquent sont annoncées **d'un seul coup**, avec ce que chacune rend possible — une seule relance suffit à corriger le fichier `.env`. En `QUASAR_MODE=site` (vitrine seule), aucune n'est exigée : ce mode ne démarre ni bot, ni API métier, ni base.
->
-> Le refus de démarrer est délibéré. Sans `JWT_SECRET`, les sessions du dashboard étaient signées avec une valeur écrite dans ce dépôt public, et n'importe qui pouvait forger un jeton d'administration.
-
-> **🔒 Le dashboard est fermé par défaut** — Il n'écoute que sur la machine qui l'héberge. C'est volontaire : le dashboard donne accès à toute la configuration du bot et aux données de tes serveurs (sanctions, tickets, configs). Tant que tu n'y touches pas, personne d'autre sur ton réseau ne peut l'atteindre.
->
-> **Pour l'ouvrir au réseau local**, en connaissance de cause :
-> 1. `BIND_ADDRESS=0.0.0.0` dans le `.env` (ou `DASHBOARD_HOST=0.0.0.0` si tu lances sans Docker)
-> 2. `CALLBACK_URL=http://<ip-de-ton-serveur>:3000/callback` — l'IP est affichée dans les logs au démarrage
-> 3. Ajoute cette même URL dans le Developer Portal (OAuth2 → Redirects)
->
-> **Pour un accès depuis Internet**, ne publie jamais le port directement : passe par un reverse proxy HTTPS (Cloudflare Tunnel, Nginx, Caddy…) et laisse `BIND_ADDRESS=127.0.0.1` — le proxy tourne sur la même machine et atteint le dashboard en local.
-
-#### 3. Configurer le bot Discord
-
-Voir [Configurer le bot Discord](#configurer-le-bot-discord) juste après ce bloc — intents à activer, réglages à laisser tranquilles.
-
-#### 4. Créer le volume et lancer
-
-```bash
-docker volume create quasar-data
-docker compose up -d
-```
-
-Le bot est en ligne. L'adresse du dashboard (locale + réseau) s'affiche dans les logs : `docker logs quasar`.
-
-</details>
+Installation à la main, liste des variables, ouverture du dashboard au réseau et permissions du bot : [docs/installation.md](docs/installation.md).
 
 ### Configurer le bot Discord
 
@@ -154,80 +110,31 @@ Sur le [Developer Portal](https://discord.com/developers/applications) :
 
 > Quasar demande aussi deux intents liés à l'AutoMod de Discord (`AutoModerationConfiguration` et `AutoModerationExecution`). Ils ne sont **pas** privilégiés : ils n'apparaissent nulle part dans le Developer Portal, et il n'y a rien à activer ni à faire approuver.
 
-**Onglet Installation.** Garde **Guild Install**, décoche **User Install** : Quasar est un bot de serveur. Mets *Install Link* sur **None** — l'invitation se fait avec l'URL de la section suivante.
+**Onglet Installation.** Garder **Guild Install**, décocher **User Install** : Quasar est un bot de serveur. Mettre *Install Link* sur **None** — l'invitation se fait avec l'URL de la section suivante.
 
 **Onglet Bot — à désactiver.** Dans cet ordre, après l'onglet Installation :
-- ❌ **Public Bot** — sauf si tu veux que n'importe qui puisse inviter ton bot sur son serveur
+- ❌ **Public Bot** — sauf pour laisser n'importe qui inviter le bot sur son serveur
 - ❌ **Requires OAuth2 Code Grant** — activé, l'invitation du bot échoue
 
 > [!tip]
 > Si Discord refuse de décocher *Public Bot* avec le message *« Private application cannot have a default authorization link »*, c'est que *Install Link* n'est pas encore sur **None** : il faut passer par l'onglet Installation d'abord, enregistrer, puis revenir. La mention *« Verified apps must be public »* ne concerne que les applications vérifiées par Discord.
 
-**Onglet OAuth2 → Redirects.** Ajoute ton callback URL, identique au caractère près à `CALLBACK_URL` dans ton `.env` (ex: `http://localhost:3000/callback`). Discord rejette la connexion à la moindre différence, slash final compris.
+**Onglet OAuth2 → Redirects.** Ajouter l'URL de callback, identique au caractère près à `CALLBACK_URL` dans le `.env` (ex: `http://localhost:3000/callback`). Discord rejette la connexion à la moindre différence, slash final compris.
 
 > [!warning]
-> **Ne remplis jamais « Interactions Endpoint URL »** (onglet General Information). Ce champ bascule Discord en mode HTTP : il cesse d'envoyer les interactions par la passerelle, et **plus aucune commande slash ne répond** — alors que le bot semble connecté et que rien n'apparaît dans les logs. Quasar écoute la passerelle, ce champ doit rester vide.
+> **Ne jamais remplir « Interactions Endpoint URL »** (onglet General Information). Ce champ bascule Discord en mode HTTP : il cesse d'envoyer les interactions par la passerelle, et **plus aucune commande slash ne répond** — alors que le bot semble connecté et que rien n'apparaît dans les logs. Quasar écoute la passerelle, ce champ doit rester vide.
 
 ### Inviter le bot
 
-Sur le Developer Portal → **OAuth2 → URL Generator** :
-- Scopes : `bot` + `applications.commands`
-- Permissions : `Administrator`
-- Copiez l'URL et ouvrez-la pour inviter le bot sur votre serveur
+Le script d'installation compose et affiche le lien d'invitation au bon moment, juste avant de démarrer le bot. Le dashboard le génère également.
 
-Vous n'avez normalement pas à faire ça vous-même : **le script d'installation compose et affiche ce lien**, au bon moment, juste avant de démarrer le bot. Le dashboard le génère également.
+Pour le faire à la main, sur le Developer Portal → **OAuth2 → URL Generator** : scopes `bot` et `applications.commands`, permission `Administrator`, puis ouvrir l'adresse obtenue. La permission Administrateur évite de revenir ajuster les droits à chaque module activé ; la liste exacte des permissions, avec un lien tout prêt, est dans [docs/installation.md](docs/installation.md#permissions-du-bot).
 
-> **Invitez le bot AVANT de démarrer, ou après — mais sachez pourquoi.** Les commandes slash sont déployées serveur par serveur. Elles arrivent désormais dès que le bot rejoint un serveur, donc l'ordre n'a plus d'importance. Ce n'était pas le cas avant la v4.10.0 : un bot lancé avant d'être invité restait sans aucune commande jusqu'au redémarrage suivant, ce qui ressemblait à s'y méprendre à un problème d'intents.
+Les commandes arrivent dès que le bot rejoint un serveur, qu'il soit déjà démarré ou non.
 
-> **Pourquoi Administrator** : ça évite de revenir ajuster les permissions à chaque module activé. Si vous préférez le principe du moindre privilège, la liste complète est ci-dessous — avec un lien d'invitation tout prêt.
->
-> **Le socle, sans lequel le bot ne peut rien faire du tout :**
->
-> - **Voir les salons** et **Envoyer des messages** — sans elles, aucun message de bienvenue, aucun panneau de tickets, aucune réponse ;
-> - **Intégrer des liens** — la quasi-totalité des réponses de Quasar sont des embeds ; sans cette permission elles n'apparaissent pas ;
-> - **Joindre des fichiers** — le transcript d'un ticket est remis en pièce jointe à la fermeture. Sans elle, Quasar **refuse de fermer le ticket** plutôt que de perdre la conversation. Les citations et les images d'arrivée et de départ en ont besoin aussi ;
-> - **Lire l'historique des messages** — nécessaire à `/clear` et à la constitution des transcripts ;
-> - **Ajouter des réactions** — le bot pose lui-même les réactions des panneaux de rôles.
->
-> **Les permissions par module :**
->
-> - **Gérer les salons** — tickets et salons vocaux temporaires ;
-> - **Déplacer des membres** — TempVoice déplace la personne dans le salon qu'il vient de créer pour elle. Sans cette permission, le salon est créé et elle reste dans le salon d'accueil, sans explication ;
-> - **Gérer les rôles** — autoroles, reaction roles, rôles vocaux ;
-> - **Gérer les messages** — `/clear`, et les citations, pour retirer le message que l'image remplace ;
-> - **Expulser des membres** — `/kick` et les expulsions automatiques ;
-> - **Bannir des membres** — `/ban`, mais aussi vérifier quels bannissements sont encore en vigueur avant de purger d'anciennes sanctions, et lever un bannissement temporaire à son échéance ;
-> - **Modérer les membres** — toutes les exclusions temporaires : `/mute`, l'escalade par avertissements, l'anti-raid, et celles posées par une règle AutoMod ;
-> - **Gérer le serveur** — tout ce qui touche à l'AutoMod de Discord, **y compris la simple lecture de vos règles**, et la mise en pause des invitations du mode panique anti-raid.
->
-> **Lien d'invitation avec exactement ces permissions**, en remplaçant l'identifiant par le vôtre :
->
-> ```
-> https://discord.com/api/oauth2/authorize?client_id=VOTRE_CLIENT_ID&permissions=1099796966518&scope=bot%20applications.commands
-> ```
->
-> Les deux dernières de la liste par module sont les plus faciles à oublier, et ce sont celles qui rendent la modération automatique inopérante. Sans **Gérer le serveur**, l'onglet AutoMod du dashboard refuse d'afficher quoi que ce soit — il vous dit au moins laquelle activer —, et le mode panique de l'anti-raid échoue sans rien dire ailleurs que dans les journaux du bot. Sans **Modérer les membres**, aucune exclusion temporaire n'est possible : ni `/mute`, ni un palier d'escalade, ni une règle AutoMod qui exclut.
+## Commandes
 
----
-
-## 🍓 Raspberry Pi
-
-Quasar tourne confortablement sur un **Raspberry Pi 4** (2 Go minimum). La stack est légère : Node.js + SQLite, pas de base de données externe.
-
-```bash
-curl -sSL https://raw.githubusercontent.com/venaciteam/quasar/main/install.sh | bash
-```
-
-> **Note :** Le build initial peut prendre quelques minutes sur Pi (compilation du module natif `better-sqlite3`).
-
-Deux choses valent d'être sues avant de se lancer sur un Pi :
-
-- **Vous installez presque toujours en SSH.** Le dashboard écoute par défaut sur la seule machine qui l'héberge, donc `http://localhost:3000` depuis votre ordinateur ne donnera rien. Le script détecte la session distante et vous propose d'ouvrir l'accès au réseau local ; si vous refusez, il vous affiche la commande de tunnel `ssh -L` à utiliser.
-- **Le jeton est vérifié avant la compilation.** Sur un Pi, construire l'image prend plusieurs minutes : découvrir une faute de frappe dans le jeton à la fin de ce délai était particulièrement décourageant. Le script interroge Discord d'abord et vous confirme le nom du bot.
-
----
-
-## 🔧 Commandes
+Tout se règle depuis le dashboard ; les commandes sont là pour qui les préfère.
 
 <details>
 <summary>Voir toutes les commandes (26 déployées)</summary>
@@ -305,59 +212,16 @@ Dans ce salon, chaque phrase écrite devient une image et le message d'origine d
 | Commande | Description |
 |----------|-------------|
 | `/signaler bug` | Quasar dysfonctionne — part chez qui développe le bot |
-| `/signaler abus` | Le bot est utilisé de façon abusive — reste chez l'hébergeur de l'instance |
-| `/mes-donnees` | Voir les données que Quasar traite te concernant sur ce serveur, et demander leur suppression |
+| `/signaler abus` | Le bot est utilisé de façon abusive — reste chez la personne qui héberge l'instance |
+| `/mes-donnees` | Voir ses propres données traitées par Quasar sur ce serveur, et demander leur suppression |
 
 </details>
 
----
+## Mises à jour
 
-## 🤖 Modération automatique — *bêta*
+Sur l'instance publique, rien à faire.
 
-Une page « Modération auto » du dashboard, quatre onglets, quatre protections indépendantes. Elles sont **livrées en bêta** et **arrivent toutes désactivées** : une instance qui se met à jour ne se réveille pas en sanctionnant. Chaque onglet propose un mode « alerte seule », sans aucune sanction associée — c'est par là qu'il faut commencer.
-
-Le détail des réglages se fait dans le dashboard, qui les explique au fil de l'eau. Voici seulement ce qu'il faut savoir avant de s'y mettre.
-
-| Protection | Ce qu'elle fait |
-|---|---|
-| **AutoMod Discord** | Crée et gère les règles de l'AutoMod **natif de Discord** : mots interdits, liens, spam, mentions en masse, filtre de profil |
-| **Escalade par avertissements** | Des paliers configurables — à N avertissements, telle sanction |
-| **Anti-raid** | Détecte les vagues d'arrivées (N arrivées en X secondes), peut exiger un âge de compte minimum, et dispose d'un mode panique |
-| **Salon piège et arbitrage** | Un salon où quiconque écrit est traité comme un compte automatisé, et un salon où l'équipe tranche au lieu de laisser la sanction tomber |
-
-**La modération automatique ne lit pas les messages pour autant.** L'onglet AutoMod pilote les règles de Discord, il n'embarque aucun moteur de scan : c'est Discord qui filtre, en amont du bot, et les messages bloqués n'arrivent même pas jusqu'à Quasar. Ce qui remonte, c'est le déclenchement — journalisé dans le salon de logs et rangé dans l'historique des sanctions (`/sanctions`), au même titre qu'une sanction manuelle. Quasar n'ajoute jamais de sanction par-dessus celle de Discord : ce serait punir deux fois le même message.
-
-**L'escalade remplace les anciennes sanctions automatiques.** La cascade « mute à 3, kick à 5, ban à 8 » du module Modération n'existe plus ; les paliers la remplacent, avec des sanctions composables (`delete, tempmute 20m`) et jusqu'à dix paliers par serveur. **Tes réglages existants sont repris automatiquement au premier démarrage**, actifs, à l'identique — tu n'as rien à ressaisir. Un seul palier s'applique par avertissement : le plus haut atteint.
-
-Le comptage des avertissements reste borné par la durée de conservation du serveur (voir plus bas) : un avertissement trop ancien pour être conservé ne peut plus déclencher de sanction.
-
-**Le mode panique met les invitations en pause** via l'action d'incident native de Discord, qui porte sa propre échéance. Il se lève tout seul, même si le bot redémarre entre-temps, et il ne touche à aucune permission de salon. Si les invitations étaient déjà en pause avant son déclenchement, la levée ne les rouvre pas.
-
-**Le salon piège exempte d'office** l'équipe de modération, l'administration, la personne propriétaire du serveur, les bots et les webhooks — sans case à cocher. Sans ça, la première personne qui va tester son propre piège se ferait sanctionner par son propre outil.
-
----
-
-## 🏷️ Versionner une release
-
-Une seule chose à changer : le champ `version` de `package.json`.
-
-Les pages du dashboard portent un marqueur `__VERSION__` au lieu d'un numéro figé. Il est remplacé au moment où le fichier est servi ([`api/services/assetVersion.js`](api/services/assetVersion.js)), ce qui couvre d'un coup :
-
-- le cache-busting `?v=` de toutes les feuilles de style et de tous les scripts ;
-- la version affichée et envoyée avec les signalements ;
-- le nom du cache du service worker.
-
-Avant, il fallait tenir 24 références à la main à chaque release. Un oubli ne cassait rien de visible au déploiement : Cloudflare continuait simplement à servir l'ancien CSS aux utilisateurs, ce qui se diagnostique mal.
-
----
-
-## ⬆ Mise à jour
-
-Quasar vérifie automatiquement les nouvelles versions sur GitHub. Quand une mise à jour est disponible, un bandeau apparaît dans le dashboard. Cliquez sur « Mettre à jour » pour lancer le processus, avec un terminal en temps réel. En cas d'échec, un rollback automatique restaure la version précédente.
-
-Le système supporte les deux modes de déploiement :
-- **Docker** : git pull + rebuild image + restart container
-- **Natif** : git pull + npm ci + restart process
+Chez vous, Quasar cherche les nouvelles versions sur GitHub au démarrage, puis toutes les 12 heures. Un bandeau apparaît alors dans le dashboard : « Mettre à jour » lance l'opération, avec son journal en direct. Rien ne s'installe sans ce clic, et la version précédente est restaurée si la mise à jour échoue. L'opération marche avec Docker (code récupéré, image reconstruite, conteneur redémarré) comme sans (code récupéré, `npm ci`, processus redémarré). Les réglages et les données sont conservés.
 
 > [!WARNING]
 > **Ce que la mise à jour en un clic vous coûte, et comment y renoncer**
@@ -370,209 +234,93 @@ Le système supporte les deux modes de déploiement :
 >
 > Pour information, l'instance publique de Venacity tourne **sans** ces montages.
 
-> **Arrêt propre** — Sur `SIGTERM` (redéploiement Docker, `docker compose down`, systemd) comme sur `SIGINT` (Ctrl+C), Quasar draine dans l'ordre : serveur HTTP, boucles des modules, client Discord, puis base de données, avec un délai maximum de 15 secondes au-delà duquel il sort quand même. C'est ce qui évite qu'un redéploiement coupe une notification de violation de données entre l'envoi du message privé et son marquage en base — la personne concernée la recevrait alors une seconde fois. La mise à jour native emprunte ce même chemin, et suppose donc un superviseur qui relance le processus (`restart: always` en Docker, ou systemd).
+<details>
+<summary>Arrêt propre, et instances installées sous l'ancien nom du dépôt</summary>
 
-> **Instances installées avant le renommage du dépôt** — le dépôt s'appelait `venaciteam/quasar-discord`. GitHub redirige les opérations `git` et les liens vers le nouveau nom : les instances existantes continuent de se mettre à jour sans rien faire. Pour aligner votre clone malgré tout : `git remote set-url origin https://github.com/venaciteam/quasar.git`.
+**Arrêt propre** — Sur `SIGTERM` (redéploiement Docker, `docker compose down`, systemd) comme sur `SIGINT` (Ctrl+C), Quasar draine dans l'ordre : serveur HTTP, boucles des modules, client Discord, puis base de données, avec un délai maximum de 15 secondes au-delà duquel il sort quand même. C'est ce qui évite qu'un redéploiement coupe une notification de violation de données entre l'envoi du message privé et son marquage en base — la personne concernée la recevrait alors une seconde fois. La mise à jour native emprunte ce même chemin, et suppose donc un superviseur qui relance le processus (`restart: always` en Docker, ou systemd).
 
----
+**Instances installées avant le renommage du dépôt** — le dépôt s'appelait `venaciteam/quasar-discord`. GitHub redirige les opérations `git` et les liens vers le nouveau nom : les instances existantes continuent de se mettre à jour sans rien faire. Pour aligner votre clone malgré tout : `git remote set-url origin https://github.com/venaciteam/quasar.git`.
 
-## 🏗️ Stack
+</details>
 
-- **Node.js 22** + **discord.js v14**
-- **Express** (API + dashboard)
-- **SQLite** via better-sqlite3 (données persistées en volume Docker)
-- HTML/CSS/JS vanilla (dashboard — pas de framework)
+## Désinstallation
 
----
+- **Instance publique** : expulser Quasar du serveur Discord. Ses données sont supprimées 7 jours plus tard, sauf ce que la loi demande de garder ([détail](#confidentialité)) ; réinviter le bot avant ce délai annule la suppression.
+- **Chez vous**, depuis le dossier de Quasar :
 
-## 📂 Structure du projet
+  ```bash
+  docker compose down --rmi local
+  docker volume rm quasar-data
+  ```
 
-```
-quasar/
-├── index.js              # Point d'entrée
-├── setup.sh              # Script d'installation
-├── bot/
-│   ├── commands/         # Commandes slash (26 déployées)
-│   ├── events/           # Event handlers Discord
-│   ├── interactions/     # Button/select handlers
-│   ├── modules/          # Modules à part entière : antiraid, defer (arbitrage),
-│   │                     #   breach (violation de données), erasure (effacement),
-│   │                     #   retention (conservation et purge), scheduler
-│   └── utils/            # Utilitaires partagés
-├── api/
-│   ├── routes/           # Routes API REST
-│   ├── middleware/        # Auth JWT
-│   └── services/         # Database SQLite
-├── dashboard/
-│   ├── index.html        # Login page
-│   ├── app.html          # Dashboard SPA
-│   ├── js/               # Frontend logic
-│   └── css/              # Styles
-├── public/               # Vitrine publique du projet
-│   └── partials/         # Chrome mutualisé (header, menu, scripts)
-├── content/              # Seed du journal des nouveautés
-├── Dockerfile
-├── docker-compose.yml
-├── .env.example
-├── LICENSE               # AGPL-3.0
-├── NOTICE                # Noms et marques (non couverts par la licence)
-└── data/                 # Volume Docker (SQLite + nouveautes.json)
-```
+  La seconde commande efface définitivement la base : réglages, sanctions, journal légal. Supprimer ensuite le dossier `quasar`, puis l'application sur le [Developer Portal](https://discord.com/developers/applications).
 
-> **Un module inerte reste dans le dépôt.** La lecture audio a été coupée en v3.2.0 : `bot/modules/music/` et trois fichiers de commandes sont toujours là, mais rien ne tournerait en l'état — les commandes ne sont plus déployées ([`bot/utils/disabledCommands.js`](bot/utils/disabledCommands.js)), `ffmpeg` et `yt-dlp` ne sont plus installés dans l'image, et les dépendances npm de lecture audio ne sont plus dans `package.json`. Pour la remettre sur ton fork, la marche à suivre est en commentaire dans `disabledCommands.js` et en tête du [`Dockerfile`](Dockerfile) ; les dépendances npm sont à réinstaller en plus.
+## Confidentialité
 
-Le dépôt contient à la fois le bot avec son dashboard, et la vitrine publique du projet (`public/`) — les deux vivaient auparavant dans deux dépôts séparés. Ce qu'un déploiement sert dépend de la variable `QUASAR_MODE` :
+Quasar ne mesure rien et ne vend rien. Chez vous, les données restent sur votre machine. Quasar ne se connecte qu'à :
 
-- `bot` (défaut) — bot Discord + dashboard, le cas de l'auto-hébergement ;
-- `site` — vitrine seule, sans bot ni base de données ;
-- `public` — instance publique : bot, dashboard et vitrine.
-
-Le mode décide de ce qui démarre et de ce qui est servi, rien de plus. L'affichage de la carte « Sans rien installer » sur la vitrine relève d'une variable distincte, `PUBLIC_INSTANCE_OPEN` (défaut : `false`), qui ne change pas l'accessibilité du dashboard lui-même : quand elle est fermée, la carte est retirée du HTML servi et l'accueil n'affiche que l'autohébergement.
-
-Pour un auto-hébergeur, rien ne change : sans cette variable, Quasar démarre en mode `bot`, et la vitrine n'est pas servie du tout.
-
-### Les pages de la vitrine
-
-| URL | Contenu |
-|---|---|
-| `/` | Accueil : les deux façons d'utiliser Quasar, l'argument « premium sans palier », les engagements sur la vie privée |
-| `/ethique` | Redirige vers [vena.city/ethique](https://vena.city/ethique), la page éthique commune aux services Venacity |
-| `/nouveautes` | Le journal des mises à jour (voir ci-dessous) |
-| `/soutenir` | Redirige vers [vena.city/soutenir](https://vena.city/soutenir), la page de soutien commune aux services Venacity |
-
-Toutes partagent le chrome du design system Venacity — en-tête flottant, menu « … », bascule de thème — mutualisé dans `public/partials/`. Les liens légaux vivent dans ce menu : le pied de page a été retiré avec le chrome historique du design system.
-
-### Le journal des nouveautés
-
-La page `/nouveautes` lit `data/nouveautes.json`, sur le volume persistant. Le fichier est alimenté **à chaud** par une API d'administration : publier une note de version ne demande aucun redéploiement.
-
-| Route | Effet |
-|---|---|
-| `GET /api/admin/nouveautes` | Liste les entrées, de la plus récente à la plus ancienne |
-| `POST /api/admin/nouveautes` | Publie un bloc markdown. Corps : `{ "block": "## 🌌 Quasar — vX.Y.Z\n### Titre\n> *JJ mois AAAA*\n\n- …" }` |
-| `DELETE /api/admin/nouveautes/:id` | Retire une entrée (l'`id` est renvoyé par les deux routes ci-dessus) |
-
-L'authentification se fait par clé d'API, en en-tête `X-API-Key` (ou `Authorization: Bearer`). **Sans `QUASAR_ADMIN_API_KEY`, ces routes répondent 503** : rien n'est publiable par défaut.
-
-Publier deux fois le même bloc ne crée pas de doublon : l'entrée est identifiée par le couple (date + version), donc re-poster une version corrigée le même jour remplace la précédente.
-
-> **Le piège à connaître.** Le fichier `content/nouveautes.md` versionné dans le dépôt n'est qu'une **amorce** : il initialise l'historique au tout premier démarrage sur un volume neuf, et **n'est plus jamais relu ensuite**. Sur une instance déjà déployée, l'éditer ne publie strictement rien — seule la route `POST /api/admin/nouveautes` alimente le journal. Modifier le fichier en croyant publier, puis chercher pourquoi la page ne bouge pas, est l'erreur la plus coûteuse de cette partie.
-
-Le même journal alimente le **pop-up des nouveautés** du dashboard : au premier accès suivant une mise à jour, il s'ouvre pour présenter ce qui a changé. L'entrée « Nouveautés » de la barre latérale le rouvre à volonté. La version déjà vue est mémorisée dans le navigateur (`localStorage`) et nulle part ailleurs — pas de table associant un identifiant Discord à un numéro de version pour un simple confort d'affichage. Contrepartie assumée : le pop-up réapparaît sur un autre navigateur.
-
----
-
-## 🔐 Données et conservation
-
-Quasar manipule des données personnelles : identifiants Discord, motifs de sanction, conversations de tickets. Voici ce qu'il en fait — et ce qu'il n'en fait pas.
-
-### Qui est responsable de quoi
-
-Si tu héberges Quasar, **tu es responsable des données** qu'il stocke sur ta machine. Venacity écrit le logiciel, elle n'a accès à rien : Quasar ne contacte aucun service tiers pour fonctionner, et la télémétrie a été retirée en v3.3.0.
-
-Sur une instance ouverte à des serveurs tiers, chaque administrateur de serveur reste responsable des données de son propre serveur ; l'hébergeur de l'instance agit pour son compte.
-
-### Le contrat de sous-traitance
-
-Dès qu'une instance est ouverte à des serveurs tiers, l'article 28 du RGPD impose un **contrat écrit** entre l'hébergeur de l'instance (sous-traitant) et chaque administrateur qui y connecte son serveur (responsable de traitement). Quasar embarque le mécanisme : écran bloquant à la première connexion, case à cocher **jamais pré-cochée**, et enregistrement de qui a accepté quoi et quand — identifiant Discord, horodatage, version. Une nouvelle version du contrat redemande l'acceptation.
-
-Tant qu'il n'est pas accepté, le dashboard et les commandes de réglage du bot (`/ticket setup`, `/welcome message`, `/embed create`…) le demandent. Consulter les réglages, arrêter une fonction et modérer restent possibles. Une personne qui règle le bot sans être administratrice du serveur est couverte dès qu'une personne administratrice l'a accepté.
-
-> ⚠️ **Ce mécanisme ne s'active qu'en `QUASAR_MODE=public`.** En auto-hébergement (`bot`, le défaut), aucun contrat n'est demandé : tu es seul opérateur de ton instance, tu n'as personne avec qui contracter.
->
-> Si tu ouvres **ta propre** instance à des administrateurs tiers, tu as le même besoin juridique — mais avec **ton** contrat, pas celui de Venacity. Publie-le et pointe `CONTRACT_PUBLIC_URL` dessus, puis remplace le texte servi en repli (`dashboard/legal/contrat.html`) et les constantes de `api/services/contract.js`. Le contrat livré nomme explicitement Venacity comme sous-traitant : il ne vaut que pour son instance. La licence AGPL-3.0 te donne le droit de l'adapter.
-
-### Notification d'une violation de données
-
-L'article 33 du RGPD impose au sous-traitant de prévenir le responsable de traitement sans délai. Quasar fournit le canal : le propriétaire de l'instance (`BOT_OWNER_ID`) rédige librement le message depuis le dashboard — avec un aide-mémoire des mentions à ne pas oublier —, le **prévisualise**, puis **confirme explicitement** l'envoi. Rien ne part avant cette confirmation. Une notification peut être adressée **par étapes** : un premier message dès la connaissance de l'incident, des compléments ensuite.
-
-La diffusion emprunte trois canaux, pour ne pas dépendre d'un seul point de défaillance : **message privé** aux administrateurs ; à défaut, un **avis neutre dans le salon de logs** — sans aucun détail de l'incident, il renvoie vers les messages privés et le dashboard ; et un **bandeau dans le dashboard**, qui ne dépend pas de Discord. Chaque envoi est journalisé, **y compris ceux qui échouent** : savoir qui n'a pas été prévenu fait partie de l'obligation.
-
-### Demandes de suppression
-
-Un membre peut demander l'effacement de ses données avec `/mes-donnees`. La demande n'est pas tranchée par l'hébergeur : elle est **routée à l'administrateur du serveur**, seul responsable de traitement et seul à pouvoir décider. Le traitement se fait **par catégorie** — une sanction encore en vigueur peut être conservée avec un refus motivé, une sanction expirée doit être effacée, le reste s'efface sans discussion. La décision et sa motivation sont conservées, et un rappel est émis avant l'échéance légale d'un mois.
-
-Quand l'effacement porte sur la modération, il emporte aussi les traces laissées hors de l'historique des sanctions :
-
-- les **cas d'arbitrage** qui nomment la personne sont effacés **sans condition**, y compris ceux encore en attente — ce n'est pas une sanction, seulement une proposition soumise à l'équipe. Le message reste affiché dans le salon d'arbitrage, mais ses boutons répondent « cas introuvable » ;
-- les **bannissements temporaires échus** sont effacés, les **bannissements encore en cours sont conservés**.
-
-Ce dernier point est un arbitrage explicite, pas un oubli. La ligne d'un bannissement temporaire est ce qui porte sa **levée automatique** : l'effacer transformerait un bannissement de sept jours en bannissement définitif, au détriment exact de la personne qui demande l'effacement. C'est la même logique que pour les bannissements déjà en vigueur, et l'article 17.3 du RGPD couvre cette conservation.
-
-### Suspendre un serveur
-
-Le propriétaire de l'instance peut **couper Quasar sur un serveur précis**, sans toucher aux autres. La suspension ne supprime aucune donnée et ne retire pas le bot du serveur : c'est un drapeau réversible. Elle permet de refuser un usage sans fermer le service pour tout le monde. Un compteur des serveurs connectés est affiché à côté, pour repérer un changement d'échelle.
-
-### Ce qui est conservé, et combien de temps
+- **Discord**, pour fonctionner ;
+- **GitHub**, pour chercher les nouvelles versions, au démarrage puis toutes les 12 heures ;
+- **Sema**, l'outil de signalement de Venacity, seulement quand une personne envoie un signalement de bug (`REPORT_RELAY_URL` pour changer d'adresse) ;
+- les adresses que vous ajoutez vous-même (webhook d'incidents, signalements d'abus).
 
 | Donnée | Conservation |
-|--------|--------------|
-| Sanctions (membre, modérateur, motif) | **12 mois par défaut**, réglable par serveur dans le dashboard. Les bannissements encore en vigueur ne sont jamais supprimés |
-| Conversations de tickets | **Jamais stockées.** Le transcript est envoyé en pièce jointe dans Discord à la fermeture, puis oublié |
-| Configurations, embeds, rôles, rappels | Tant que le bot est sur le serveur |
-| Préférences de salons vocaux temporaires | 90 jours après la dernière utilisation |
-| Cas d'arbitrage (membre visé, motif, sanction proposée) | Tant que le bot est sur le serveur. **Le message incriminé n'est jamais copié en base** : la preuve est un lien vers Discord, affiché dans l'embed |
-| Bannissements temporaires en attente de levée | Jusqu'à leur échéance, puis effacés par le balayage qui lève le bannissement |
-| Règles AutoMod | Seul un **miroir** est gardé (identifiant, salon de logs, état). Les mots, expressions et actions vivent chez Discord, qui en est la source de vérité, et sont relus chez lui à chaque affichage |
-| Toutes les données d'un serveur | **Supprimées 7 jours après le retrait du bot** (délai réglable). Réinviter le bot avant l'échéance annule la suppression |
+| --- | --- |
+| Sanctions | 12 mois par défaut, réglable par serveur |
+| Conversations de tickets, citations et images | Jamais gardées en base : elles vivent dans Discord |
+| Réglages, rôles, rappels | Tant que le bot est sur le serveur |
+| Toutes ces données, une fois le bot retiré du serveur | Supprimées 7 jours après (délai réglable) |
+| Journal légal : qui a créé, modifié ou supprimé un contenu publié par le bot, et quand, sans le texte | 1 an, même après le retrait du bot |
+| Acceptations du contrat et notifications de violation | Gardées comme preuves, même après le retrait du bot |
 
-La purge d'un serveur emporte bien tout ce que la modération automatique a écrit — règles, paliers d'escalade, anti-raid, salon piège, cas d'arbitrage, bannissements temporaires. Ce n'est pas une question de propreté : un cas d'arbitrage nomme la personne visée, le laisser derrière serait un manquement.
+**Si vous hébergez Quasar, vous êtes responsable des données qu'il stocke.** Ouvrir une instance à des serveurs tiers demande aussi un contrat de sous-traitance. Tout est expliqué dans [docs/donnees.md](docs/donnees.md) : responsabilités, contrat, violation de données, demandes de suppression, durées complètes.
 
-La durée de conservation des sanctions sert aussi de fenêtre à l'escalade par avertissements : un avertissement trop ancien pour être conservé ne compte plus dans le déclenchement du palier suivant. Un seul réglage commande les deux, pour éviter qu'une sanction supprimée continue à produire ses effets.
+## Signaler un problème
 
-### Les transcripts de tickets
+- **Depuis Discord** : `/signaler bug` pour un dysfonctionnement, `/signaler abus` pour un usage abusif du bot sur un serveur. La commande est ouverte à tous les membres.
+- **Depuis le dashboard** : le drapeau en bas de l'écran.
+- **Sur GitHub** : les [issues](../../issues) du dépôt (un compte GitHub est nécessaire, et une issue est publique). Indiquer la version de Quasar, affichée dans le dashboard, et ce qui permet de reproduire le problème. Ne jamais y coller de jeton ni de contenu du fichier `.env`.
 
-À la fermeture d'un ticket, le salon Discord est supprimé. Si Quasar gardait le transcript en base, sa base deviendrait la seule copie subsistante d'une conversation privée.
+## Pour développer
 
-Le transcript est donc **remis dans Discord** — dans le salon de logs, ou en message privé au modérateur qui ferme — et **rien n'est écrit en base**. Si aucune des deux voies n'aboutit, la fermeture est refusée : mieux vaut un ticket qui reste ouvert qu'une conversation perdue.
+Prérequis : Node.js 22.
 
-### Garder le signalement accessible
-
-`/signaler` est ouverte à tous les membres, sans permission particulière. Mais son accès dépend de la permission Discord **« Utiliser les commandes d'application »**, que l'administrateur du serveur contrôle — au niveau du rôle `@everyone`, du salon, ou dans Paramètres du serveur → Intégrations.
-
-Autrement dit : **le canal de signalement peut être coupé par la personne même qu'on voudrait pouvoir signaler.** C'est une limite de la plateforme, pas quelque chose que le bot peut empêcher.
-
-Le contournement tient en une ligne, à mettre dans la **description de ton application** sur le Developer Portal (onglet General Information). Elle s'affiche sur le profil du bot depuis n'importe quel serveur, et aucun administrateur ne peut la masquer :
-
-```
-Un problème avec ce bot, ou avec l'usage qui en est fait sur un serveur ?
-Utilise /signaler, ou écris à <ton contact> si la commande n'est pas accessible.
+```bash
+npm ci
+npm test
+npm run dev      # demande un fichier .env, voir docs/installation.md
 ```
 
-Remplace `<ton contact>` par une adresse que tu relèves réellement. Sans ça, un membre dont le serveur a bloqué les commandes n'a plus aucun moyen de te joindre.
+| Dossier | Contenu |
+| --- | --- |
+| `bot/` | commandes, événements et modules Discord (discord.js) |
+| `api/` | API et connexion (Express), base de données (SQLite, better-sqlite3) |
+| `dashboard/` | le dashboard, en HTML, CSS et JavaScript sans framework |
+| `public/` | la vitrine, servie par l'instance publique seulement |
+| `content/` | amorce du journal des nouveautés |
+| `test/` | les essais |
 
-### Où partent les signalements
+Structure détaillée, modes de fonctionnement, journal des nouveautés et changement de version : [docs/developper.md](docs/developper.md).
 
-`/signaler` distingue deux cas, parce qu'ils ne concernent pas les mêmes personnes :
+## Licence
 
-- **Bug du logiciel** → chez qui développe Quasar (`REPORT_RELAY_URL`, par défaut Venacity). Contenu transmis : ta description, le contact que tu indiques si tu en donnes un, la version du bot.
-- **Abus d'usage** → chez l'hébergeur de l'instance (`ABUSE_REPORT_URL`). **Vide par défaut** : sans configuration explicite, aucun signalement d'abus ne quitte ton instance, et la commande oriente vers les administrateurs du serveur, vers toi, et vers Discord.
+Quasar est un logiciel libre et gratuit, sous licence [AGPL v3](LICENSE) (GNU Affero General Public License v3.0). © 2026 Venacity
 
-Un abus commis sur l'instance de quelqu'un d'autre ne remonte donc jamais chez Venacity — elle n'aurait aucun moyen d'agir dessus, et ça ne la regarde pas.
+Il peut être utilisé, modifié et redistribué librement. En contrepartie, deux obligations :
 
----
+- Toute redistribution de Quasar, modifié ou non, se fait sous la même licence, code source inclus.
+- **Si vous hébergez Quasar et que des personnes utilisent son dashboard à distance, vous devez leur proposer le code source de votre version** — y compris vos modifications. C'est la clause réseau (article 13), la différence entre l'AGPL et la GPL classique.
 
-## 📝 Licence
-
-**GNU Affero General Public License v3.0** (AGPL-3.0) — texte intégral dans [LICENSE](LICENSE).
-
-Tu peux utiliser, modifier et redistribuer Quasar librement. En contrepartie, deux obligations :
-
-- Si tu redistribues Quasar, modifié ou non, tu le fais sous la même licence, code source inclus.
-- **Si tu héberges Quasar et que des personnes utilisent son dashboard à distance, tu dois leur proposer le code source de ta version** — y compris tes modifications. C'est la clause réseau (article 13), la différence entre l'AGPL et la GPL classique.
-
-Concrètement, pour un auto-hébergeur : si ton dashboard n'est accessible qu'à toi sur ta machine, tu n'as rien à faire. Si tu l'ouvres à d'autres et que tu as modifié le code, publie ton dépôt et renseigne `INSTANCE_SOURCE_URL`. Le lien apparaît alors dans le **badge de version**, présent sur toutes les pages du dashboard, y compris avant connexion : il se lit sans avoir à cliquer où que ce soit, ce qu'exige l'article 13.
+Concrètement, en auto-hébergement : si le dashboard n'est accessible qu'à vous, sur votre machine, il n'y a rien à faire. Si vous l'ouvrez à d'autres personnes et que vous avez modifié le code, publiez votre dépôt et renseignez `INSTANCE_SOURCE_URL`. Le lien apparaît alors dans le **badge de version**, présent sur toutes les pages du dashboard, y compris avant connexion : il se lit sans avoir à cliquer où que ce soit, ce qu'exige l'article 13.
 
 ### Noms et logos
 
 L'AGPL couvre le **code**, pas le **nom**. Les noms « Venacity » et « Quasar », ainsi que les logos associés, ne sont pas concédés par la licence — l'article 7(e) de l'AGPL-3.0 prévoit expressément cette réserve.
 
-Tu peux dire que ton service fonctionne avec Quasar. Tu ne peux pas te présenter comme Venacity, ni laisser croire que ton instance est opérée par Venacity : le champ `INSTANCE_OPERATOR_NAME` existe précisément pour dire aux administrateurs de serveurs à qui ils confient les données de leurs membres.
+Vous pouvez dire que votre service fonctionne avec Quasar. Vous ne pouvez pas vous présenter comme Venacity, ni laisser croire que votre instance est opérée par Venacity : le champ `INSTANCE_OPERATOR_NAME` existe précisément pour dire à l'administration de chaque serveur à qui elle confie les données de ses membres.
 
-Si tu publies une version modifiée, donne-lui ton propre nom. Détail dans [NOTICE](NOTICE).
+Si vous publiez une version modifiée, donnez-lui votre propre nom. Détail dans [NOTICE](NOTICE).
 
 > La seule instance opérée par Venacity est [quasar.vena.city](https://quasar.vena.city). Toute autre instance est opérée par un tiers, sous sa propre responsabilité.
 
----
-
-*Créé par [Venacity](https://vena.city)*
+Quasar s'appuie sur [discord.js](https://discord.js.org), [Express](https://expressjs.com), [better-sqlite3](https://github.com/WiseLibs/better-sqlite3), [@napi-rs/canvas](https://github.com/Brooooooklyn/canvas) et [marked](https://github.com/markedjs/marked), chacun sous sa propre licence libre.

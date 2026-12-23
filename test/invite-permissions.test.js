@@ -1,4 +1,5 @@
-// Garde-fou : le lien d'invitation « moindre privilège » du README.
+// Garde-fou : le lien d'invitation « moindre privilège » de docs/installation.md
+// (il était dans le README jusqu'au 2026-12-23).
 //
 // La liste qu'il donnait était incomplète, et suivre ce conseil produisait un
 // bot MUET : ni « Voir les salons », ni « Envoyer des messages », ni « Intégrer
@@ -9,7 +10,7 @@
 // déplace la personne dans le salon qu'il vient de créer).
 //
 // Le défaut touchait précisément qui fait attention. Ce test existe pour que le
-// masque du README suive le code : au premier module qui réclamera une
+// masque de la documentation suive le code : au premier module qui réclamera une
 // permission de plus, il faudra passer ici, et le passage sera visible.
 
 const { test } = require('node:test');
@@ -42,12 +43,12 @@ function masque() {
     return total;
 }
 
-test('le masque du README correspond aux permissions réellement nécessaires', () => {
-    const readme = fs.readFileSync(path.join(__dirname, '..', 'README.md'), 'utf8');
-    const trouve = readme.match(/permissions=(\d+)/);
-    assert.ok(trouve, 'aucun lien d\'invitation avec permissions= dans le README');
+test('le masque de la documentation correspond aux permissions réellement nécessaires', () => {
+    const guide = fs.readFileSync(path.join(__dirname, '..', 'docs', 'installation.md'), 'utf8');
+    const trouve = guide.match(/permissions=(\d+)/);
+    assert.ok(trouve, 'aucun lien d\'invitation avec permissions= dans docs/installation.md');
     assert.equal(trouve[1], String(masque()),
-        `masque du README obsolète. Attendu ${masque()} pour : ${Object.keys(PERMISSIONS).join(', ')}`);
+        `masque de docs/installation.md obsolète. Attendu ${masque()} pour : ${Object.keys(PERMISSIONS).join(', ')}`);
 });
 
 test('le socle minimal est présent : sans lui le bot est muet', () => {
