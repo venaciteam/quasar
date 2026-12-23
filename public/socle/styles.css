@@ -84,7 +84,8 @@ kbd { border: 1px solid var(--line); border-bottom-width: 2px; white-space: nowr
 .button-secondary:hover { border-color: var(--accent); }
 .button-small { min-height: 38px; padding: 8px 16px; font-size: 13px; background: var(--surface2); border-color: var(--line); }
 .button-small:hover { border-color: var(--accent); }
-/* « Soutenir », dans la barre du haut : plus discret que « Télécharger ». */
+/* « Soutenir », dans la barre du haut : plus discret que « Télécharger ». Là où le mot ne tient pas, le
+   bouton devient une pastille ronde (la tasse seule) au lieu de disparaître ; les lecteurs d'écran le lisent. */
 .nav-support { gap: 8px; margin-right: -20px; background: transparent; }
 .nav:has(.nav-support) .nav-links { margin-inline: auto; }
 .nav-end .nav-support { margin-right: -10px; }
@@ -366,7 +367,9 @@ h3 { font-weight: 800; letter-spacing: -.01em; }
   .nav > .nav-support .icon-support, .nav > .nav-support + .nav-download .icon-download { display: none; }
 }
 @media (min-width: 861px) and (max-width: 940px) {
-  .nav > .nav-support { display: none; }
+  .nav > .nav-support { flex: none; width: 38px; padding: 0; border-radius: 50%; }
+  .nav > .nav-support .icon-support { display: block; }
+  .nav > .nav-support > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 @media (max-width: 1000px) {
   .wrap { width: calc(100% - 48px); }
@@ -400,7 +403,9 @@ h3 { font-weight: 800; letter-spacing: -.01em; }
   .wrap { width: calc(100% - 32px); }
   .brand { font-size: 17px; }
   .brand .mark { width: 26px; height: 26px; }
-  .nav-download, .nav-end .nav-support { display: none; }
+  .nav-download { display: none; }
+  .nav-end .nav-support { flex: none; width: 40px; min-height: 40px; padding: 0; border-radius: 50%; }
+  .nav-end .nav-support > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .nav-links .nav-acces { display: block; color: var(--accent); }
   /* Sur téléphone, le menu reste au bord ; « Soutenir » passe avant lui. */
   .nav > .nav-support { margin-left: auto; }
@@ -460,5 +465,6 @@ h3 { font-weight: 800; letter-spacing: -.01em; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 @media (max-width: 359px) {
-  .nav > .nav-support { display: none; }
+  .nav > .nav-support { flex: none; width: 40px; padding: 0; border-radius: 50%; }
+  .nav > .nav-support > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
