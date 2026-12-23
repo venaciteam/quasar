@@ -604,7 +604,7 @@ function construireCsp({ vitrine }) {
         .join('; ');
 }
 
-function mountSecurityHeaders(app) {
+function mountSecurityHeaders(app, { dashboard = true } = {}) {
     // Les deux politiques sont calculées une fois — les variables
     // d'environnement ne changent pas en vol — puis choisies PAR CHEMIN.
     //
@@ -621,7 +621,10 @@ function mountSecurityHeaders(app) {
         // ressources locales. Tout le reste — vitrine, pages légales, et les
         // réponses d'API pour lesquelles la politique est sans effet — prend la
         // politique de la vitrine, la plus permissive des deux d'un seul cran.
-        const estDashboard = req.path === '/dashboard' || req.path.startsWith('/dashboard/');
+        // En mode `site`, aucun dashboard n'est servi : `/dashboard` y répond la page
+        // « bientôt de retour », qui est une page de vitrine et charge le design
+        // system distant. Sous la politique du dashboard, elle sortait sans style.
+        const estDashboard = dashboard && (req.path === '/dashboard' || req.path.startsWith('/dashboard/'));
         const vitrine = !estDashboard;
         res.set('Content-Security-Policy', estDashboard ? cspDashboard : cspVitrine);
         // Doublon volontaire de frame-ancestors, pour les navigateurs anciens
@@ -1018,7 +1021,7 @@ function createSiteApi(mode) {
     const app = express();
 
     appliquerTrustProxy(app);
-    mountSecurityHeaders(app);
+    mountSecurityHeaders(app, { dashboard: false });
     app.disable('x-powered-by');
 
     mountBodyParsers(app);

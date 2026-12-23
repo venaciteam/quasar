@@ -1,0 +1,48 @@
+/* PONT ENTRE LE SOCLE DES VITRINES ET LE DESIGN SYSTEM VENACITY — ne rien modifier dans un service : cette
+   feuille vient de modele-landing (heberge/service.css) et arrive par « node outils/socle.mjs <service>
+   --appliquer ». Elle sert à une page servie par le service lui-même, où le design system est déjà chargé
+   (menu « … », drapeau, fenêtre de signalement, thème). Ordre : design system, styles.css, motion.css,
+   service.css, puis la feuille du service. */
+
+/* Couleurs, polices et arrondis : ceux du design system, thème clair compris. */
+:root {
+  --bg: var(--bg-primary); --surface: var(--bg-secondary); --surface2: var(--bg-tertiary);
+  --line: color-mix(in srgb, var(--text-primary) 15%, var(--bg-secondary));
+  --text: var(--text-primary); --muted: var(--text-secondary);
+  --accent-ink: #16081a;
+  --button-bg: linear-gradient(100deg, var(--iris-rose), var(--iris-violet));
+  --font: var(--font-family); --mono: var(--font-mono);
+  --r-sm: 8px; --r-md: 12px; --r-lg: 20px;
+  --iris-texte: linear-gradient(90deg, var(--iris-rose), var(--iris-violet) 55%, var(--iris-cyan));
+}
+/* En clair, le design system a un « accent-soft » dense : le texte rose posé dessus se lirait mal. */
+:root[data-theme="light"] { --accent-soft: color-mix(in srgb, var(--accent) 9%, var(--bg-secondary)); --iris-texte: linear-gradient(90deg, #c01f78, #7a4fd6 55%, #076f92); }
+h1, h2, h3, .brand, .needs-figure { font-family: var(--font-display); font-weight: 700; }
+
+/* La signature irisée, sur la seconde ligne du grand titre et les mots accentués. « color » garde
+   l'accent : c'est elle que lisent le contrôle des contrastes et les navigateurs qui ne savent pas découper. */
+.hero h1 > span:not(.title-line), .hero h1 .title-line:last-child > span, h2 .accent {
+  color: var(--accent); background: var(--iris-texte); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: .08em;
+}
+/* Le design system souligne au survol les liens sans classe : pas ceux du menu ni du pied de page. */
+:is(.nav-links, .release-links, .footer, .privacy-tags) a:hover { text-decoration: none; }
+
+/* Barre du haut : « Soutenir », l'accès au service, puis le drapeau et le menu « … » du design system. */
+.nav { gap: 20px; }
+.nav .nav-links { margin-inline: auto; }
+.nav-end { gap: 8px; }
+.nav-end .nav-support { margin-right: 0; }
+.nav-end .nav-download { margin-right: 4px; }
+/* Pied de page : plus de liens que dans une vitrine (nouveautés, signalement, textes légaux). */
+.footer-bottom--liens { flex-wrap: wrap; justify-content: flex-start; gap: 10px 24px; }
+.footer-bottom button { padding: 0; border: 0; background: none; font: inherit; color: inherit; }
+.footer-bottom button:hover { color: var(--accent); }
+/* Une commande qui dépend d'un script n'apparaît qu'avec lui. */
+html:not(.has-js) .avec-script { display: none; }
+@media (max-width: 1100px) { .nav-end .nav-support { display: none; } }
+@media (max-width: 860px) {
+  .nav { gap: 8px; }
+  .nav .nav-links { margin-inline: 0; }
+  .nav-end { margin-left: auto; }
+  .menu-toggle { order: 1; margin-left: 0; }
+}

@@ -1,0 +1,50 @@
+{
+  "nom": "Quasar",
+  "slug": "quasar",
+  "domaine": "quasar.vena.city",
+  "depot": "venaciteam/quasar",
+  "licence": "AGPL-3.0-only",
+  "service": {
+    "acces": {
+      "adresse": "/dashboard",
+      "bouton": "Ouvrir le dashboard",
+      "court": "Dashboard"
+    },
+    "installation": {
+      "commande": "curl -sSL https://raw.githubusercontent.com/venaciteam/quasar/main/install.sh | bash",
+      "guide": "https://github.com/venaciteam/quasar#installation"
+    },
+    "donnees": "Discord, Docker"
+  },
+  "options": {
+    "scene": true,
+    "demonstration": true,
+    "complement": false,
+    "onglets": true,
+    "besoins": false,
+    "inventaire": true,
+    "raccourcis": false,
+    "nonSigne": false
+  },
+  "hote": {
+    "dossier": "public",
+    "pages": [
+      "/",
+      "/nouveautes"
+    ],
+    "clair": true,
+    "blocs": {
+      "public/partials/header.html": [
+        "soutien-haut"
+      ],
+      "public/partials/footer.html": [
+        "contact-bas",
+        "soutien-bas",
+        "meme-projet"
+      ],
+      "public/index.html": [
+        "contact-question"
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "version": "1.8.0",
+  "fichiers": {
+    "public/socle/motion.css": "a52342374459eb0ab8954b2a7e79c2857cf7e23a51b5682e0c436971a80e2ec0",
+    "public/socle/socle.js": "dcbf0716bad32cd9cbfd16ed3e137ff6b3b2ed9612afaeaf7f914b4016cca018",
+    "public/socle/styles.css": "b8a6dbdfb848e2a493a5c4e1a59cb39c7b0612d4d6db8c9108ed0cff1821cfc6",
+    "public/socle/service.css": "49809c1fd6965dcffa27cfe6d3da4628f4a7c43135fd1bbce1af4b9797033cbc"
+  }
+}

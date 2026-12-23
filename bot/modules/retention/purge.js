@@ -36,6 +36,7 @@ const PURGE_STEPS = [
     { table: 'sanctions', sql: 'DELETE FROM sanctions WHERE guild_id = ?' },
     { table: 'welcome_config', sql: 'DELETE FROM welcome_config WHERE guild_id = ?' },
     { table: 'autoroles', sql: 'DELETE FROM autoroles WHERE guild_id = ?' },
+    { table: 'voice_roles', sql: 'DELETE FROM voice_roles WHERE guild_id = ?' },
     { table: 'music_config', sql: 'DELETE FROM music_config WHERE guild_id = ?' },
     { table: 'ticket_config', sql: 'DELETE FROM ticket_config WHERE guild_id = ?' },
     { table: 'tickets', sql: 'DELETE FROM tickets WHERE guild_id = ?' },

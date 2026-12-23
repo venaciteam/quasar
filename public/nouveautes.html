@@ -21,8 +21,7 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Quasar, bot Discord français : le dashboard web, en thème sombre, avec ses modules de modération, tickets et rôles.">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="__VNCT_CSS_URL__">
-    <link rel="stylesheet" href="/vitrine.css?v=__VERSION__">
+    {{> styles}}
     <style>
         /* Page « nouveautés » : changelog rendu CÔTÉ SERVEUR à partir des blocs
            markdown du journal (cf. api/services/nouveautes.js). Une carte par
@@ -30,7 +29,7 @@
            n'a pas de classes, tout passe par les sélecteurs de descendance. */
         .quasar-news { position: relative; z-index: 2; width: 100%; max-width: 48rem; margin: 0 auto; padding: 0 var(--space-4) var(--space-10); }
         .quasar-news__title { margin: var(--space-4) 0 var(--space-3); font-size: var(--text-2xl); color: var(--text-primary); }
-        .quasar-news__title .vnct-iris-text { font-weight: inherit; }
+        .quasar-news__title .qv-iris { font-weight: inherit; }
         .quasar-news__lead { margin: 0 0 var(--space-6); color: var(--text-secondary); line-height: var(--leading-relaxed); }
         .quasar-news__lead strong { color: var(--text-primary); }
 
@@ -111,11 +110,11 @@
         .quasar-news__foot a { color: var(--accent); }
     </style>
 </head>
-<body class="qv-body">
+<body>
     {{> header}}
 
     <main id="contenu" class="quasar-news qv-page-top">
-        <h1 class="quasar-news__title vnct-appear">Les nouveautés de Qua<span class="vnct-iris-text">sar</span></h1>
+        <h1 class="quasar-news__title vnct-appear">Les nouveautés de Qua<span class="qv-iris">sar</span></h1>
         <p class="quasar-news__lead vnct-appear vnct-appear--d1">
             Version après version, tout ce qui change dans Quasar est consigné ici — les
             <strong>ajouts</strong> comme les <strong>corrections</strong>, de la plus récente
@@ -126,13 +125,14 @@
             <!-- Fragment rendu à chaque requête par api/services/nouveautes.js :
                  le journal est piloté à chaud via l'API admin, le mettre en
                  cache ici figerait la page jusqu'au prochain redémarrage. -->
+            <!-- texte-importe -->
             __NOUVEAUTES_LIST__
+            <!-- /texte-importe -->
         </div>
 
         <p class="quasar-news__foot vnct-appear vnct-appear--d3">
-            Une remarque sur l'une de ces évolutions&nbsp;? Le drapeau
-            «&nbsp;Signaler ou proposer&nbsp;» de <a href="/">l'accueil</a> la transmet
-            directement.
+            Une remarque sur l’une de ces évolutions&nbsp;? Le drapeau
+            «&nbsp;Signaler ou proposer&nbsp;», en haut de la page, la transmet directement.
         </p>
     </main>
 

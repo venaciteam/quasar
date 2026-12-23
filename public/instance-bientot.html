@@ -10,8 +10,7 @@
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=__VERSION__">
     <meta name="theme-color" content="#06060c">
     <meta name="robots" content="noindex">
-    <link rel="stylesheet" href="__VNCT_CSS_URL__">
-    <link rel="stylesheet" href="/vitrine.css?v=__VERSION__">
+    {{> styles}}
     <style>
         /* <main id="contenu" class="qv-page-top"> et non <div> : le DS v2 élève automatiquement body > main
            au-dessus du canvas de fond (contrat --z-content: 2).
@@ -74,13 +73,13 @@
         }
     </style>
 </head>
-<body class="qv-body">
+<body>
     {{> header}}
 
     <main>
         <section class="vnct-card soon">
             <img class="soon__symbol" src="/quasar-symbol.png" alt="" aria-hidden="true">
-            <h1 class="soon__title vnct-iris-text">L'instance publique revient bientôt</h1>
+            <h1 class="soon__title qv-iris">L'instance publique revient bientôt</h1>
             <p class="soon__text">
                 Le dashboard hébergé par Venacity est temporairement fermé, le temps
                 de finaliser sa mise en conformité. Il rouvrira à cette adresse.

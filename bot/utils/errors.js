@@ -173,7 +173,7 @@ function explain(error) {
 /**
  * Construit l'embed affiché à l'utilisateur.
  * Le code d'incident n'est présent que pour les vraies exceptions : sur une
- * erreur d'usage (« tu ne peux pas te warn toi-même »), il n'y a rien à
+ * erreur d'usage (« Vous ne pouvez pas vous avertir »), il n'y a rien à
  * diagnostiquer et l'afficher ferait croire à un bug.
  */
 function buildErrorEmbed({ title, cause, action, code }) {

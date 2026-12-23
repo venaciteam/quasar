@@ -91,11 +91,11 @@ module.exports = {
             );
 
         // 1. Identifiants Discord — cette catégorie s'applique toujours : dès que
-        //    tu es concerné par quoi que ce soit, c'est via ton identifiant Discord.
+        //    une personne est concernée, c'est par son identifiant Discord.
         embed.addFields({
             name: '🪪 Votre identifiant Discord',
             value:
-                'Quasar vous reconnaît par votre identifiant technique Discord, uniquement là où vous êtes concerné·e ' +
+                'Quasar vous reconnaît par votre identifiant technique Discord, uniquement là où quelque chose vous concerne ' +
                 '(une sanction, un ticket, une préférence). Il ne stocke ni votre nom réel, ni votre e-mail, ni votre mot de passe.',
         });
 
@@ -110,7 +110,7 @@ module.exports = {
                 : 'Aucune sanction enregistrée vous concernant sur ce serveur.',
         });
 
-        // 3. Tickets ouverts à ton nom — on rappelle que le contenu des échanges
+        // 3. Tickets ouverts par la personne — on rappelle que le contenu des échanges
         //    n'est jamais conservé par Quasar (seules les métadonnées le sont).
         embed.addFields({
             name: '🎫 Tickets que vous avez ouverts',
@@ -120,7 +120,7 @@ module.exports = {
                 : 'Aucun ticket ouvert à votre nom sur ce serveur.',
         });
 
-        // 4. Préférences de salons vocaux temporaires — n'existent que si tu as
+        // 4. Préférences de salons vocaux temporaires — n'existent que si la personne a
         //    déjà personnalisé un salon ; on n'affiche la catégorie que si c'est le cas.
         if (prefsCount > 0) {
             embed.addFields({

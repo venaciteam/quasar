@@ -194,3 +194,13 @@ test('les deux politiques restent distinctes sur la meme application', async () 
     const b = (await get(bases.mixte, '/dashboard/')).headers['content-security-policy'];
     assert.notEqual(a, b, 'une politique unique pour les deux surfaces est le bug corrigé ici');
 });
+
+test('mode site : la page « bientôt de retour » charge le design system', async () => {
+    // `/dashboard` y est une page de vitrine : sous la politique du dashboard, le
+    // design system était bloqué et l'écran « service indisponible » la recouvrait.
+    const { status, headers } = await get(bases.vitrine, '/dashboard');
+    assert.equal(status, 503);
+    const d = directives(headers['content-security-policy']);
+    assert.ok(d['style-src'].includes('https://design.vena.city'));
+    assert.ok(d['script-src'].includes('https://design.vena.city'));
+});
