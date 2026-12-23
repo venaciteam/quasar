@@ -222,7 +222,6 @@ const PAGE_DATA = {
     // (partials/header.html) : `app` et `ctx` ne pilotent plus le header. Ils
     // restent des variables de page disponibles.
     [pageFile('index.html')]: { app: true },
-    [pageFile('pourquoi.html')]: { ctx: 'un mot de la créatrice' },
     [pageFile('nouveautes.html')]: { ctx: 'nouveautés' },
     [pageFile('instance-bientot.html')]: { ctx: 'instance publique' },
 };
