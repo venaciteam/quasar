@@ -361,7 +361,7 @@ async function closeTicket(interaction, reason) {
 
     const notices = [];
     if (delivery.via === 'dm') {
-        notices.push('📄 Le transcript t\'a été envoyé en message privé (aucun salon de logs disponible).');
+        notices.push('📄 Le transcript vous a été envoyé en message privé (aucun salon de logs disponible).');
     } else {
         notices.push('📄 Le transcript a été archivé dans le salon de logs.');
     }

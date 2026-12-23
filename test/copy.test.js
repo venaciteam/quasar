@@ -94,6 +94,16 @@ test('aucun pronom de tutoiement dans la prose publique', () => {
     assert.deepEqual(hits, [], `Tutoiement dans la prose :\n${hits.join('\n')}`);
 });
 
+test('aucun « t\'… » de tutoiement, code compris (« t\'arrive », « t\'a été envoyé »)', () => {
+    // Lisible dans le code aussi : aucune variable ne s'écrit « t' ». L'apostrophe
+    // peut y être échappée (t\') ; c'est ainsi que deux messages avaient échappé aux
+    // autres contrôles. Les lignes de commentaire, jamais affichées, sont ignorées :
+    // elles citent des paroles de membres.
+    const regex = /(?<![A-Za-zÀ-ÿ0-9_$'’-])[Tt]\\?['’](?=[aeiouyhéèêàâîô])/;
+    const hits = findMatches(FILES, regex).filter((hit) => !/\((?:\/\/|#|\*)/.test(hit));
+    assert.deepEqual(hits, [], `Tutoiement par « t' » :\n${hits.join('\n')}`);
+});
+
 test('« don » proscrit dans la prose publique — dire « soutien »', () => {
     // Mot entier, frontières unicode ; la citation « don » entre guillemets
     // français est tolérée (c'est ainsi que la charte énonce la règle).
