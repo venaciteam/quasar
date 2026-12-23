@@ -38,8 +38,12 @@
         "soutien-haut"
       ],
       "public/partials/footer.html": [
+        "contact-bas",
         "soutien-bas",
         "meme-projet"
+      ],
+      "public/index.html": [
+        "contact-question"
       ]
     }
   }

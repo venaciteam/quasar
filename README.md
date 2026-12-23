@@ -281,6 +281,8 @@ Quasar ne mesure rien et ne vend rien. Chez vous, les données restent sur votre
 - **Depuis le dashboard** : le drapeau en bas de l'écran.
 - **Sur GitHub** : les [issues](../../issues) du dépôt (un compte GitHub est nécessaire, et une issue est publique). Indiquer la version de Quasar, affichée dans le dashboard, et ce qui permet de reproduire le problème. Ne jamais y coller de jeton ni de contenu du fichier `.env`.
 
+Sans compte GitHub, ou pour un message privé : contact@vena.city.
+
 ## Pour développer
 
 Prérequis : Node.js 22.

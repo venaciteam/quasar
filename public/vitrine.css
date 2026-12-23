@@ -19,6 +19,12 @@ html[data-dashboard-cta="on"] .qv-cta-off { display: none !important; }
 .qv-iris { color: var(--accent); background: var(--iris-texte); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .brand > span { letter-spacing: -.02em; }
 
+/* « Soutenir » en couleur dans la barre du haut : demande de Leeva (2026-12-23), pour
+   Quasar seulement. Le modèle le garde discret. */
+.nav-end .nav-support { color: var(--accent-ink); background: var(--button-bg); border-color: transparent; }
+.nav-end .nav-support:hover { border-color: transparent; filter: brightness(1.06); }
+.nav-end .nav-support .icon-support { color: inherit; stroke: currentColor; }
+
 /* ── Messages Discord ─────────────────────────────────────────────── */
 .qv-chat { --d-bg: #1c1b22; --d-embed: #26252e; --d-text: #dbdee1; --d-muted: #a3a9b1; --d-line: #ffffff12; overflow: hidden; background: var(--d-bg); color: var(--d-text); font-size: 13.5px; line-height: 1.45; text-align: left; }
 :where(.qv-chat, .qv-dash) p { color: inherit; font-size: inherit; line-height: 1.45; }
