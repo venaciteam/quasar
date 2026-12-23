@@ -437,7 +437,6 @@ Pour un auto-hébergeur, rien ne change : sans cette variable, Quasar démarre e
 |---|---|
 | `/` | Accueil : les deux façons d'utiliser Quasar, l'argument « premium sans palier », les engagements sur la vie privée |
 | `/ethique` | Redirige vers [vena.city/ethique](https://vena.city/ethique), la page éthique commune aux services Venacity |
-| `/pourquoi` | Un mot de la créatrice |
 | `/nouveautes` | Le journal des mises à jour (voir ci-dessous) |
 | `/soutenir` | Redirige vers [vena.city/soutenir](https://vena.city/soutenir), la page de soutien commune aux services Venacity |
 

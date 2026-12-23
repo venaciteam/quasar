@@ -753,7 +753,7 @@ function mountVitrine(app, mode) {
     // publiques (menu « … », liens sortants, partages) et elles doivent le
     // rester. Le garde-fou *.html ci-dessous continue de servir les mêmes
     // fichiers sur /<nom>.html, mais ces URLs-là ne sont exposées nulle part.
-    const PRODUCT_PAGES = ['pourquoi', 'nouveautes'];
+    const PRODUCT_PAGES = ['nouveautes'];
     for (const name of PRODUCT_PAGES) {
         app.get(`/${name}`, (req, res) => {
             vnctDs.send(res, path.join(PUBLIC_DIR, `${name}.html`), vitrineContext(mode));
@@ -768,6 +768,9 @@ function mountVitrine(app, mode) {
             res.redirect(301, `https://vena.city/${name}`);
         });
     }
+
+    // La page « Un mot de la créatrice » est retirée : son adresse ramène à l'accueil.
+    app.get(['/pourquoi', '/pourquoi.html'], (req, res) => res.redirect(301, '/'));
 
     // Garde-fou : toute requête GET/HEAD vers un *.html de public/ passe par le
     // rendu, quelle que soit la route. Empêche express.static de livrer un HTML
